@@ -1,0 +1,36 @@
+XL4
+H 9 areas 17 global symbols
+M clock
+O -mz80
+S G$g_MSXAudio_IndexPort2$0_0$0 Def000000C2
+S G$g_MSXAudio_DataPort2$0_0$0 Def000000C3
+S G$g_PSG_Ext_StatPort$0_0$0 Def00000012
+S G$g_PSG_Ext_RegPort$0_0$0 Def00000010
+S G$g_MSXAudio_IndexPort$0_0$0 Def000000C0
+S G$g_RTC_DataPort$0_0$0 Def000000B5
+S G$g_RTC_AddrPort$0_0$0 Def000000B4
+S G$g_MSXAudio_DataPort$0_0$0 Def000000C1
+S G$g_PSG_DataPort$0_0$0 Def000000A1
+S G$g_VDP_DataPort$0_0$0 Def00000098
+S G$g_PortAccessKeyboard$0_0$0 Def000000AA
+S G$g_VDP_AddrPort$0_0$0 Def00000099
+S G$g_PortPrimarySlot$0_0$0 Def000000A8
+S G$g_MSXMusic_IndexPort$0_0$0 Def0000007C
+S .__.ABS. Def00000000
+S G$g_MSXMusic_DataPort$0_0$0 Def0000007D
+S G$g_PSG_Ext_DataPort$0_0$0 Def00000011
+S G$g_PortControl$0_0$0 Def000000AB
+S G$g_PSG_StatPort$0_0$0 Def000000A2
+S G$g_VDP_StatPort$0_0$0 Def00000099
+S G$g_PSG_RegPort$0_0$0 Def000000A0
+S G$g_VDP_RegPort$0_0$0 Def00000099
+S G$g_PortReadKeyboard$0_0$0 Def000000A9
+A _CODE size 0 flags 0 addr 0
+A _DATA size 0 flags 0 addr 0
+A _INITIALIZED size 0 flags 0 addr 0
+A _DABS size 0 flags 8 addr 0
+A _HOME size 0 flags 0 addr 0
+A _GSINIT size 0 flags 0 addr 0
+A _GSFINAL size 0 flags 0 addr 0
+A _INITIALIZER size 0 flags 0 addr 0
+A _CABS size 0 flags 8 addr 0

@@ -1,0 +1,69 @@
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 1
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    .__.$$$.                                                    =   00002710 L
+    .__.ABS.                                                    =   00000000 G
+    .__.CPU.                                                    =   00000000 L
+    .__.H$L.                                                    =   00000000 L
+    G$g_MSXAudio_DataPort$0_0$0                                 =   000000C1 G
+    G$g_MSXAudio_DataPort2$0_0$0                                =   000000C3 G
+    G$g_MSXAudio_IndexPort$0_0$0                                =   000000C0 G
+    G$g_MSXAudio_IndexPort2$0_0$0                               =   000000C2 G
+    G$g_MSXMusic_DataPort$0_0$0                                 =   0000007D G
+    G$g_MSXMusic_IndexPort$0_0$0                                =   0000007C G
+    G$g_PSG_DataPort$0_0$0                                      =   000000A1 G
+    G$g_PSG_Ext_DataPort$0_0$0                                  =   00000011 G
+    G$g_PSG_Ext_RegPort$0_0$0                                   =   00000010 G
+    G$g_PSG_Ext_StatPort$0_0$0                                  =   00000012 G
+    G$g_PSG_RegPort$0_0$0                                       =   000000A0 G
+    G$g_PSG_StatPort$0_0$0                                      =   000000A2 G
+    G$g_PortAccessKeyboard$0_0$0                                =   000000AA G
+    G$g_PortControl$0_0$0                                       =   000000AB G
+    G$g_PortPrimarySlot$0_0$0                                   =   000000A8 G
+    G$g_PortReadKeyboard$0_0$0                                  =   000000A9 G
+    G$g_RTC_AddrPort$0_0$0                                      =   000000B4 G
+    G$g_RTC_DataPort$0_0$0                                      =   000000B5 G
+    G$g_VDP_AddrPort$0_0$0                                      =   00000099 G
+    G$g_VDP_DataPort$0_0$0                                      =   00000098 G
+    G$g_VDP_RegPort$0_0$0                                       =   00000099 G
+    G$g_VDP_StatPort$0_0$0                                      =   00000099 G
+    _g_MSXAudio_DataPort                                        =   000000C1 
+    _g_MSXAudio_DataPort2                                       =   000000C3 
+    _g_MSXAudio_IndexPort                                       =   000000C0 
+    _g_MSXAudio_IndexPort2                                      =   000000C2 
+    _g_MSXMusic_DataPort                                        =   0000007D 
+    _g_MSXMusic_IndexPort                                       =   0000007C 
+    _g_PSG_DataPort                                             =   000000A1 
+    _g_PSG_Ext_DataPort                                         =   00000011 
+    _g_PSG_Ext_RegPort                                          =   00000010 
+    _g_PSG_Ext_StatPort                                         =   00000012 
+    _g_PSG_RegPort                                              =   000000A0 
+    _g_PSG_StatPort                                             =   000000A2 
+    _g_PortAccessKeyboard                                       =   000000AA 
+    _g_PortControl                                              =   000000AB 
+    _g_PortPrimarySlot                                          =   000000A8 
+    _g_PortReadKeyboard                                         =   000000A9 
+    _g_RTC_AddrPort                                             =   000000B4 
+    _g_RTC_DataPort                                             =   000000B5 
+    _g_VDP_AddrPort                                             =   00000099 
+    _g_VDP_DataPort                                             =   00000098 
+    _g_VDP_RegPort                                              =   00000099 
+    _g_VDP_StatPort                                             =   00000099 
+
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 2
+Hexadecimal [32-Bits]
+
+Area Table
+
+   0 _CODE                                      size        0   flags    0
+   1 _DATA                                      size        0   flags    0
+   2 _INITIALIZED                               size        0   flags    0
+   3 _DABS                                      size        0   flags    8
+   4 _HOME                                      size        0   flags    0
+   5 _GSINIT                                    size        0   flags    0
+   6 _GSFINAL                                   size        0   flags    0
+   7 _INITIALIZER                               size        0   flags    0
+   8 _CABS                                      size        0   flags    8
+

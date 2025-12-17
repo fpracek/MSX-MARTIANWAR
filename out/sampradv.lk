@@ -1,0 +1,13 @@
+-mjwx
+-i E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\sampradv/out/sampradv.ihx
+-y
+-b _CODE = 0x4000
+-b _DATA = 0xc000
+-k E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80
+-k E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/bin\..\lib\z80
+-l E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\sampradv/out/msxgl.lib
+-l z80
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\sampradv/out/crt0_rom32.rel
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\sampradv/out/sampradv.rel
+
+-e

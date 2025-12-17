@@ -1,0 +1,304 @@
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 1
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    .__.$$$.                                                    =   00002710 L
+    .__.ABS.                                                    =   00000000 G
+    .__.CPU.                                                    =   00000000 L
+    .__.H$L.                                                    =   00000000 L
+  0 A$ayfx_player$140                                               00000000 GR
+  0 A$ayfx_player$148                                               00000003 GR
+  0 A$ayfx_player$161                                               00000004 GR
+  0 A$ayfx_player$162                                               00000005 GR
+  0 A$ayfx_player$163                                               00000006 GR
+  0 A$ayfx_player$164                                               00000009 GR
+  0 A$ayfx_player$165                                               0000000A GR
+  0 A$ayfx_player$166                                               0000000B GR
+  0 A$ayfx_player$168                                               0000000D GR
+  0 A$ayfx_player$169                                               0000000E GR
+  0 A$ayfx_player$170                                               0000000F GR
+  0 A$ayfx_player$171                                               00000011 GR
+  0 A$ayfx_player$173                                               00000013 GR
+  0 A$ayfx_player$174                                               00000014 GR
+  0 A$ayfx_player$175                                               00000017 GR
+  0 A$ayfx_player$176                                               00000018 GR
+  0 A$ayfx_player$177                                               0000001A GR
+  0 A$ayfx_player$178                                               0000001C GR
+  0 A$ayfx_player$179                                               0000001D GR
+  0 A$ayfx_player$180                                               0000001F GR
+  0 A$ayfx_player$181                                               00000022 GR
+  0 A$ayfx_player$182                                               00000026 GR
+  0 A$ayfx_player$183                                               00000027 GR
+  0 A$ayfx_player$184                                               00000028 GR
+  0 A$ayfx_player$185                                               0000002A GR
+  0 A$ayfx_player$186                                               0000002B GR
+  0 A$ayfx_player$187                                               0000002C GR
+  0 A$ayfx_player$188                                               0000002D GR
+  0 A$ayfx_player$189                                               0000002E GR
+  0 A$ayfx_player$190                                               0000002F GR
+  0 A$ayfx_player$191                                               00000030 GR
+  0 A$ayfx_player$192                                               00000033 GR
+  0 A$ayfx_player$194                                               00000034 GR
+  0 A$ayfx_player$210                                               00000035 GR
+  0 A$ayfx_player$211                                               00000038 GR
+  0 A$ayfx_player$212                                               00000039 GR
+  0 A$ayfx_player$220                                               0000003C GR
+  0 A$ayfx_player$233                                               0000003D GR
+  0 A$ayfx_player$234                                               00000040 GR
+  0 A$ayfx_player$235                                               00000041 GR
+  0 A$ayfx_player$236                                               00000042 GR
+  0 A$ayfx_player$237                                               00000045 GR
+  0 A$ayfx_player$238                                               00000047 GR
+  0 A$ayfx_player$240                                               00000049 GR
+  0 A$ayfx_player$241                                               0000004C GR
+  0 A$ayfx_player$242                                               0000004D GR
+  0 A$ayfx_player$243                                               0000004F GR
+  0 A$ayfx_player$245                                               00000051 GR
+  0 A$ayfx_player$246                                               00000054 GR
+  0 A$ayfx_player$247                                               00000055 GR
+  0 A$ayfx_player$248                                               00000056 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 2
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$ayfx_player$249                                               00000058 GR
+  0 A$ayfx_player$250                                               0000005A GR
+  0 A$ayfx_player$251                                               0000005B GR
+  0 A$ayfx_player$252                                               0000005C GR
+  0 A$ayfx_player$253                                               0000005D GR
+  0 A$ayfx_player$254                                               0000005E GR
+  0 A$ayfx_player$256                                               00000062 GR
+  0 A$ayfx_player$257                                               00000064 GR
+  0 A$ayfx_player$258                                               00000066 GR
+  0 A$ayfx_player$259                                               00000067 GR
+  0 A$ayfx_player$260                                               00000068 GR
+  0 A$ayfx_player$261                                               0000006A GR
+  0 A$ayfx_player$262                                               0000006C GR
+  0 A$ayfx_player$263                                               0000006F GR
+  0 A$ayfx_player$265                                               00000070 GR
+  0 A$ayfx_player$267                                               00000073 GR
+  0 A$ayfx_player$268                                               00000076 GR
+  0 A$ayfx_player$269                                               00000077 GR
+  0 A$ayfx_player$270                                               00000079 GR
+  0 A$ayfx_player$271                                               0000007C GR
+  0 A$ayfx_player$272                                               0000007D GR
+  0 A$ayfx_player$273                                               0000007F GR
+  0 A$ayfx_player$274                                               00000081 GR
+  0 A$ayfx_player$275                                               00000084 GR
+  0 A$ayfx_player$277                                               00000087 GR
+  0 A$ayfx_player$278                                               00000088 GR
+  0 A$ayfx_player$279                                               0000008A GR
+  0 A$ayfx_player$280                                               0000008C GR
+  0 A$ayfx_player$281                                               0000008D GR
+  0 A$ayfx_player$282                                               0000008E GR
+  0 A$ayfx_player$283                                               0000008F GR
+  0 A$ayfx_player$284                                               00000091 GR
+  0 A$ayfx_player$285                                               00000094 GR
+  0 A$ayfx_player$287                                               00000095 GR
+  0 A$ayfx_player$289                                               00000097 GR
+  0 A$ayfx_player$290                                               0000009A GR
+  0 A$ayfx_player$291                                               0000009D GR
+  0 A$ayfx_player$292                                               0000009F GR
+  0 A$ayfx_player$293                                               000000A0 GR
+  0 A$ayfx_player$294                                               000000A3 GR
+  0 A$ayfx_player$296                                               000000A4 GR
+  0 A$ayfx_player$297                                               000000A6 GR
+  0 A$ayfx_player$298                                               000000A7 GR
+  0 A$ayfx_player$300                                               000000A9 GR
+  0 A$ayfx_player$301                                               000000AC GR
+  0 A$ayfx_player$302                                               000000AF GR
+  0 A$ayfx_player$303                                               000000B1 GR
+  0 A$ayfx_player$304                                               000000B2 GR
+  0 A$ayfx_player$305                                               000000B5 GR
+  0 A$ayfx_player$307                                               000000B6 GR
+  0 A$ayfx_player$308                                               000000B8 GR
+  0 A$ayfx_player$310                                               000000B9 GR
+  0 A$ayfx_player$311                                               000000BC GR
+  0 A$ayfx_player$312                                               000000BF GR
+  0 A$ayfx_player$313                                               000000C1 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 3
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$ayfx_player$314                                               000000C2 GR
+  0 A$ayfx_player$315                                               000000C5 GR
+  0 A$ayfx_player$317                                               000000C6 GR
+  0 A$ayfx_player$318                                               000000C7 GR
+  0 A$ayfx_player$319                                               000000CA GR
+  0 A$ayfx_player$320                                               000000CB GR
+  0 A$ayfx_player$321                                               000000CC GR
+  0 A$ayfx_player$322                                               000000CF GR
+  0 A$ayfx_player$323                                               000000D2 GR
+  0 A$ayfx_player$324                                               000000D5 GR
+  0 A$ayfx_player$332                                               000000D6 GR
+  0 A$ayfx_player$345                                               000000D7 GR
+  0 A$ayfx_player$346                                               000000D9 GR
+  0 A$ayfx_player$347                                               000000DC GR
+  0 A$ayfx_player$348                                               000000DF GR
+  0 A$ayfx_player$349                                               000000E0 GR
+  0 A$ayfx_player$351                                               000000E1 GR
+  0 A$ayfx_player$352                                               000000E3 GR
+  0 A$ayfx_player$353                                               000000E6 GR
+  0 A$ayfx_player$355                                               000000E7 GR
+  0 A$ayfx_player$356                                               000000E9 GR
+  0 A$ayfx_player$357                                               000000EC GR
+  0 A$ayfx_player$359                                               000000ED GR
+  0 A$ayfx_player$367                                               000000F0 GR
+  0 A$ayfx_player$380                                               000000F1 GR
+  0 A$ayfx_player$381                                               000000F3 GR
+  0 A$ayfx_player$389                                               000000F6 GR
+  0 C$ayfx_player.c$172$1_0$27                                  =   00000004 GR
+  0 C$ayfx_player.c$173$1_0$27                                  =   00000035 GR
+  0 C$ayfx_player.c$178$1_0$29                                  =   00000035 GR
+  0 C$ayfx_player.c$185$1_0$29                                  =   00000035 GR
+  0 C$ayfx_player.c$186$1_0$29                                  =   0000003C GR
+  0 C$ayfx_player.c$190$1_0$30                                  =   0000003D GR
+  0 C$ayfx_player.c$322$1_0$30                                  =   0000003D GR
+  0 C$ayfx_player.c$323$1_0$30                                  =   000000D6 GR
+  0 C$ayfx_player.c$327$1_0$31                                  =   000000D7 GR
+  0 C$ayfx_player.c$352$1_0$31                                  =   000000D7 GR
+  0 C$ayfx_player.c$353$1_0$31                                  =   000000F0 GR
+  0 C$ayfx_player.c$357$1_0$32                                  =   000000F1 GR
+  0 C$ayfx_player.c$363$1_0$32                                  =   000000F1 GR
+  0 C$ayfx_player.c$364$1_0$32                                  =   000000F6 GR
+  0 C$ayfx_player.c$71$0_0$25                                   =   00000000 GR
+  0 C$ayfx_player.c$84$1_0$25                                   =   00000000 GR
+  0 C$ayfx_player.c$85$1_0$25                                   =   00000003 GR
+  0 C$ayfx_player.c$92$1_0$27                                   =   00000004 GR
+  0 CHANNEL_SWITCH                                                  00000049 R
+  0 CHECK_INDEX                                                     0000000D R
+  0 CHECK_NN                                                        00000062 R
+  0 CHECK_PRIO                                                      00000013 R
+  0 CHK1                                                            00000095 R
+  0 CHK2                                                            000000A4 R
+  0 CHK3                                                            000000B6 R
+  0 CONTINUE                                                        00000070 R
+  7 Fayfx_player$__xinit_ayFX_Channel$0_0$0                     =   00000002 GR
+  7 Fayfx_player$__xinit_ayFX_Finish$0_0$0                      =   00000003 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 4
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  7 Fayfx_player$__xinit_ayFX_Mode$0_0$0                        =   00000000 GR
+  7 Fayfx_player$__xinit_ayFX_Priority$0_0$0                    =   00000001 GR
+  1 G$ayFX_Bank$0_0$0                                           =   00000000 GR
+  2 G$ayFX_Channel$0_0$0                                        =   00000002 GR
+  2 G$ayFX_Finish$0_0$0                                         =   00000003 GR
+  0 G$ayFX_InitBank$0$0                                         =   00000000 GR
+  2 G$ayFX_Mode$0_0$0                                           =   00000000 GR
+  0 G$ayFX_Mute$0$0                                             =   000000D7 GR
+  1 G$ayFX_Noise$0_0$0                                          =   00000006 GR
+  0 G$ayFX_Play$0$0                                             =   00000035 GR
+  0 G$ayFX_PlayBank$0$0                                         =   00000004 GR
+  1 G$ayFX_Pointer$0_0$0                                        =   00000002 GR
+  2 G$ayFX_Priority$0_0$0                                       =   00000001 GR
+  0 G$ayFX_Stop$0$0                                             =   000000F1 GR
+  1 G$ayFX_Tone$0_0$0                                           =   00000004 GR
+  0 G$ayFX_Update$0$0                                           =   0000003D GR
+  1 G$ayFX_Volume$0_0$0                                         =   00000007 GR
+    G$g_MSXAudio_DataPort$0_0$0                                 =   000000C1 G
+    G$g_MSXAudio_DataPort2$0_0$0                                =   000000C3 G
+    G$g_MSXAudio_IndexPort$0_0$0                                =   000000C0 G
+    G$g_MSXAudio_IndexPort2$0_0$0                               =   000000C2 G
+    G$g_MSXMusic_DataPort$0_0$0                                 =   0000007D G
+    G$g_MSXMusic_IndexPort$0_0$0                                =   0000007C G
+    G$g_PSG_DataPort$0_0$0                                      =   000000A1 G
+    G$g_PSG_Ext_DataPort$0_0$0                                  =   00000011 G
+    G$g_PSG_Ext_RegPort$0_0$0                                   =   00000010 G
+    G$g_PSG_Ext_StatPort$0_0$0                                  =   00000012 G
+    G$g_PSG_RegPort$0_0$0                                       =   000000A0 G
+    G$g_PSG_StatPort$0_0$0                                      =   000000A2 G
+    G$g_PortAccessKeyboard$0_0$0                                =   000000AA G
+    G$g_PortControl$0_0$0                                       =   000000AB G
+    G$g_PortPrimarySlot$0_0$0                                   =   000000A8 G
+    G$g_PortReadKeyboard$0_0$0                                  =   000000A9 G
+    G$g_RTC_AddrPort$0_0$0                                      =   000000B4 G
+    G$g_RTC_DataPort$0_0$0                                      =   000000B5 G
+    G$g_VDP_AddrPort$0_0$0                                      =   00000099 G
+    G$g_VDP_DataPort$0_0$0                                      =   00000098 G
+    G$g_VDP_RegPort$0_0$0                                       =   00000099 G
+    G$g_VDP_StatPort$0_0$0                                      =   00000099 G
+  0 INIT_END                                                        00000034 R
+  0 PLAY_A                                                          000000B9 R
+  0 PLAY_B                                                          000000A9 R
+  0 PLAY_C                                                          00000097 R
+  0 SETMASKS                                                        00000087 R
+  0 SETMIXER                                                        000000C6 R
+  0 SETPOINTER                                                      00000073 R
+  0 StopCheck1                                                      000000E1 R
+  0 StopCheck2                                                      000000E7 R
+  0 StopCheck3                                                      000000ED R
+  0 TAKECB                                                          00000051 R
+  0 XG$ayFX_InitBank$0$0                                        =   00000003 GR
+  0 XG$ayFX_Mute$0$0                                            =   000000F0 GR
+  0 XG$ayFX_Play$0$0                                            =   0000003C GR
+  0 XG$ayFX_Stop$0$0                                            =   000000F6 GR
+  0 XG$ayFX_Update$0$0                                          =   000000D6 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 5
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    _PT3_Regs                                                       ******** GX
+  7 __xinit__ayFX_Channel                                           00000002 R
+  7 __xinit__ayFX_Finish                                            00000003 R
+  7 __xinit__ayFX_Mode                                              00000000 R
+  7 __xinit__ayFX_Priority                                          00000001 R
+  1 _ayFX_Bank                                                      00000000 GR
+  2 _ayFX_Channel                                                   00000002 GR
+  2 _ayFX_Finish                                                    00000003 GR
+  0 _ayFX_InitBank                                                  00000000 GR
+  2 _ayFX_Mode                                                      00000000 GR
+  0 _ayFX_Mute                                                      000000D7 GR
+  1 _ayFX_Noise                                                     00000006 GR
+  0 _ayFX_Play                                                      00000035 GR
+  0 _ayFX_PlayBank                                                  00000004 GR
+  1 _ayFX_Pointer                                                   00000002 GR
+  2 _ayFX_Priority                                                  00000001 GR
+  0 _ayFX_Stop                                                      000000F1 GR
+  1 _ayFX_Tone                                                      00000004 GR
+  0 _ayFX_Update                                                    0000003D GR
+  1 _ayFX_Volume                                                    00000007 GR
+    _g_MSXAudio_DataPort                                        =   000000C1 
+    _g_MSXAudio_DataPort2                                       =   000000C3 
+    _g_MSXAudio_IndexPort                                       =   000000C0 
+    _g_MSXAudio_IndexPort2                                      =   000000C2 
+    _g_MSXMusic_DataPort                                        =   0000007D 
+    _g_MSXMusic_IndexPort                                       =   0000007C 
+    _g_PSG_DataPort                                             =   000000A1 
+    _g_PSG_Ext_DataPort                                         =   00000011 
+    _g_PSG_Ext_RegPort                                          =   00000010 
+    _g_PSG_Ext_StatPort                                         =   00000012 
+    _g_PSG_RegPort                                              =   000000A0 
+    _g_PSG_StatPort                                             =   000000A2 
+    _g_PortAccessKeyboard                                       =   000000AA 
+    _g_PortControl                                              =   000000AB 
+    _g_PortPrimarySlot                                          =   000000A8 
+    _g_PortReadKeyboard                                         =   000000A9 
+    _g_RTC_AddrPort                                             =   000000B4 
+    _g_RTC_DataPort                                             =   000000B5 
+    _g_VDP_AddrPort                                             =   00000099 
+    _g_VDP_DataPort                                             =   00000098 
+    _g_VDP_RegPort                                              =   00000099 
+    _g_VDP_StatPort                                             =   00000099 
+
+
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 6
+Hexadecimal [32-Bits]
+
+Area Table
+
+   0 _CODE                                      size       F7   flags    0
+   1 _DATA                                      size        8   flags    0
+   2 _INITIALIZED                               size        5   flags    0
+   3 _DABS                                      size        0   flags    8
+   4 _HOME                                      size        0   flags    0
+   5 _GSINIT                                    size        0   flags    0
+   6 _GSFINAL                                   size        0   flags    0
+   7 _INITIALIZER                               size        5   flags    0
+   8 _CABS                                      size        0   flags    8
+

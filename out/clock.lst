@@ -1,0 +1,88 @@
+                                      1 ;--------------------------------------------------------
+                                      2 ; File Created by SDCC : free open source ANSI-C Compiler
+                                      3 ; Version 4.2.0 #13081 (MINGW64)
+                                      4 ;--------------------------------------------------------
+                                      5 	.module clock
+                                      6 	.optsdcc -mz80
+                                      7 	
+                                      8 ;--------------------------------------------------------
+                                      9 ; Public variables in this module
+                                     10 ;--------------------------------------------------------
+                                     11 ;--------------------------------------------------------
+                                     12 ; special function registers
+                                     13 ;--------------------------------------------------------
+                         000000A8    14 G$g_PortPrimarySlot$0_0$0 == 0x00a8
+                         000000A8    15 _g_PortPrimarySlot	=	0x00a8
+                         000000A9    16 G$g_PortReadKeyboard$0_0$0 == 0x00a9
+                         000000A9    17 _g_PortReadKeyboard	=	0x00a9
+                         000000AA    18 G$g_PortAccessKeyboard$0_0$0 == 0x00aa
+                         000000AA    19 _g_PortAccessKeyboard	=	0x00aa
+                         000000AB    20 G$g_PortControl$0_0$0 == 0x00ab
+                         000000AB    21 _g_PortControl	=	0x00ab
+                         00000098    22 G$g_VDP_DataPort$0_0$0 == 0x0098
+                         00000098    23 _g_VDP_DataPort	=	0x0098
+                         00000099    24 G$g_VDP_RegPort$0_0$0 == 0x0099
+                         00000099    25 _g_VDP_RegPort	=	0x0099
+                         00000099    26 G$g_VDP_AddrPort$0_0$0 == 0x0099
+                         00000099    27 _g_VDP_AddrPort	=	0x0099
+                         00000099    28 G$g_VDP_StatPort$0_0$0 == 0x0099
+                         00000099    29 _g_VDP_StatPort	=	0x0099
+                         000000A0    30 G$g_PSG_RegPort$0_0$0 == 0x00a0
+                         000000A0    31 _g_PSG_RegPort	=	0x00a0
+                         000000A1    32 G$g_PSG_DataPort$0_0$0 == 0x00a1
+                         000000A1    33 _g_PSG_DataPort	=	0x00a1
+                         000000A2    34 G$g_PSG_StatPort$0_0$0 == 0x00a2
+                         000000A2    35 _g_PSG_StatPort	=	0x00a2
+                         00000010    36 G$g_PSG_Ext_RegPort$0_0$0 == 0x0010
+                         00000010    37 _g_PSG_Ext_RegPort	=	0x0010
+                         00000011    38 G$g_PSG_Ext_DataPort$0_0$0 == 0x0011
+                         00000011    39 _g_PSG_Ext_DataPort	=	0x0011
+                         00000012    40 G$g_PSG_Ext_StatPort$0_0$0 == 0x0012
+                         00000012    41 _g_PSG_Ext_StatPort	=	0x0012
+                         0000007C    42 G$g_MSXMusic_IndexPort$0_0$0 == 0x007c
+                         0000007C    43 _g_MSXMusic_IndexPort	=	0x007c
+                         0000007D    44 G$g_MSXMusic_DataPort$0_0$0 == 0x007d
+                         0000007D    45 _g_MSXMusic_DataPort	=	0x007d
+                         000000C0    46 G$g_MSXAudio_IndexPort$0_0$0 == 0x00c0
+                         000000C0    47 _g_MSXAudio_IndexPort	=	0x00c0
+                         000000C1    48 G$g_MSXAudio_DataPort$0_0$0 == 0x00c1
+                         000000C1    49 _g_MSXAudio_DataPort	=	0x00c1
+                         000000C2    50 G$g_MSXAudio_IndexPort2$0_0$0 == 0x00c2
+                         000000C2    51 _g_MSXAudio_IndexPort2	=	0x00c2
+                         000000C3    52 G$g_MSXAudio_DataPort2$0_0$0 == 0x00c3
+                         000000C3    53 _g_MSXAudio_DataPort2	=	0x00c3
+                         000000B4    54 G$g_RTC_AddrPort$0_0$0 == 0x00b4
+                         000000B4    55 _g_RTC_AddrPort	=	0x00b4
+                         000000B5    56 G$g_RTC_DataPort$0_0$0 == 0x00b5
+                         000000B5    57 _g_RTC_DataPort	=	0x00b5
+                                     58 ;--------------------------------------------------------
+                                     59 ; ram data
+                                     60 ;--------------------------------------------------------
+                                     61 	.area _DATA
+                                     62 ;--------------------------------------------------------
+                                     63 ; ram data
+                                     64 ;--------------------------------------------------------
+                                     65 	.area _INITIALIZED
+                                     66 ;--------------------------------------------------------
+                                     67 ; absolute external ram data
+                                     68 ;--------------------------------------------------------
+                                     69 	.area _DABS (ABS)
+                                     70 ;--------------------------------------------------------
+                                     71 ; global & static initialisations
+                                     72 ;--------------------------------------------------------
+                                     73 	.area _HOME
+                                     74 	.area _GSINIT
+                                     75 	.area _GSFINAL
+                                     76 	.area _GSINIT
+                                     77 ;--------------------------------------------------------
+                                     78 ; Home
+                                     79 ;--------------------------------------------------------
+                                     80 	.area _HOME
+                                     81 	.area _HOME
+                                     82 ;--------------------------------------------------------
+                                     83 ; code
+                                     84 ;--------------------------------------------------------
+                                     85 	.area _CODE
+                                     86 	.area _CODE
+                                     87 	.area _INITIALIZER
+                                     88 	.area _CABS (ABS)

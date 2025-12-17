@@ -1,0 +1,2785 @@
+                                      1 ;--------------------------------------------------------
+                                      2 ; File Created by SDCC : free open source ANSI-C Compiler
+                                      3 ; Version 4.2.0 #13081 (MINGW64)
+                                      4 ;--------------------------------------------------------
+                                      5 	.module input_manager
+                                      6 	.optsdcc -mz80
+                                      7 	
+                                      8 ;--------------------------------------------------------
+                                      9 ; Public variables in this module
+                                     10 ;--------------------------------------------------------
+                                     11 	.globl _CheckDoubleClickHold
+                                     12 	.globl _CheckDoubleClick
+                                     13 	.globl _CheckHold
+                                     14 	.globl _CheckRelease
+                                     15 	.globl _CheckClick
+                                     16 	.globl _Keyboard_IsKeyPressed
+                                     17 	.globl _Joystick_Read
+                                     18 	.globl _Mem_Copy
+                                     19 	.globl _g_IPM
+                                     20 	.globl _g_SLTSL
+                                     21 	.globl _g_GRPACY
+                                     22 	.globl _g_GRPACX
+                                     23 	.globl _g_LOGOPR
+                                     24 	.globl _g_CMASK
+                                     25 	.globl _g_CLOC
+                                     26 	.globl _g_FNKSTR
+                                     27 	.globl _g_ATRBYT
+                                     28 	.globl _g_BDRCLR
+                                     29 	.globl _g_BAKCLR
+                                     30 	.globl _g_FORCLR
+                                     31 	.globl _g_CSRX
+                                     32 	.globl _g_CSRY
+                                     33 	.globl _g_CLIKSW
+                                     34 	.globl _g_MLTPAT
+                                     35 	.globl _g_MLTATR
+                                     36 	.globl _g_MLTCGP
+                                     37 	.globl _g_MLTCOL
+                                     38 	.globl _g_MLTNAM
+                                     39 	.globl _g_GRPPAT
+                                     40 	.globl _g_GRPATR
+                                     41 	.globl _g_GRPCGP
+                                     42 	.globl _g_GRPCOL
+                                     43 	.globl _g_GRPNAM
+                                     44 	.globl _g_T32PAT
+                                     45 	.globl _g_T32ATR
+                                     46 	.globl _g_T32CGP
+                                     47 	.globl _g_T32COL
+                                     48 	.globl _g_T32NAM
+                                     49 	.globl _g_TXTPAT
+                                     50 	.globl _g_TXTATR
+                                     51 	.globl _g_TXTCGP
+                                     52 	.globl _g_TXTCOL
+                                     53 	.globl _g_TXTNAM
+                                     54 	.globl _g_CLMLST
+                                     55 	.globl _g_CRTCNT
+                                     56 	.globl _g_LINLEN
+                                     57 	.globl _g_LINL32
+                                     58 	.globl _g_LINL40
+                                     59 	.globl _g_DefaultConfig
+                                     60 	.globl _g_BDOS
+                                     61 	.globl _g_MASTER
+                                     62 	.globl _g_RAMAD3
+                                     63 	.globl _g_RAMAD2
+                                     64 	.globl _g_RAMAD1
+                                     65 	.globl _g_RAMAD0
+                                     66 	.globl _g_BREAKV
+                                     67 	.globl _g_DISKVE
+                                     68 	.globl _g_KANJTABLE
+                                     69 	.globl _g_STRSRC
+                                     70 	.globl _g_SUBRID
+                                     71 	.globl _g_CHAR_16
+                                     72 	.globl _g_MSXMID
+                                     73 	.globl _g_MSXVER
+                                     74 	.globl _g_ROMVersion
+                                     75 	.globl _g_BASRVN
+                                     76 	.globl _g_VDP_DW
+                                     77 	.globl _g_VDP_DR
+                                     78 	.globl _g_CGTABL
+                                     79 	.globl _g_SVFFFD
+                                     80 	.globl _g_RG27SAV
+                                     81 	.globl _g_RG26SAV
+                                     82 	.globl _g_RG25SAV
+                                     83 	.globl _g_SVFFF8
+                                     84 	.globl _g_MINROM
+                                     85 	.globl _g_RG23SAV
+                                     86 	.globl _g_RG22SAV
+                                     87 	.globl _g_RG21SAV
+                                     88 	.globl _g_RG20SAV
+                                     89 	.globl _g_RG19SAV
+                                     90 	.globl _g_RG18SAV
+                                     91 	.globl _g_RG17SAV
+                                     92 	.globl _g_RG16SAV
+                                     93 	.globl _g_RG15SAV
+                                     94 	.globl _g_RG14SAV
+                                     95 	.globl _g_RG13SAV
+                                     96 	.globl _g_RG12SAV
+                                     97 	.globl _g_RG11SAV
+                                     98 	.globl _g_RG10SAV
+                                     99 	.globl _g_RG09SAV
+                                    100 	.globl _g_RG08SAV
+                                    101 	.globl _g_PROCNM
+                                    102 	.globl _g_SLTWRK
+                                    103 	.globl _g_SLTATR
+                                    104 	.globl _g_SLTTBL
+                                    105 	.globl _g_EXPTBL
+                                    106 	.globl _g_MNROM
+                                    107 	.globl _g_DRWANG
+                                    108 	.globl _g_DRWSCL
+                                    109 	.globl _g_DRWFLG
+                                    110 	.globl _g_GYPOS
+                                    111 	.globl _g_GXPOS
+                                    112 	.globl _g_BRDATR
+                                    113 	.globl _g_CASPRV
+                                    114 	.globl _g_OLDSCR
+                                    115 	.globl _g_SCRMOD
+                                    116 	.globl _g_FLBMEM
+                                    117 	.globl _g_KANAMD
+                                    118 	.globl _g_KANAST
+                                    119 	.globl _g_CAPST
+                                    120 	.globl _g_CSTYLE
+                                    121 	.globl _g_CSRSW
+                                    122 	.globl _g_INSFLG
+                                    123 	.globl _g_ESCCNT
+                                    124 	.globl _g_GRPHED
+                                    125 	.globl _g_WINWID
+                                    126 	.globl _g_LOWLIM
+                                    127 	.globl _g_INTCNT
+                                    128 	.globl _g_INTVAL
+                                    129 	.globl _g_JIFFY
+                                    130 	.globl _g_PADX
+                                    131 	.globl _g_PADY
+                                    132 	.globl _g_INTFLG
+                                    133 	.globl _g_RTYCNT
+                                    134 	.globl _g_TRPTBL
+                                    135 	.globl _g_HIMEM
+                                    136 	.globl _g_BOTTOM
+                                    137 	.globl _g_PATWRK
+                                    138 	.globl _g_LINWRK
+                                    139 	.globl _g_KEYBUF
+                                    140 	.globl _g_NEWKEY
+                                    141 	.globl _g_OLDKEY
+                                    142 	.globl _g_CLIKFL
+                                    143 	.globl _g_ONGSBF
+                                    144 	.globl _g_FNKFLG
+                                    145 	.globl _g_FNKSWI
+                                    146 	.globl _g_CODSAV
+                                    147 	.globl _g_FSTPOS
+                                    148 	.globl _g_LINTTB
+                                    149 	.globl _g_BASROM
+                                    150 	.globl _g_ENSTOP
+                                    151 	.globl _g_VCBC
+                                    152 	.globl _g_VCBB
+                                    153 	.globl _g_VCBA
+                                    154 	.globl _g_PLYCNT
+                                    155 	.globl _g_MUSICF
+                                    156 	.globl _g_QUEUEN
+                                    157 	.globl _g_MCLPTR
+                                    158 	.globl _g_MCLLEN
+                                    159 	.globl _g_SAVVOL
+                                    160 	.globl _g_VOICEN
+                                    161 	.globl _g_SAVSP
+                                    162 	.globl _g_PRSCNT
+                                    163 	.globl _g_LSTMOD
+                                    164 	.globl _g_LSTCOM
+                                    165 	.globl _g_COMMSK
+                                    166 	.globl _g_ESTBLS
+                                    167 	.globl _g_FLAGS
+                                    168 	.globl _g_ERRORS
+                                    169 	.globl _g_DATCNT
+                                    170 	.globl _g_DEVNUM
+                                    171 	.globl _g_OLDINT
+                                    172 	.globl _g_OLDSTT
+                                    173 	.globl _g_MEXBIh
+                                    174 	.globl _g_RSIQLN
+                                    175 	.globl _g_RSFCB
+                                    176 	.globl _g_TOCNT
+                                    177 	.globl _g_RSTMP
+                                    178 	.globl _g_YSAVE
+                                    179 	.globl _g_XSAVE
+                                    180 	.globl _g_NORUSE
+                                    181 	.globl _g_MODE
+                                    182 	.globl _g_ROMA
+                                    183 	.globl _g_CHRCNT
+                                    184 	.globl _g_EXBRSA
+                                    185 	.globl _g_AVCSAV
+                                    186 	.globl _g_ACPAGE
+                                    187 	.globl _g_DPPAGE
+                                    188 	.globl _g_RS2IQ
+                                    189 	.globl _g_VOICCQ
+                                    190 	.globl _g_VOICBQ
+                                    191 	.globl _g_VOICAQ
+                                    192 	.globl _g_QUEBAK
+                                    193 	.globl _g_QUETAB
+                                    194 	.globl _g_ASPCT2
+                                    195 	.globl _g_ASPCT1
+                                    196 	.globl _g_HEADER
+                                    197 	.globl _g_HIGH
+                                    198 	.globl _g_LOW
+                                    199 	.globl _g_CS240
+                                    200 	.globl _g_CS120
+                                    201 	.globl _g_GETPNT
+                                    202 	.globl _g_PUTPNT
+                                    203 	.globl _g_REPCNT
+                                    204 	.globl _g_SCNCNT
+                                    205 	.globl _g_FRCNEW
+                                    206 	.globl _g_QUEUES
+                                    207 	.globl _g_MINUPD
+                                    208 	.globl _g_MAXUPD
+                                    209 	.globl _g_TRGFLG
+                                    210 	.globl _g_STATFL
+                                    211 	.globl _g_RG7SAV
+                                    212 	.globl _g_RG6SAV
+                                    213 	.globl _g_RG5SAV
+                                    214 	.globl _g_RG4SAV
+                                    215 	.globl _g_RG3SAV
+                                    216 	.globl _g_RG2SAV
+                                    217 	.globl _g_RG1SAV
+                                    218 	.globl _g_RG0SAV
+                                    219 	.globl _g_CNSDFG
+                                    220 	.globl _g_USRTAB
+                                    221 	.globl _g_CLPRIM
+                                    222 	.globl _g_WRPRIM
+                                    223 	.globl _g_RDPRIM
+                                    224 	.globl _IPM_Initialize
+                                    225 	.globl _IPM_Update
+                                    226 	.globl _IPM_RegisterEvent
+                                    227 	.globl _IPM_GetStickDirection
+                                    228 	.globl _IPM_GetEventName
+                                    229 ;--------------------------------------------------------
+                                    230 ; special function registers
+                                    231 ;--------------------------------------------------------
+                         000000A8   232 G$g_PortPrimarySlot$0_0$0 == 0x00a8
+                         000000A8   233 _g_PortPrimarySlot	=	0x00a8
+                         000000A9   234 G$g_PortReadKeyboard$0_0$0 == 0x00a9
+                         000000A9   235 _g_PortReadKeyboard	=	0x00a9
+                         000000AA   236 G$g_PortAccessKeyboard$0_0$0 == 0x00aa
+                         000000AA   237 _g_PortAccessKeyboard	=	0x00aa
+                         000000AB   238 G$g_PortControl$0_0$0 == 0x00ab
+                         000000AB   239 _g_PortControl	=	0x00ab
+                         00000098   240 G$g_VDP_DataPort$0_0$0 == 0x0098
+                         00000098   241 _g_VDP_DataPort	=	0x0098
+                         00000099   242 G$g_VDP_RegPort$0_0$0 == 0x0099
+                         00000099   243 _g_VDP_RegPort	=	0x0099
+                         00000099   244 G$g_VDP_AddrPort$0_0$0 == 0x0099
+                         00000099   245 _g_VDP_AddrPort	=	0x0099
+                         00000099   246 G$g_VDP_StatPort$0_0$0 == 0x0099
+                         00000099   247 _g_VDP_StatPort	=	0x0099
+                         000000A0   248 G$g_PSG_RegPort$0_0$0 == 0x00a0
+                         000000A0   249 _g_PSG_RegPort	=	0x00a0
+                         000000A1   250 G$g_PSG_DataPort$0_0$0 == 0x00a1
+                         000000A1   251 _g_PSG_DataPort	=	0x00a1
+                         000000A2   252 G$g_PSG_StatPort$0_0$0 == 0x00a2
+                         000000A2   253 _g_PSG_StatPort	=	0x00a2
+                         00000010   254 G$g_PSG_Ext_RegPort$0_0$0 == 0x0010
+                         00000010   255 _g_PSG_Ext_RegPort	=	0x0010
+                         00000011   256 G$g_PSG_Ext_DataPort$0_0$0 == 0x0011
+                         00000011   257 _g_PSG_Ext_DataPort	=	0x0011
+                         00000012   258 G$g_PSG_Ext_StatPort$0_0$0 == 0x0012
+                         00000012   259 _g_PSG_Ext_StatPort	=	0x0012
+                         0000007C   260 G$g_MSXMusic_IndexPort$0_0$0 == 0x007c
+                         0000007C   261 _g_MSXMusic_IndexPort	=	0x007c
+                         0000007D   262 G$g_MSXMusic_DataPort$0_0$0 == 0x007d
+                         0000007D   263 _g_MSXMusic_DataPort	=	0x007d
+                         000000C0   264 G$g_MSXAudio_IndexPort$0_0$0 == 0x00c0
+                         000000C0   265 _g_MSXAudio_IndexPort	=	0x00c0
+                         000000C1   266 G$g_MSXAudio_DataPort$0_0$0 == 0x00c1
+                         000000C1   267 _g_MSXAudio_DataPort	=	0x00c1
+                         000000C2   268 G$g_MSXAudio_IndexPort2$0_0$0 == 0x00c2
+                         000000C2   269 _g_MSXAudio_IndexPort2	=	0x00c2
+                         000000C3   270 G$g_MSXAudio_DataPort2$0_0$0 == 0x00c3
+                         000000C3   271 _g_MSXAudio_DataPort2	=	0x00c3
+                         000000B4   272 G$g_RTC_AddrPort$0_0$0 == 0x00b4
+                         000000B4   273 _g_RTC_AddrPort	=	0x00b4
+                         000000B5   274 G$g_RTC_DataPort$0_0$0 == 0x00b5
+                         000000B5   275 _g_RTC_DataPort	=	0x00b5
+                                    276 ;--------------------------------------------------------
+                                    277 ; ram data
+                                    278 ;--------------------------------------------------------
+                                    279 	.area _DATA
+                         0000F3AE   280 G$g_LINL40$0_0$0 == 0xf3ae
+                         0000F3AE   281 _g_LINL40	=	0xf3ae
+                         0000F3AF   282 G$g_LINL32$0_0$0 == 0xf3af
+                         0000F3AF   283 _g_LINL32	=	0xf3af
+                         0000F3B0   284 G$g_LINLEN$0_0$0 == 0xf3b0
+                         0000F3B0   285 _g_LINLEN	=	0xf3b0
+                         0000F3B1   286 G$g_CRTCNT$0_0$0 == 0xf3b1
+                         0000F3B1   287 _g_CRTCNT	=	0xf3b1
+                         0000F3B2   288 G$g_CLMLST$0_0$0 == 0xf3b2
+                         0000F3B2   289 _g_CLMLST	=	0xf3b2
+                         0000F3B3   290 G$g_TXTNAM$0_0$0 == 0xf3b3
+                         0000F3B3   291 _g_TXTNAM	=	0xf3b3
+                         0000F3B5   292 G$g_TXTCOL$0_0$0 == 0xf3b5
+                         0000F3B5   293 _g_TXTCOL	=	0xf3b5
+                         0000F3B7   294 G$g_TXTCGP$0_0$0 == 0xf3b7
+                         0000F3B7   295 _g_TXTCGP	=	0xf3b7
+                         0000F3B9   296 G$g_TXTATR$0_0$0 == 0xf3b9
+                         0000F3B9   297 _g_TXTATR	=	0xf3b9
+                         0000F3BB   298 G$g_TXTPAT$0_0$0 == 0xf3bb
+                         0000F3BB   299 _g_TXTPAT	=	0xf3bb
+                         0000F3BD   300 G$g_T32NAM$0_0$0 == 0xf3bd
+                         0000F3BD   301 _g_T32NAM	=	0xf3bd
+                         0000F3BF   302 G$g_T32COL$0_0$0 == 0xf3bf
+                         0000F3BF   303 _g_T32COL	=	0xf3bf
+                         0000F3C1   304 G$g_T32CGP$0_0$0 == 0xf3c1
+                         0000F3C1   305 _g_T32CGP	=	0xf3c1
+                         0000F3C3   306 G$g_T32ATR$0_0$0 == 0xf3c3
+                         0000F3C3   307 _g_T32ATR	=	0xf3c3
+                         0000F3C5   308 G$g_T32PAT$0_0$0 == 0xf3c5
+                         0000F3C5   309 _g_T32PAT	=	0xf3c5
+                         0000F3C7   310 G$g_GRPNAM$0_0$0 == 0xf3c7
+                         0000F3C7   311 _g_GRPNAM	=	0xf3c7
+                         0000F3C9   312 G$g_GRPCOL$0_0$0 == 0xf3c9
+                         0000F3C9   313 _g_GRPCOL	=	0xf3c9
+                         0000F3CB   314 G$g_GRPCGP$0_0$0 == 0xf3cb
+                         0000F3CB   315 _g_GRPCGP	=	0xf3cb
+                         0000F3CD   316 G$g_GRPATR$0_0$0 == 0xf3cd
+                         0000F3CD   317 _g_GRPATR	=	0xf3cd
+                         0000F3CF   318 G$g_GRPPAT$0_0$0 == 0xf3cf
+                         0000F3CF   319 _g_GRPPAT	=	0xf3cf
+                         0000F3D1   320 G$g_MLTNAM$0_0$0 == 0xf3d1
+                         0000F3D1   321 _g_MLTNAM	=	0xf3d1
+                         0000F3D3   322 G$g_MLTCOL$0_0$0 == 0xf3d3
+                         0000F3D3   323 _g_MLTCOL	=	0xf3d3
+                         0000F3D5   324 G$g_MLTCGP$0_0$0 == 0xf3d5
+                         0000F3D5   325 _g_MLTCGP	=	0xf3d5
+                         0000F3D7   326 G$g_MLTATR$0_0$0 == 0xf3d7
+                         0000F3D7   327 _g_MLTATR	=	0xf3d7
+                         0000F3D9   328 G$g_MLTPAT$0_0$0 == 0xf3d9
+                         0000F3D9   329 _g_MLTPAT	=	0xf3d9
+                         0000F3DB   330 G$g_CLIKSW$0_0$0 == 0xf3db
+                         0000F3DB   331 _g_CLIKSW	=	0xf3db
+                         0000F3DC   332 G$g_CSRY$0_0$0 == 0xf3dc
+                         0000F3DC   333 _g_CSRY	=	0xf3dc
+                         0000F3DD   334 G$g_CSRX$0_0$0 == 0xf3dd
+                         0000F3DD   335 _g_CSRX	=	0xf3dd
+                         0000F3E9   336 G$g_FORCLR$0_0$0 == 0xf3e9
+                         0000F3E9   337 _g_FORCLR	=	0xf3e9
+                         0000F3EA   338 G$g_BAKCLR$0_0$0 == 0xf3ea
+                         0000F3EA   339 _g_BAKCLR	=	0xf3ea
+                         0000F3EB   340 G$g_BDRCLR$0_0$0 == 0xf3eb
+                         0000F3EB   341 _g_BDRCLR	=	0xf3eb
+                         0000F3F2   342 G$g_ATRBYT$0_0$0 == 0xf3f2
+                         0000F3F2   343 _g_ATRBYT	=	0xf3f2
+                         0000F87F   344 G$g_FNKSTR$0_0$0 == 0xf87f
+                         0000F87F   345 _g_FNKSTR	=	0xf87f
+                         0000F92A   346 G$g_CLOC$0_0$0 == 0xf92a
+                         0000F92A   347 _g_CLOC	=	0xf92a
+                         0000F92C   348 G$g_CMASK$0_0$0 == 0xf92c
+                         0000F92C   349 _g_CMASK	=	0xf92c
+                         0000FB02   350 G$g_LOGOPR$0_0$0 == 0xfb02
+                         0000FB02   351 _g_LOGOPR	=	0xfb02
+                         0000FCB7   352 G$g_GRPACX$0_0$0 == 0xfcb7
+                         0000FCB7   353 _g_GRPACX	=	0xfcb7
+                         0000FCB9   354 G$g_GRPACY$0_0$0 == 0xfcb9
+                         0000FCB9   355 _g_GRPACY	=	0xfcb9
+                         0000FFFF   356 G$g_SLTSL$0_0$0 == 0xffff
+                         0000FFFF   357 _g_SLTSL	=	0xffff
+                         00000000   358 G$g_IPM$0_0$0==.
+    00000000                        359 _g_IPM::
+    00000000                        360 	.ds 141
+                                    361 ;--------------------------------------------------------
+                                    362 ; ram data
+                                    363 ;--------------------------------------------------------
+                                    364 	.area _INITIALIZED
+                                    365 ;--------------------------------------------------------
+                                    366 ; absolute external ram data
+                                    367 ;--------------------------------------------------------
+                                    368 	.area _DABS (ABS)
+                                    369 ;--------------------------------------------------------
+                                    370 ; global & static initialisations
+                                    371 ;--------------------------------------------------------
+                                    372 	.area _HOME
+                                    373 	.area _GSINIT
+                                    374 	.area _GSFINAL
+                                    375 	.area _GSINIT
+                                    376 ;--------------------------------------------------------
+                                    377 ; Home
+                                    378 ;--------------------------------------------------------
+                                    379 	.area _HOME
+                                    380 	.area _HOME
+                                    381 ;--------------------------------------------------------
+                                    382 ; code
+                                    383 ;--------------------------------------------------------
+                                    384 	.area _CODE
+                         00000000   385 	G$CheckClick$0$0	= .
+                                    386 	.globl	G$CheckClick$0$0
+                         00000000   387 	C$input_manager.c$51$0_0$498	= .
+                                    388 	.globl	C$input_manager.c$51$0_0$498
+                                    389 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:51: u8 CheckClick(u8 dev, u8 input)
+                                    390 ;	---------------------------------
+                                    391 ; Function CheckClick
+                                    392 ; ---------------------------------
+    00000000                        393 _CheckClick::
+    00000000 4F               [ 4]  394 	ld	c, a
+    00000001 5D               [ 4]  395 	ld	e, l
+                         00000002   396 	C$input_manager.c$53$1_0$498	= .
+                                    397 	.globl	C$input_manager.c$53$1_0$498
+                                    398 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:53: return (g_IPM.Process[dev].State[input] == IPM_STATE_PRESS);
+    00000002 21r00r00         [10]  399 	ld	hl, #_g_IPM+0
+    00000005 79               [ 4]  400 	ld	a, c
+    00000006 87               [ 4]  401 	add	a, a
+    00000007 87               [ 4]  402 	add	a, a
+    00000008 87               [ 4]  403 	add	a, a
+    00000009 4F               [ 4]  404 	ld	c, a
+    0000000A 06 00            [ 7]  405 	ld	b, #0x00
+    0000000C 09               [11]  406 	add	hl, bc
+    0000000D 23               [ 6]  407 	inc	hl
+    0000000E 23               [ 6]  408 	inc	hl
+    0000000F 16 00            [ 7]  409 	ld	d, #0x00
+    00000011 19               [11]  410 	add	hl, de
+    00000012 7E               [ 7]  411 	ld	a, (hl)
+    00000013 3D               [ 4]  412 	dec	a
+    00000014 3E 01            [ 7]  413 	ld	a, #0x01
+    00000016 C8               [11]  414 	ret	Z
+    00000017 AF               [ 4]  415 	xor	a, a
+                         00000018   416 	C$input_manager.c$54$1_0$498	= .
+                                    417 	.globl	C$input_manager.c$54$1_0$498
+                                    418 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:54: }
+                         00000018   419 	C$input_manager.c$54$1_0$498	= .
+                                    420 	.globl	C$input_manager.c$54$1_0$498
+                         00000018   421 	XG$CheckClick$0$0	= .
+                                    422 	.globl	XG$CheckClick$0$0
+    00000018 C9               [10]  423 	ret
+                         0000F380   424 G$g_RDPRIM$0_0$0 == 0xf380
+                         0000F380   425 _g_RDPRIM	=	0xf380
+                         0000F385   426 G$g_WRPRIM$0_0$0 == 0xf385
+                         0000F385   427 _g_WRPRIM	=	0xf385
+                         0000F38C   428 G$g_CLPRIM$0_0$0 == 0xf38c
+                         0000F38C   429 _g_CLPRIM	=	0xf38c
+                         0000F39A   430 G$g_USRTAB$0_0$0 == 0xf39a
+                         0000F39A   431 _g_USRTAB	=	0xf39a
+                         0000F3DE   432 G$g_CNSDFG$0_0$0 == 0xf3de
+                         0000F3DE   433 _g_CNSDFG	=	0xf3de
+                         0000F3DF   434 G$g_RG0SAV$0_0$0 == 0xf3df
+                         0000F3DF   435 _g_RG0SAV	=	0xf3df
+                         0000F3E0   436 G$g_RG1SAV$0_0$0 == 0xf3e0
+                         0000F3E0   437 _g_RG1SAV	=	0xf3e0
+                         0000F3E1   438 G$g_RG2SAV$0_0$0 == 0xf3e1
+                         0000F3E1   439 _g_RG2SAV	=	0xf3e1
+                         0000F3E2   440 G$g_RG3SAV$0_0$0 == 0xf3e2
+                         0000F3E2   441 _g_RG3SAV	=	0xf3e2
+                         0000F3E3   442 G$g_RG4SAV$0_0$0 == 0xf3e3
+                         0000F3E3   443 _g_RG4SAV	=	0xf3e3
+                         0000F3E4   444 G$g_RG5SAV$0_0$0 == 0xf3e4
+                         0000F3E4   445 _g_RG5SAV	=	0xf3e4
+                         0000F3E5   446 G$g_RG6SAV$0_0$0 == 0xf3e5
+                         0000F3E5   447 _g_RG6SAV	=	0xf3e5
+                         0000F3E6   448 G$g_RG7SAV$0_0$0 == 0xf3e6
+                         0000F3E6   449 _g_RG7SAV	=	0xf3e6
+                         0000F3E7   450 G$g_STATFL$0_0$0 == 0xf3e7
+                         0000F3E7   451 _g_STATFL	=	0xf3e7
+                         0000F3E8   452 G$g_TRGFLG$0_0$0 == 0xf3e8
+                         0000F3E8   453 _g_TRGFLG	=	0xf3e8
+                         0000F3EC   454 G$g_MAXUPD$0_0$0 == 0xf3ec
+                         0000F3EC   455 _g_MAXUPD	=	0xf3ec
+                         0000F3EF   456 G$g_MINUPD$0_0$0 == 0xf3ef
+                         0000F3EF   457 _g_MINUPD	=	0xf3ef
+                         0000F3F3   458 G$g_QUEUES$0_0$0 == 0xf3f3
+                         0000F3F3   459 _g_QUEUES	=	0xf3f3
+                         0000F3F5   460 G$g_FRCNEW$0_0$0 == 0xf3f5
+                         0000F3F5   461 _g_FRCNEW	=	0xf3f5
+                         0000F3F6   462 G$g_SCNCNT$0_0$0 == 0xf3f6
+                         0000F3F6   463 _g_SCNCNT	=	0xf3f6
+                         0000F3F7   464 G$g_REPCNT$0_0$0 == 0xf3f7
+                         0000F3F7   465 _g_REPCNT	=	0xf3f7
+                         0000F3F8   466 G$g_PUTPNT$0_0$0 == 0xf3f8
+                         0000F3F8   467 _g_PUTPNT	=	0xf3f8
+                         0000F3FA   468 G$g_GETPNT$0_0$0 == 0xf3fa
+                         0000F3FA   469 _g_GETPNT	=	0xf3fa
+                         0000F3FC   470 G$g_CS120$0_0$0 == 0xf3fc
+                         0000F3FC   471 _g_CS120	=	0xf3fc
+                         0000F401   472 G$g_CS240$0_0$0 == 0xf401
+                         0000F401   473 _g_CS240	=	0xf401
+                         0000F406   474 G$g_LOW$0_0$0 == 0xf406
+                         0000F406   475 _g_LOW	=	0xf406
+                         0000F408   476 G$g_HIGH$0_0$0 == 0xf408
+                         0000F408   477 _g_HIGH	=	0xf408
+                         0000F40A   478 G$g_HEADER$0_0$0 == 0xf40a
+                         0000F40A   479 _g_HEADER	=	0xf40a
+                         0000F40B   480 G$g_ASPCT1$0_0$0 == 0xf40b
+                         0000F40B   481 _g_ASPCT1	=	0xf40b
+                         0000F40D   482 G$g_ASPCT2$0_0$0 == 0xf40d
+                         0000F40D   483 _g_ASPCT2	=	0xf40d
+                         0000F959   484 G$g_QUETAB$0_0$0 == 0xf959
+                         0000F959   485 _g_QUETAB	=	0xf959
+                         0000F971   486 G$g_QUEBAK$0_0$0 == 0xf971
+                         0000F971   487 _g_QUEBAK	=	0xf971
+                         0000F975   488 G$g_VOICAQ$0_0$0 == 0xf975
+                         0000F975   489 _g_VOICAQ	=	0xf975
+                         0000F9F5   490 G$g_VOICBQ$0_0$0 == 0xf9f5
+                         0000F9F5   491 _g_VOICBQ	=	0xf9f5
+                         0000FA75   492 G$g_VOICCQ$0_0$0 == 0xfa75
+                         0000FA75   493 _g_VOICCQ	=	0xfa75
+                         0000FAF5   494 G$g_RS2IQ$0_0$0 == 0xfaf5
+                         0000FAF5   495 _g_RS2IQ	=	0xfaf5
+                         0000FAF5   496 G$g_DPPAGE$0_0$0 == 0xfaf5
+                         0000FAF5   497 _g_DPPAGE	=	0xfaf5
+                         0000FAF6   498 G$g_ACPAGE$0_0$0 == 0xfaf6
+                         0000FAF6   499 _g_ACPAGE	=	0xfaf6
+                         0000FAF7   500 G$g_AVCSAV$0_0$0 == 0xfaf7
+                         0000FAF7   501 _g_AVCSAV	=	0xfaf7
+                         0000FAF8   502 G$g_EXBRSA$0_0$0 == 0xfaf8
+                         0000FAF8   503 _g_EXBRSA	=	0xfaf8
+                         0000FAF9   504 G$g_CHRCNT$0_0$0 == 0xfaf9
+                         0000FAF9   505 _g_CHRCNT	=	0xfaf9
+                         0000FAFA   506 G$g_ROMA$0_0$0 == 0xfafa
+                         0000FAFA   507 _g_ROMA	=	0xfafa
+                         0000FAFC   508 G$g_MODE$0_0$0 == 0xfafc
+                         0000FAFC   509 _g_MODE	=	0xfafc
+                         0000FAFD   510 G$g_NORUSE$0_0$0 == 0xfafd
+                         0000FAFD   511 _g_NORUSE	=	0xfafd
+                         0000FAFE   512 G$g_XSAVE$0_0$0 == 0xfafe
+                         0000FAFE   513 _g_XSAVE	=	0xfafe
+                         0000FB00   514 G$g_YSAVE$0_0$0 == 0xfb00
+                         0000FB00   515 _g_YSAVE	=	0xfb00
+                         0000FB03   516 G$g_RSTMP$0_0$0 == 0xfb03
+                         0000FB03   517 _g_RSTMP	=	0xfb03
+                         0000FB03   518 G$g_TOCNT$0_0$0 == 0xfb03
+                         0000FB03   519 _g_TOCNT	=	0xfb03
+                         0000FB04   520 G$g_RSFCB$0_0$0 == 0xfb04
+                         0000FB04   521 _g_RSFCB	=	0xfb04
+                         0000FB06   522 G$g_RSIQLN$0_0$0 == 0xfb06
+                         0000FB06   523 _g_RSIQLN	=	0xfb06
+                         0000FB07   524 G$g_MEXBIh$0_0$0 == 0xfb07
+                         0000FB07   525 _g_MEXBIh	=	0xfb07
+                         0000FB0C   526 G$g_OLDSTT$0_0$0 == 0xfb0c
+                         0000FB0C   527 _g_OLDSTT	=	0xfb0c
+                         0000FB0C   528 G$g_OLDINT$0_0$0 == 0xfb0c
+                         0000FB0C   529 _g_OLDINT	=	0xfb0c
+                         0000FB16   530 G$g_DEVNUM$0_0$0 == 0xfb16
+                         0000FB16   531 _g_DEVNUM	=	0xfb16
+                         0000FB17   532 G$g_DATCNT$0_0$0 == 0xfb17
+                         0000FB17   533 _g_DATCNT	=	0xfb17
+                         0000FB1A   534 G$g_ERRORS$0_0$0 == 0xfb1a
+                         0000FB1A   535 _g_ERRORS	=	0xfb1a
+                         0000FB1B   536 G$g_FLAGS$0_0$0 == 0xfb1b
+                         0000FB1B   537 _g_FLAGS	=	0xfb1b
+                         0000FB1C   538 G$g_ESTBLS$0_0$0 == 0xfb1c
+                         0000FB1C   539 _g_ESTBLS	=	0xfb1c
+                         0000FB1D   540 G$g_COMMSK$0_0$0 == 0xfb1d
+                         0000FB1D   541 _g_COMMSK	=	0xfb1d
+                         0000FB1E   542 G$g_LSTCOM$0_0$0 == 0xfb1e
+                         0000FB1E   543 _g_LSTCOM	=	0xfb1e
+                         0000FB1F   544 G$g_LSTMOD$0_0$0 == 0xfb1f
+                         0000FB1F   545 _g_LSTMOD	=	0xfb1f
+                         0000FB35   546 G$g_PRSCNT$0_0$0 == 0xfb35
+                         0000FB35   547 _g_PRSCNT	=	0xfb35
+                         0000FB36   548 G$g_SAVSP$0_0$0 == 0xfb36
+                         0000FB36   549 _g_SAVSP	=	0xfb36
+                         0000FB38   550 G$g_VOICEN$0_0$0 == 0xfb38
+                         0000FB38   551 _g_VOICEN	=	0xfb38
+                         0000FB39   552 G$g_SAVVOL$0_0$0 == 0xfb39
+                         0000FB39   553 _g_SAVVOL	=	0xfb39
+                         0000FB3B   554 G$g_MCLLEN$0_0$0 == 0xfb3b
+                         0000FB3B   555 _g_MCLLEN	=	0xfb3b
+                         0000FB3C   556 G$g_MCLPTR$0_0$0 == 0xfb3c
+                         0000FB3C   557 _g_MCLPTR	=	0xfb3c
+                         0000FB3E   558 G$g_QUEUEN$0_0$0 == 0xfb3e
+                         0000FB3E   559 _g_QUEUEN	=	0xfb3e
+                         0000FB3F   560 G$g_MUSICF$0_0$0 == 0xfb3f
+                         0000FB3F   561 _g_MUSICF	=	0xfb3f
+                         0000FB40   562 G$g_PLYCNT$0_0$0 == 0xfb40
+                         0000FB40   563 _g_PLYCNT	=	0xfb40
+                         0000FB41   564 G$g_VCBA$0_0$0 == 0xfb41
+                         0000FB41   565 _g_VCBA	=	0xfb41
+                         0000FB66   566 G$g_VCBB$0_0$0 == 0xfb66
+                         0000FB66   567 _g_VCBB	=	0xfb66
+                         0000FB8B   568 G$g_VCBC$0_0$0 == 0xfb8b
+                         0000FB8B   569 _g_VCBC	=	0xfb8b
+                         0000FBB0   570 G$g_ENSTOP$0_0$0 == 0xfbb0
+                         0000FBB0   571 _g_ENSTOP	=	0xfbb0
+                         0000FBB1   572 G$g_BASROM$0_0$0 == 0xfbb1
+                         0000FBB1   573 _g_BASROM	=	0xfbb1
+                         0000FBB2   574 G$g_LINTTB$0_0$0 == 0xfbb2
+                         0000FBB2   575 _g_LINTTB	=	0xfbb2
+                         0000FBCA   576 G$g_FSTPOS$0_0$0 == 0xfbca
+                         0000FBCA   577 _g_FSTPOS	=	0xfbca
+                         0000FBCC   578 G$g_CODSAV$0_0$0 == 0xfbcc
+                         0000FBCC   579 _g_CODSAV	=	0xfbcc
+                         0000FBCD   580 G$g_FNKSWI$0_0$0 == 0xfbcd
+                         0000FBCD   581 _g_FNKSWI	=	0xfbcd
+                         0000FBCE   582 G$g_FNKFLG$0_0$0 == 0xfbce
+                         0000FBCE   583 _g_FNKFLG	=	0xfbce
+                         0000FBD8   584 G$g_ONGSBF$0_0$0 == 0xfbd8
+                         0000FBD8   585 _g_ONGSBF	=	0xfbd8
+                         0000FBD9   586 G$g_CLIKFL$0_0$0 == 0xfbd9
+                         0000FBD9   587 _g_CLIKFL	=	0xfbd9
+                         0000FBDA   588 G$g_OLDKEY$0_0$0 == 0xfbda
+                         0000FBDA   589 _g_OLDKEY	=	0xfbda
+                         0000FBE5   590 G$g_NEWKEY$0_0$0 == 0xfbe5
+                         0000FBE5   591 _g_NEWKEY	=	0xfbe5
+                         0000FBF0   592 G$g_KEYBUF$0_0$0 == 0xfbf0
+                         0000FBF0   593 _g_KEYBUF	=	0xfbf0
+                         0000FC18   594 G$g_LINWRK$0_0$0 == 0xfc18
+                         0000FC18   595 _g_LINWRK	=	0xfc18
+                         0000FC40   596 G$g_PATWRK$0_0$0 == 0xfc40
+                         0000FC40   597 _g_PATWRK	=	0xfc40
+                         0000FC48   598 G$g_BOTTOM$0_0$0 == 0xfc48
+                         0000FC48   599 _g_BOTTOM	=	0xfc48
+                         0000FC4A   600 G$g_HIMEM$0_0$0 == 0xfc4a
+                         0000FC4A   601 _g_HIMEM	=	0xfc4a
+                         0000FC4C   602 G$g_TRPTBL$0_0$0 == 0xfc4c
+                         0000FC4C   603 _g_TRPTBL	=	0xfc4c
+                         0000FC9A   604 G$g_RTYCNT$0_0$0 == 0xfc9a
+                         0000FC9A   605 _g_RTYCNT	=	0xfc9a
+                         0000FC9B   606 G$g_INTFLG$0_0$0 == 0xfc9b
+                         0000FC9B   607 _g_INTFLG	=	0xfc9b
+                         0000FC9C   608 G$g_PADY$0_0$0 == 0xfc9c
+                         0000FC9C   609 _g_PADY	=	0xfc9c
+                         0000FC9D   610 G$g_PADX$0_0$0 == 0xfc9d
+                         0000FC9D   611 _g_PADX	=	0xfc9d
+                         0000FC9E   612 G$g_JIFFY$0_0$0 == 0xfc9e
+                         0000FC9E   613 _g_JIFFY	=	0xfc9e
+                         0000FCA0   614 G$g_INTVAL$0_0$0 == 0xfca0
+                         0000FCA0   615 _g_INTVAL	=	0xfca0
+                         0000FCA2   616 G$g_INTCNT$0_0$0 == 0xfca2
+                         0000FCA2   617 _g_INTCNT	=	0xfca2
+                         0000FCA4   618 G$g_LOWLIM$0_0$0 == 0xfca4
+                         0000FCA4   619 _g_LOWLIM	=	0xfca4
+                         0000FCA5   620 G$g_WINWID$0_0$0 == 0xfca5
+                         0000FCA5   621 _g_WINWID	=	0xfca5
+                         0000FCA6   622 G$g_GRPHED$0_0$0 == 0xfca6
+                         0000FCA6   623 _g_GRPHED	=	0xfca6
+                         0000FCA7   624 G$g_ESCCNT$0_0$0 == 0xfca7
+                         0000FCA7   625 _g_ESCCNT	=	0xfca7
+                         0000FCA8   626 G$g_INSFLG$0_0$0 == 0xfca8
+                         0000FCA8   627 _g_INSFLG	=	0xfca8
+                         0000FCA9   628 G$g_CSRSW$0_0$0 == 0xfca9
+                         0000FCA9   629 _g_CSRSW	=	0xfca9
+                         0000FCAA   630 G$g_CSTYLE$0_0$0 == 0xfcaa
+                         0000FCAA   631 _g_CSTYLE	=	0xfcaa
+                         0000FCAB   632 G$g_CAPST$0_0$0 == 0xfcab
+                         0000FCAB   633 _g_CAPST	=	0xfcab
+                         0000FCAC   634 G$g_KANAST$0_0$0 == 0xfcac
+                         0000FCAC   635 _g_KANAST	=	0xfcac
+                         0000FCAD   636 G$g_KANAMD$0_0$0 == 0xfcad
+                         0000FCAD   637 _g_KANAMD	=	0xfcad
+                         0000FCAE   638 G$g_FLBMEM$0_0$0 == 0xfcae
+                         0000FCAE   639 _g_FLBMEM	=	0xfcae
+                         0000FCAF   640 G$g_SCRMOD$0_0$0 == 0xfcaf
+                         0000FCAF   641 _g_SCRMOD	=	0xfcaf
+                         0000FCB0   642 G$g_OLDSCR$0_0$0 == 0xfcb0
+                         0000FCB0   643 _g_OLDSCR	=	0xfcb0
+                         0000FCB1   644 G$g_CASPRV$0_0$0 == 0xfcb1
+                         0000FCB1   645 _g_CASPRV	=	0xfcb1
+                         0000FCB2   646 G$g_BRDATR$0_0$0 == 0xfcb2
+                         0000FCB2   647 _g_BRDATR	=	0xfcb2
+                         0000FCB3   648 G$g_GXPOS$0_0$0 == 0xfcb3
+                         0000FCB3   649 _g_GXPOS	=	0xfcb3
+                         0000FCB5   650 G$g_GYPOS$0_0$0 == 0xfcb5
+                         0000FCB5   651 _g_GYPOS	=	0xfcb5
+                         0000FCBB   652 G$g_DRWFLG$0_0$0 == 0xfcbb
+                         0000FCBB   653 _g_DRWFLG	=	0xfcbb
+                         0000FCBC   654 G$g_DRWSCL$0_0$0 == 0xfcbc
+                         0000FCBC   655 _g_DRWSCL	=	0xfcbc
+                         0000FCBD   656 G$g_DRWANG$0_0$0 == 0xfcbd
+                         0000FCBD   657 _g_DRWANG	=	0xfcbd
+                         0000FCC1   658 G$g_MNROM$0_0$0 == 0xfcc1
+                         0000FCC1   659 _g_MNROM	=	0xfcc1
+                         0000FCC1   660 G$g_EXPTBL$0_0$0 == 0xfcc1
+                         0000FCC1   661 _g_EXPTBL	=	0xfcc1
+                         0000FCC5   662 G$g_SLTTBL$0_0$0 == 0xfcc5
+                         0000FCC5   663 _g_SLTTBL	=	0xfcc5
+                         0000FCC9   664 G$g_SLTATR$0_0$0 == 0xfcc9
+                         0000FCC9   665 _g_SLTATR	=	0xfcc9
+                         0000FD09   666 G$g_SLTWRK$0_0$0 == 0xfd09
+                         0000FD09   667 _g_SLTWRK	=	0xfd09
+                         0000FD89   668 G$g_PROCNM$0_0$0 == 0xfd89
+                         0000FD89   669 _g_PROCNM	=	0xfd89
+                         0000FFE7   670 G$g_RG08SAV$0_0$0 == 0xffe7
+                         0000FFE7   671 _g_RG08SAV	=	0xffe7
+                         0000FFE8   672 G$g_RG09SAV$0_0$0 == 0xffe8
+                         0000FFE8   673 _g_RG09SAV	=	0xffe8
+                         0000FFE9   674 G$g_RG10SAV$0_0$0 == 0xffe9
+                         0000FFE9   675 _g_RG10SAV	=	0xffe9
+                         0000FFEA   676 G$g_RG11SAV$0_0$0 == 0xffea
+                         0000FFEA   677 _g_RG11SAV	=	0xffea
+                         0000FFEB   678 G$g_RG12SAV$0_0$0 == 0xffeb
+                         0000FFEB   679 _g_RG12SAV	=	0xffeb
+                         0000FFEC   680 G$g_RG13SAV$0_0$0 == 0xffec
+                         0000FFEC   681 _g_RG13SAV	=	0xffec
+                         0000FFED   682 G$g_RG14SAV$0_0$0 == 0xffed
+                         0000FFED   683 _g_RG14SAV	=	0xffed
+                         0000FFEE   684 G$g_RG15SAV$0_0$0 == 0xffee
+                         0000FFEE   685 _g_RG15SAV	=	0xffee
+                         0000FFEF   686 G$g_RG16SAV$0_0$0 == 0xffef
+                         0000FFEF   687 _g_RG16SAV	=	0xffef
+                         0000FFF0   688 G$g_RG17SAV$0_0$0 == 0xfff0
+                         0000FFF0   689 _g_RG17SAV	=	0xfff0
+                         0000FFF1   690 G$g_RG18SAV$0_0$0 == 0xfff1
+                         0000FFF1   691 _g_RG18SAV	=	0xfff1
+                         0000FFF2   692 G$g_RG19SAV$0_0$0 == 0xfff2
+                         0000FFF2   693 _g_RG19SAV	=	0xfff2
+                         0000FFF3   694 G$g_RG20SAV$0_0$0 == 0xfff3
+                         0000FFF3   695 _g_RG20SAV	=	0xfff3
+                         0000FFF4   696 G$g_RG21SAV$0_0$0 == 0xfff4
+                         0000FFF4   697 _g_RG21SAV	=	0xfff4
+                         0000FFF5   698 G$g_RG22SAV$0_0$0 == 0xfff5
+                         0000FFF5   699 _g_RG22SAV	=	0xfff5
+                         0000FFF6   700 G$g_RG23SAV$0_0$0 == 0xfff6
+                         0000FFF6   701 _g_RG23SAV	=	0xfff6
+                         0000FFF7   702 G$g_MINROM$0_0$0 == 0xfff7
+                         0000FFF7   703 _g_MINROM	=	0xfff7
+                         0000FFF8   704 G$g_SVFFF8$0_0$0 == 0xfff8
+                         0000FFF8   705 _g_SVFFF8	=	0xfff8
+                         0000FFFA   706 G$g_RG25SAV$0_0$0 == 0xfffa
+                         0000FFFA   707 _g_RG25SAV	=	0xfffa
+                         0000FFFB   708 G$g_RG26SAV$0_0$0 == 0xfffb
+                         0000FFFB   709 _g_RG26SAV	=	0xfffb
+                         0000FFFC   710 G$g_RG27SAV$0_0$0 == 0xfffc
+                         0000FFFC   711 _g_RG27SAV	=	0xfffc
+                         0000FFFD   712 G$g_SVFFFD$0_0$0 == 0xfffd
+                         0000FFFD   713 _g_SVFFFD	=	0xfffd
+                         00000004   714 G$g_CGTABL$0_0$0 == 0x0004
+                         00000004   715 _g_CGTABL	=	0x0004
+                         00000006   716 G$g_VDP_DR$0_0$0 == 0x0006
+                         00000006   717 _g_VDP_DR	=	0x0006
+                         00000007   718 G$g_VDP_DW$0_0$0 == 0x0007
+                         00000007   719 _g_VDP_DW	=	0x0007
+                         0000002B   720 G$g_BASRVN$0_0$0 == 0x002b
+                         0000002B   721 _g_BASRVN	=	0x002b
+                         0000002B   722 G$g_ROMVersion$0_0$0 == 0x002b
+                         0000002B   723 _g_ROMVersion	=	0x002b
+                         0000002D   724 G$g_MSXVER$0_0$0 == 0x002d
+                         0000002D   725 _g_MSXVER	=	0x002d
+                         0000002E   726 G$g_MSXMID$0_0$0 == 0x002e
+                         0000002E   727 _g_MSXMID	=	0x002e
+                         00000034   728 G$g_CHAR_16$0_0$0 == 0x0034
+                         00000034   729 _g_CHAR_16	=	0x0034
+                         00000000   730 G$g_SUBRID$0_0$0 == 0x0000
+                         00000000   731 _g_SUBRID	=	0x0000
+                         00000002   732 G$g_STRSRC$0_0$0 == 0x0002
+                         00000002   733 _g_STRSRC	=	0x0002
+                         0000F30F   734 G$g_KANJTABLE$0_0$0 == 0xf30f
+                         0000F30F   735 _g_KANJTABLE	=	0xf30f
+                         0000F323   736 G$g_DISKVE$0_0$0 == 0xf323
+                         0000F323   737 _g_DISKVE	=	0xf323
+                         0000F325   738 G$g_BREAKV$0_0$0 == 0xf325
+                         0000F325   739 _g_BREAKV	=	0xf325
+                         0000F341   740 G$g_RAMAD0$0_0$0 == 0xf341
+                         0000F341   741 _g_RAMAD0	=	0xf341
+                         0000F342   742 G$g_RAMAD1$0_0$0 == 0xf342
+                         0000F342   743 _g_RAMAD1	=	0xf342
+                         0000F343   744 G$g_RAMAD2$0_0$0 == 0xf343
+                         0000F343   745 _g_RAMAD2	=	0xf343
+                         0000F344   746 G$g_RAMAD3$0_0$0 == 0xf344
+                         0000F344   747 _g_RAMAD3	=	0xf344
+                         0000F348   748 G$g_MASTER$0_0$0 == 0xf348
+                         0000F348   749 _g_MASTER	=	0xf348
+                         0000F37D   750 G$g_BDOS$0_0$0 == 0xf37d
+                         0000F37D   751 _g_BDOS	=	0xf37d
+                         00000019   752 G$g_DefaultConfig$0_0$0 == .
+    00000019                        753 _g_DefaultConfig:
+    00000019 01                     754 	.db #0x01	; 1
+    0000001A 01                     755 	.db #0x01	; 1
+    0000001B 01                     756 	.db #0x01	; 1
+    0000001C 01                     757 	.db #0x01	; 1
+    0000001D 10                     758 	.db #0x10	; 16
+    0000001E 04                     759 	.db #0x04	; 4
+    0000001F 58                     760 	.db #0x58	; 88	'X'
+    00000020 78                     761 	.db #0x78	; 120	'x'
+    00000021 68                     762 	.db #0x68	; 104	'h'
+    00000022 48                     763 	.db #0x48	; 72	'H'
+    00000023 08                     764 	.db #0x08	; 8
+    00000024 34                     765 	.db #0x34	; 52	'4'
+    00000025 45                     766 	.db #0x45	; 69	'E'
+    00000026 13                     767 	.db #0x13	; 19
+    00000027 05                     768 	.db #0x05	; 5
+    00000028 62                     769 	.db #0x62	; 98	'b'
+    00000029 16                     770 	.db #0x16	; 22
+    0000002A 06                     771 	.db #0x06	; 6
+                         0000002B   772 	G$CheckRelease$0$0	= .
+                                    773 	.globl	G$CheckRelease$0$0
+                         0000002B   774 	C$input_manager.c$58$1_0$500	= .
+                                    775 	.globl	C$input_manager.c$58$1_0$500
+                                    776 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:58: u8 CheckRelease(u8 dev, u8 input)
+                                    777 ;	---------------------------------
+                                    778 ; Function CheckRelease
+                                    779 ; ---------------------------------
+    0000002B                        780 _CheckRelease::
+    0000002B 4F               [ 4]  781 	ld	c, a
+    0000002C 5D               [ 4]  782 	ld	e, l
+                         0000002D   783 	C$input_manager.c$60$1_0$500	= .
+                                    784 	.globl	C$input_manager.c$60$1_0$500
+                                    785 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:60: return (g_IPM.Process[dev].State[input] == IPM_STATE_RELEASE);
+    0000002D 21r00r00         [10]  786 	ld	hl, #_g_IPM+0
+    00000030 79               [ 4]  787 	ld	a, c
+    00000031 87               [ 4]  788 	add	a, a
+    00000032 87               [ 4]  789 	add	a, a
+    00000033 87               [ 4]  790 	add	a, a
+    00000034 4F               [ 4]  791 	ld	c, a
+    00000035 06 00            [ 7]  792 	ld	b, #0x00
+    00000037 09               [11]  793 	add	hl, bc
+    00000038 23               [ 6]  794 	inc	hl
+    00000039 23               [ 6]  795 	inc	hl
+    0000003A 16 00            [ 7]  796 	ld	d, #0x00
+    0000003C 19               [11]  797 	add	hl, de
+    0000003D 7E               [ 7]  798 	ld	a, (hl)
+    0000003E D6 03            [ 7]  799 	sub	a, #0x03
+    00000040 3E 01            [ 7]  800 	ld	a, #0x01
+    00000042 C8               [11]  801 	ret	Z
+    00000043 AF               [ 4]  802 	xor	a, a
+                         00000044   803 	C$input_manager.c$61$1_0$500	= .
+                                    804 	.globl	C$input_manager.c$61$1_0$500
+                                    805 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:61: }
+                         00000044   806 	C$input_manager.c$61$1_0$500	= .
+                                    807 	.globl	C$input_manager.c$61$1_0$500
+                         00000044   808 	XG$CheckRelease$0$0	= .
+                                    809 	.globl	XG$CheckRelease$0$0
+    00000044 C9               [10]  810 	ret
+                         00000045   811 	G$CheckHold$0$0	= .
+                                    812 	.globl	G$CheckHold$0$0
+                         00000045   813 	C$input_manager.c$65$1_0$502	= .
+                                    814 	.globl	C$input_manager.c$65$1_0$502
+                                    815 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:65: u8 CheckHold(u8 dev, u8 input)
+                                    816 ;	---------------------------------
+                                    817 ; Function CheckHold
+                                    818 ; ---------------------------------
+    00000045                        819 _CheckHold::
+    00000045 4F               [ 4]  820 	ld	c, a
+    00000046 5D               [ 4]  821 	ld	e, l
+                         00000047   822 	C$input_manager.c$67$1_0$502	= .
+                                    823 	.globl	C$input_manager.c$67$1_0$502
+                                    824 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:67: return (g_IPM.Process[dev].State[input] == (IPM_STATE_ON + IPM_STATE_HOLD));
+    00000047 21r00r00         [10]  825 	ld	hl, #_g_IPM+0
+    0000004A 79               [ 4]  826 	ld	a, c
+    0000004B 87               [ 4]  827 	add	a, a
+    0000004C 87               [ 4]  828 	add	a, a
+    0000004D 87               [ 4]  829 	add	a, a
+    0000004E 4F               [ 4]  830 	ld	c, a
+    0000004F 06 00            [ 7]  831 	ld	b, #0x00
+    00000051 09               [11]  832 	add	hl, bc
+    00000052 23               [ 6]  833 	inc	hl
+    00000053 23               [ 6]  834 	inc	hl
+    00000054 16 00            [ 7]  835 	ld	d, #0x00
+    00000056 19               [11]  836 	add	hl, de
+    00000057 7E               [ 7]  837 	ld	a, (hl)
+    00000058 D6 12            [ 7]  838 	sub	a, #0x12
+    0000005A 3E 01            [ 7]  839 	ld	a, #0x01
+    0000005C C8               [11]  840 	ret	Z
+    0000005D AF               [ 4]  841 	xor	a, a
+                         0000005E   842 	C$input_manager.c$68$1_0$502	= .
+                                    843 	.globl	C$input_manager.c$68$1_0$502
+                                    844 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:68: }
+                         0000005E   845 	C$input_manager.c$68$1_0$502	= .
+                                    846 	.globl	C$input_manager.c$68$1_0$502
+                         0000005E   847 	XG$CheckHold$0$0	= .
+                                    848 	.globl	XG$CheckHold$0$0
+    0000005E C9               [10]  849 	ret
+                         0000005F   850 	G$CheckDoubleClick$0$0	= .
+                                    851 	.globl	G$CheckDoubleClick$0$0
+                         0000005F   852 	C$input_manager.c$72$1_0$504	= .
+                                    853 	.globl	C$input_manager.c$72$1_0$504
+                                    854 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:72: u8 CheckDoubleClick(u8 dev, u8 input)
+                                    855 ;	---------------------------------
+                                    856 ; Function CheckDoubleClick
+                                    857 ; ---------------------------------
+    0000005F                        858 _CheckDoubleClick::
+    0000005F 4F               [ 4]  859 	ld	c, a
+    00000060 5D               [ 4]  860 	ld	e, l
+                         00000061   861 	C$input_manager.c$74$1_0$504	= .
+                                    862 	.globl	C$input_manager.c$74$1_0$504
+                                    863 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:74: return (g_IPM.Process[dev].State[input] == (IPM_STATE_PRESS + IPM_STATE_DOUBLE));
+    00000061 21r00r00         [10]  864 	ld	hl, #_g_IPM+0
+    00000064 79               [ 4]  865 	ld	a, c
+    00000065 87               [ 4]  866 	add	a, a
+    00000066 87               [ 4]  867 	add	a, a
+    00000067 87               [ 4]  868 	add	a, a
+    00000068 4F               [ 4]  869 	ld	c, a
+    00000069 06 00            [ 7]  870 	ld	b, #0x00
+    0000006B 09               [11]  871 	add	hl, bc
+    0000006C 23               [ 6]  872 	inc	hl
+    0000006D 23               [ 6]  873 	inc	hl
+    0000006E 16 00            [ 7]  874 	ld	d, #0x00
+    00000070 19               [11]  875 	add	hl, de
+    00000071 7E               [ 7]  876 	ld	a, (hl)
+    00000072 D6 81            [ 7]  877 	sub	a, #0x81
+    00000074 3E 01            [ 7]  878 	ld	a, #0x01
+    00000076 C8               [11]  879 	ret	Z
+    00000077 AF               [ 4]  880 	xor	a, a
+                         00000078   881 	C$input_manager.c$75$1_0$504	= .
+                                    882 	.globl	C$input_manager.c$75$1_0$504
+                                    883 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:75: }
+                         00000078   884 	C$input_manager.c$75$1_0$504	= .
+                                    885 	.globl	C$input_manager.c$75$1_0$504
+                         00000078   886 	XG$CheckDoubleClick$0$0	= .
+                                    887 	.globl	XG$CheckDoubleClick$0$0
+    00000078 C9               [10]  888 	ret
+                         00000079   889 	G$CheckDoubleClickHold$0$0	= .
+                                    890 	.globl	G$CheckDoubleClickHold$0$0
+                         00000079   891 	C$input_manager.c$79$1_0$506	= .
+                                    892 	.globl	C$input_manager.c$79$1_0$506
+                                    893 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:79: u8 CheckDoubleClickHold(u8 dev, u8 input)
+                                    894 ;	---------------------------------
+                                    895 ; Function CheckDoubleClickHold
+                                    896 ; ---------------------------------
+    00000079                        897 _CheckDoubleClickHold::
+    00000079 4F               [ 4]  898 	ld	c, a
+    0000007A 5D               [ 4]  899 	ld	e, l
+                         0000007B   900 	C$input_manager.c$81$1_0$506	= .
+                                    901 	.globl	C$input_manager.c$81$1_0$506
+                                    902 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:81: return (g_IPM.Process[dev].State[input] == (IPM_STATE_ON + IPM_STATE_DOUBLE + IPM_STATE_HOLD));
+    0000007B 21r00r00         [10]  903 	ld	hl, #_g_IPM+0
+    0000007E 79               [ 4]  904 	ld	a, c
+    0000007F 87               [ 4]  905 	add	a, a
+    00000080 87               [ 4]  906 	add	a, a
+    00000081 87               [ 4]  907 	add	a, a
+    00000082 4F               [ 4]  908 	ld	c, a
+    00000083 06 00            [ 7]  909 	ld	b, #0x00
+    00000085 09               [11]  910 	add	hl, bc
+    00000086 23               [ 6]  911 	inc	hl
+    00000087 23               [ 6]  912 	inc	hl
+    00000088 16 00            [ 7]  913 	ld	d, #0x00
+    0000008A 19               [11]  914 	add	hl, de
+    0000008B 7E               [ 7]  915 	ld	a, (hl)
+    0000008C D6 92            [ 7]  916 	sub	a, #0x92
+    0000008E 3E 01            [ 7]  917 	ld	a, #0x01
+    00000090 C8               [11]  918 	ret	Z
+    00000091 AF               [ 4]  919 	xor	a, a
+                         00000092   920 	C$input_manager.c$82$1_0$506	= .
+                                    921 	.globl	C$input_manager.c$82$1_0$506
+                                    922 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:82: }
+                         00000092   923 	C$input_manager.c$82$1_0$506	= .
+                                    924 	.globl	C$input_manager.c$82$1_0$506
+                         00000092   925 	XG$CheckDoubleClickHold$0$0	= .
+                                    926 	.globl	XG$CheckDoubleClickHold$0$0
+    00000092 C9               [10]  927 	ret
+                         00000093   928 	G$IPM_Initialize$0$0	= .
+                                    929 	.globl	G$IPM_Initialize$0$0
+                         00000093   930 	C$input_manager.c$87$1_0$508	= .
+                                    931 	.globl	C$input_manager.c$87$1_0$508
+                                    932 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:87: void IPM_Initialize(IPM_Config* config)
+                                    933 ;	---------------------------------
+                                    934 ; Function IPM_Initialize
+                                    935 ; ---------------------------------
+    00000093                        936 _IPM_Initialize::
+    00000093 DD E5            [15]  937 	push	ix
+    00000095 DD 21 00 00      [14]  938 	ld	ix,#0
+    00000099 DD 39            [15]  939 	add	ix,sp
+    0000009B F5               [11]  940 	push	af
+    0000009C EB               [ 4]  941 	ex	de, hl
+                         0000009D   942 	C$input_manager.c$89$3_0$510	= .
+                                    943 	.globl	C$input_manager.c$89$3_0$510
+                                    944 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:89: for(u8 dev = 0; dev < IPM_DEVICE_MAX; ++dev)
+    0000009D 0E 00            [ 7]  945 	ld	c, #0x00
+    0000009F                        946 00109$:
+                         0000009F   947 	C$input_manager.c$91$3_0$510	= .
+                                    948 	.globl	C$input_manager.c$91$3_0$510
+                                    949 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:91: IPM_Process* proc = &g_IPM.Process[dev];
+    0000009F 79               [ 4]  950 	ld	a,c
+    000000A0 FE 04            [ 7]  951 	cp	a,#0x04
+    000000A2 30 5C            [12]  952 	jr	NC, 00102$
+    000000A4 87               [ 4]  953 	add	a, a
+    000000A5 87               [ 4]  954 	add	a, a
+    000000A6 87               [ 4]  955 	add	a, a
+    000000A7 C6r00            [ 7]  956 	add	a, #<(_g_IPM)
+    000000A9 6F               [ 4]  957 	ld	l, a
+                                    958 ;	spillPairReg hl
+                                    959 ;	spillPairReg hl
+    000000AA 3E 00            [ 7]  960 	ld	a, #0x00
+    000000AC CEs00            [ 7]  961 	adc	a, #>(_g_IPM)
+    000000AE 47               [ 4]  962 	ld	b, a
+                         000000AF   963 	C$input_manager.c$92$3_0$510	= .
+                                    964 	.globl	C$input_manager.c$92$3_0$510
+                                    965 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:92: proc->CurrentStatus  = 0xFF;
+    000000AF 7D               [ 4]  966 	ld	a,l
+    000000B0 60               [ 4]  967 	ld	h, b
+    000000B1 36 FF            [10]  968 	ld	(hl), #0xff
+                         000000B3   969 	C$input_manager.c$93$3_0$510	= .
+                                    970 	.globl	C$input_manager.c$93$3_0$510
+                                    971 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:93: proc->PreviousStatus = 0xFF;
+    000000B3 6F               [ 4]  972 	ld	l, a
+                                    973 ;	spillPairReg hl
+                                    974 ;	spillPairReg hl
+    000000B4 60               [ 4]  975 	ld	h, b
+                                    976 ;	spillPairReg hl
+                                    977 ;	spillPairReg hl
+    000000B5 23               [ 6]  978 	inc	hl
+    000000B6 36 FF            [10]  979 	ld	(hl), #0xff
+                         000000B8   980 	C$input_manager.c$95$5_0$512	= .
+                                    981 	.globl	C$input_manager.c$95$5_0$512
+                                    982 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:95: for(u8 in = 0; in < IPM_INPUT_MAX; ++in)
+    000000B8 FD E5            [15]  983 	push	iy
+    000000BA DD 77 FC         [19]  984 	ld	-4 (ix), a
+    000000BD DD 70 FD         [19]  985 	ld	-3 (ix), b
+    000000C0 FD E1            [14]  986 	pop	iy
+    000000C2 FD 23            [10]  987 	inc	iy
+    000000C4 FD 23            [10]  988 	inc	iy
+    000000C6 C6 05            [ 7]  989 	add	a, #0x05
+    000000C8 DD 77 FE         [19]  990 	ld	-2 (ix), a
+    000000CB 78               [ 4]  991 	ld	a, b
+    000000CC CE 00            [ 7]  992 	adc	a, #0x00
+    000000CE DD 77 FF         [19]  993 	ld	-1 (ix), a
+    000000D1 06 00            [ 7]  994 	ld	b, #0x00
+    000000D3                        995 00106$:
+    000000D3 78               [ 4]  996 	ld	a, b
+    000000D4 D6 03            [ 7]  997 	sub	a, #0x03
+    000000D6 30 25            [12]  998 	jr	NC, 00110$
+                         000000D8   999 	C$input_manager.c$97$5_0$512	= .
+                                   1000 	.globl	C$input_manager.c$97$5_0$512
+                                   1001 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:97: proc->State[in] = 0;
+    000000D8 FD E5            [15] 1002 	push	iy
+    000000DA DD 7E FC         [19] 1003 	ld	a, -4 (ix)
+    000000DD FD E1            [14] 1004 	pop	iy
+    000000DF 80               [ 4] 1005 	add	a, b
+    000000E0 6F               [ 4] 1006 	ld	l, a
+                                   1007 ;	spillPairReg hl
+                                   1008 ;	spillPairReg hl
+    000000E1 FD E5            [15] 1009 	push	iy
+    000000E3 DD 7E FD         [19] 1010 	ld	a, -3 (ix)
+    000000E6 FD E1            [14] 1011 	pop	iy
+    000000E8 CE 00            [ 7] 1012 	adc	a, #0x00
+    000000EA 67               [ 4] 1013 	ld	h, a
+    000000EB 36 00            [10] 1014 	ld	(hl), #0x00
+                         000000ED  1015 	C$input_manager.c$98$5_0$512	= .
+                                   1016 	.globl	C$input_manager.c$98$5_0$512
+                                   1017 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:98: proc->Timer[in] = 0xFF;
+    000000ED DD 7E FE         [19] 1018 	ld	a, -2 (ix)
+    000000F0 80               [ 4] 1019 	add	a, b
+    000000F1 6F               [ 4] 1020 	ld	l, a
+                                   1021 ;	spillPairReg hl
+                                   1022 ;	spillPairReg hl
+    000000F2 DD 7E FF         [19] 1023 	ld	a, -1 (ix)
+    000000F5 CE 00            [ 7] 1024 	adc	a, #0x00
+    000000F7 67               [ 4] 1025 	ld	h, a
+    000000F8 36 FF            [10] 1026 	ld	(hl), #0xff
+                         000000FA  1027 	C$input_manager.c$95$4_0$511	= .
+                                   1028 	.globl	C$input_manager.c$95$4_0$511
+                                   1029 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:95: for(u8 in = 0; in < IPM_INPUT_MAX; ++in)
+    000000FA 04               [ 4] 1030 	inc	b
+    000000FB 18 D6            [12] 1031 	jr	00106$
+    000000FD                       1032 00110$:
+                         000000FD  1033 	C$input_manager.c$89$2_0$509	= .
+                                   1034 	.globl	C$input_manager.c$89$2_0$509
+                                   1035 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:89: for(u8 dev = 0; dev < IPM_DEVICE_MAX; ++dev)
+    000000FD 0C               [ 4] 1036 	inc	c
+    000000FE 18 9F            [12] 1037 	jr	00109$
+    00000100                       1038 00102$:
+                         00000100  1039 	C$input_manager.c$102$1_0$508	= .
+                                   1040 	.globl	C$input_manager.c$102$1_0$508
+                                   1041 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:102: g_IPM.EventsNum = 0;
+    00000100 21r70r00         [10] 1042 	ld	hl, #(_g_IPM + 112)
+    00000103 36 00            [10] 1043 	ld	(hl), #0x00
+                         00000105  1044 	C$input_manager.c$103$1_0$508	= .
+                                   1045 	.globl	C$input_manager.c$103$1_0$508
+                                   1046 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:103: g_IPM.Checker[IPM_EVENT_CLICK]             = CheckClick;
+    00000105 21r00r00         [10] 1047 	ld	hl, #_CheckClick
+    00000108 22r71r00         [16] 1048 	ld	((_g_IPM + 113)), hl
+                         0000010B  1049 	C$input_manager.c$104$1_0$508	= .
+                                   1050 	.globl	C$input_manager.c$104$1_0$508
+                                   1051 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:104: g_IPM.Checker[IPM_EVENT_RELEASE]           = CheckRelease;
+    0000010B 21r2Br00         [10] 1052 	ld	hl, #_CheckRelease
+    0000010E 22r79r00         [16] 1053 	ld	((_g_IPM + 121)), hl
+                         00000111  1054 	C$input_manager.c$105$1_0$508	= .
+                                   1055 	.globl	C$input_manager.c$105$1_0$508
+                                   1056 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:105: g_IPM.Checker[IPM_EVENT_HOLD]              = CheckHold;
+    00000111 21r45r00         [10] 1057 	ld	hl, #_CheckHold
+    00000114 22r73r00         [16] 1058 	ld	((_g_IPM + 115)), hl
+                         00000117  1059 	C$input_manager.c$106$1_0$508	= .
+                                   1060 	.globl	C$input_manager.c$106$1_0$508
+                                   1061 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:106: g_IPM.Checker[IPM_EVENT_DOUBLE_CLICK]      = CheckDoubleClick;
+    00000117 21r5Fr00         [10] 1062 	ld	hl, #_CheckDoubleClick
+    0000011A 22r75r00         [16] 1063 	ld	((_g_IPM + 117)), hl
+                         0000011D  1064 	C$input_manager.c$107$1_0$508	= .
+                                   1065 	.globl	C$input_manager.c$107$1_0$508
+                                   1066 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:107: g_IPM.Checker[IPM_EVENT_DOUBLE_CLICK_HOLD] = CheckDoubleClickHold;
+    0000011D 21r79r00         [10] 1067 	ld	hl, #_CheckDoubleClickHold
+    00000120 22r77r00         [16] 1068 	ld	((_g_IPM + 119)), hl
+                         00000123  1069 	C$input_manager.c$109$1_0$508	= .
+                                   1070 	.globl	C$input_manager.c$109$1_0$508
+                                   1071 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:109: if(config == NULL)
+    00000123 7A               [ 4] 1072 	ld	a, d
+    00000124 B3               [ 4] 1073 	or	a, e
+    00000125 20 03            [12] 1074 	jr	NZ, 00104$
+                         00000127  1075 	C$input_manager.c$110$1_0$508	= .
+                                   1076 	.globl	C$input_manager.c$110$1_0$508
+                                   1077 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:110: config = (IPM_Config*)&g_DefaultConfig;
+    00000127 11r19r00         [10] 1078 	ld	de, #_g_DefaultConfig
+    0000012A                       1079 00104$:
+                         0000012A  1080 	C$input_manager.c$112$1_0$508	= .
+                                   1081 	.globl	C$input_manager.c$112$1_0$508
+                                   1082 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:112: Mem_Copy(config, &g_IPM.Config, sizeof(g_IPM.Config));
+    0000012A EB               [ 4] 1083 	ex	de, hl
+    0000012B 11 12 00         [10] 1084 	ld	de, #0x0012
+    0000012E D5               [11] 1085 	push	de
+    0000012F 11r7Br00         [10] 1086 	ld	de, #(_g_IPM + 123)
+    00000132 CDr00r00         [17] 1087 	call	_Mem_Copy
+                         00000135  1088 	C$input_manager.c$113$1_0$508	= .
+                                   1089 	.globl	C$input_manager.c$113$1_0$508
+                                   1090 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:113: }
+    00000135 DD F9            [10] 1091 	ld	sp, ix
+    00000137 DD E1            [14] 1092 	pop	ix
+                         00000139  1093 	C$input_manager.c$113$1_0$508	= .
+                                   1094 	.globl	C$input_manager.c$113$1_0$508
+                         00000139  1095 	XG$IPM_Initialize$0$0	= .
+                                   1096 	.globl	XG$IPM_Initialize$0$0
+    00000139 C9               [10] 1097 	ret
+                         0000013A  1098 	G$IPM_Update$0$0	= .
+                                   1099 	.globl	G$IPM_Update$0$0
+                         0000013A  1100 	C$input_manager.c$117$1_0$513	= .
+                                   1101 	.globl	C$input_manager.c$117$1_0$513
+                                   1102 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:117: void IPM_Update()
+                                   1103 ;	---------------------------------
+                                   1104 ; Function IPM_Update
+                                   1105 ; ---------------------------------
+    0000013A                       1106 _IPM_Update::
+    0000013A DD E5            [15] 1107 	push	ix
+    0000013C DD 21 00 00      [14] 1108 	ld	ix,#0
+    00000140 DD 39            [15] 1109 	add	ix,sp
+    00000142 21 EE FF         [10] 1110 	ld	hl, #-18
+    00000145 39               [11] 1111 	add	hl, sp
+    00000146 F9               [ 6] 1112 	ld	sp, hl
+                         00000147  1113 	C$input_manager.c$120$3_0$515	= .
+                                   1114 	.globl	C$input_manager.c$120$3_0$515
+                                   1115 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:120: for(u8 dev = 0; dev < IPM_DEVICE_MAX; ++dev)
+    00000147 DD 36 FF 00      [19] 1116 	ld	-1 (ix), #0x00
+    0000014B                       1117 00200$:
+    0000014B DD 7E FF         [19] 1118 	ld	a, -1 (ix)
+    0000014E D6 04            [ 7] 1119 	sub	a, #0x04
+    00000150 D2r24r04         [10] 1120 	jp	NC, 00148$
+                         00000153  1121 	C$input_manager.c$122$3_0$515	= .
+                                   1122 	.globl	C$input_manager.c$122$3_0$515
+                                   1123 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:122: IPM_Process* proc = &g_IPM.Process[dev];
+    00000153 DD 7E FF         [19] 1124 	ld	a, -1 (ix)
+    00000156 87               [ 4] 1125 	add	a, a
+    00000157 87               [ 4] 1126 	add	a, a
+    00000158 87               [ 4] 1127 	add	a, a
+    00000159 C6r00            [ 7] 1128 	add	a, #<(_g_IPM)
+    0000015B 4F               [ 4] 1129 	ld	c, a
+    0000015C 3E 00            [ 7] 1130 	ld	a, #0x00
+    0000015E CEs00            [ 7] 1131 	adc	a, #>(_g_IPM)
+    00000160 DD 71 EE         [19] 1132 	ld	-18 (ix), c
+    00000163 DD 77 EF         [19] 1133 	ld	-17 (ix), a
+                         00000166  1134 	C$input_manager.c$123$2_0$513	= .
+                                   1135 	.globl	C$input_manager.c$123$2_0$513
+                                   1136 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:123: proc->PreviousStatus = proc->CurrentStatus;
+    00000166 C1               [10] 1137 	pop	bc
+    00000167 C5               [11] 1138 	push	bc
+    00000168 03               [ 6] 1139 	inc	bc
+    00000169 E1               [10] 1140 	pop	hl
+    0000016A E5               [11] 1141 	push	hl
+    0000016B 7E               [ 7] 1142 	ld	a, (hl)
+    0000016C 02               [ 7] 1143 	ld	(bc), a
+                         0000016D  1144 	C$input_manager.c$125$3_0$515	= .
+                                   1145 	.globl	C$input_manager.c$125$3_0$515
+                                   1146 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:125: if(dev <= IPM_DEVICE_JOYSTICK_2) // Get joystick current status
+    0000016D 3E 01            [ 7] 1147 	ld	a, #0x01
+    0000016F DD 96 FF         [19] 1148 	sub	a, -1 (ix)
+    00000172 38 1B            [12] 1149 	jr	C, 00114$
+                         00000174  1150 	C$input_manager.c$127$4_0$516	= .
+                                   1151 	.globl	C$input_manager.c$127$4_0$516
+                                   1152 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:127: proc->CurrentStatus = Joystick_Read((dev == IPM_DEVICE_JOYSTICK_1) ? JOY_PORT_1 : JOY_PORT_2);
+    00000174 E1               [10] 1153 	pop	hl
+    00000175 E5               [11] 1154 	push	hl
+    00000176 DD 7E FF         [19] 1155 	ld	a, -1 (ix)
+    00000179 B7               [ 4] 1156 	or	a, a
+    0000017A 20 05            [12] 1157 	jr	NZ, 00227$
+    0000017C 11 03 00         [10] 1158 	ld	de, #0x0003
+    0000017F 18 03            [12] 1159 	jr	00228$
+    00000181                       1160 00227$:
+    00000181 11 4C 00         [10] 1161 	ld	de, #0x004c
+    00000184                       1162 00228$:
+    00000184 E5               [11] 1163 	push	hl
+    00000185 6B               [ 4] 1164 	ld	l, e
+                                   1165 ;	spillPairReg hl
+                                   1166 ;	spillPairReg hl
+    00000186 CDr00r00         [17] 1167 	call	_Joystick_Read
+    00000189 7D               [ 4] 1168 	ld	a, l
+    0000018A E1               [10] 1169 	pop	hl
+    0000018B 77               [ 7] 1170 	ld	(hl), a
+    0000018C C3r32r02         [10] 1171 	jp	00256$
+    0000018F                       1172 00114$:
+                         0000018F  1173 	C$input_manager.c$131$4_0$517	= .
+                                   1174 	.globl	C$input_manager.c$131$4_0$517
+                                   1175 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:131: u8 ks = dev - IPM_DEVICE_KEYBOARD_1;
+    0000018F DD 7E FF         [19] 1176 	ld	a, -1 (ix)
+    00000192 3D               [ 4] 1177 	dec	a
+    00000193 3D               [ 4] 1178 	dec	a
+                         00000194  1179 	C$input_manager.c$132$4_0$517	= .
+                                   1180 	.globl	C$input_manager.c$132$4_0$517
+                                   1181 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:132: IPM_KeySet* keySet = &g_IPM.Config.KeySet[ks];
+    00000194 5F               [ 4] 1182 	ld	e, a
+    00000195 87               [ 4] 1183 	add	a, a
+    00000196 83               [ 4] 1184 	add	a, e
+    00000197 87               [ 4] 1185 	add	a, a
+    00000198 C6r81            [ 7] 1186 	add	a, #<((_g_IPM + 129))
+    0000019A 5F               [ 4] 1187 	ld	e, a
+    0000019B 3E 00            [ 7] 1188 	ld	a, #0x00
+    0000019D CEs00            [ 7] 1189 	adc	a, #>((_g_IPM + 129))
+    0000019F 57               [ 4] 1190 	ld	d, a
+                         000001A0  1191 	C$input_manager.c$134$4_0$517	= .
+                                   1192 	.globl	C$input_manager.c$134$4_0$517
+                                   1193 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:134: u8 flag = 0xFF;
+    000001A0 DD 36 FE FF      [19] 1194 	ld	-2 (ix), #0xff
+                         000001A4  1195 	C$input_manager.c$135$4_0$517	= .
+                                   1196 	.globl	C$input_manager.c$135$4_0$517
+                                   1197 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:135: if(Keyboard_IsKeyPressed(keySet->Up))
+    000001A4 1A               [ 7] 1198 	ld	a, (de)
+    000001A5 6F               [ 4] 1199 	ld	l, a
+                                   1200 ;	spillPairReg hl
+                                   1201 ;	spillPairReg hl
+    000001A6 C5               [11] 1202 	push	bc
+    000001A7 D5               [11] 1203 	push	de
+    000001A8 7D               [ 4] 1204 	ld	a, l
+    000001A9 CDr00r00         [17] 1205 	call	_Keyboard_IsKeyPressed
+    000001AC D1               [10] 1206 	pop	de
+    000001AD C1               [10] 1207 	pop	bc
+    000001AE B7               [ 4] 1208 	or	a, a
+    000001AF 28 04            [12] 1209 	jr	Z, 00102$
+                         000001B1  1210 	C$input_manager.c$136$4_0$517	= .
+                                   1211 	.globl	C$input_manager.c$136$4_0$517
+                                   1212 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:136: flag &= ~JOY_INPUT_DIR_UP;
+    000001B1 DD 36 FE FE      [19] 1213 	ld	-2 (ix), #0xfe
+    000001B5                       1214 00102$:
+                         000001B5  1215 	C$input_manager.c$137$4_0$517	= .
+                                   1216 	.globl	C$input_manager.c$137$4_0$517
+                                   1217 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:137: if(Keyboard_IsKeyPressed(keySet->Right))
+    000001B5 6B               [ 4] 1218 	ld	l, e
+                                   1219 ;	spillPairReg hl
+                                   1220 ;	spillPairReg hl
+    000001B6 62               [ 4] 1221 	ld	h, d
+                                   1222 ;	spillPairReg hl
+                                   1223 ;	spillPairReg hl
+    000001B7 23               [ 6] 1224 	inc	hl
+    000001B8 6E               [ 7] 1225 	ld	l, (hl)
+                                   1226 ;	spillPairReg hl
+    000001B9 C5               [11] 1227 	push	bc
+    000001BA D5               [11] 1228 	push	de
+    000001BB 7D               [ 4] 1229 	ld	a, l
+    000001BC CDr00r00         [17] 1230 	call	_Keyboard_IsKeyPressed
+    000001BF D1               [10] 1231 	pop	de
+    000001C0 C1               [10] 1232 	pop	bc
+    000001C1 B7               [ 4] 1233 	or	a, a
+    000001C2 28 08            [12] 1234 	jr	Z, 00104$
+                         000001C4  1235 	C$input_manager.c$138$4_0$517	= .
+                                   1236 	.globl	C$input_manager.c$138$4_0$517
+                                   1237 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:138: flag &= ~JOY_INPUT_DIR_RIGHT;
+    000001C4 DD 7E FE         [19] 1238 	ld	a, -2 (ix)
+    000001C7 E6 F7            [ 7] 1239 	and	a, #0xf7
+    000001C9 DD 77 FE         [19] 1240 	ld	-2 (ix), a
+    000001CC                       1241 00104$:
+                         000001CC  1242 	C$input_manager.c$139$4_0$517	= .
+                                   1243 	.globl	C$input_manager.c$139$4_0$517
+                                   1244 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:139: if(Keyboard_IsKeyPressed(keySet->Down))
+    000001CC 6B               [ 4] 1245 	ld	l, e
+                                   1246 ;	spillPairReg hl
+                                   1247 ;	spillPairReg hl
+    000001CD 62               [ 4] 1248 	ld	h, d
+                                   1249 ;	spillPairReg hl
+                                   1250 ;	spillPairReg hl
+    000001CE 23               [ 6] 1251 	inc	hl
+    000001CF 23               [ 6] 1252 	inc	hl
+    000001D0 6E               [ 7] 1253 	ld	l, (hl)
+                                   1254 ;	spillPairReg hl
+    000001D1 C5               [11] 1255 	push	bc
+    000001D2 D5               [11] 1256 	push	de
+    000001D3 7D               [ 4] 1257 	ld	a, l
+    000001D4 CDr00r00         [17] 1258 	call	_Keyboard_IsKeyPressed
+    000001D7 D1               [10] 1259 	pop	de
+    000001D8 C1               [10] 1260 	pop	bc
+    000001D9 B7               [ 4] 1261 	or	a, a
+    000001DA 28 08            [12] 1262 	jr	Z, 00106$
+                         000001DC  1263 	C$input_manager.c$140$4_0$517	= .
+                                   1264 	.globl	C$input_manager.c$140$4_0$517
+                                   1265 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:140: flag &= ~JOY_INPUT_DIR_DOWN;
+    000001DC DD 7E FE         [19] 1266 	ld	a, -2 (ix)
+    000001DF E6 FD            [ 7] 1267 	and	a, #0xfd
+    000001E1 DD 77 FE         [19] 1268 	ld	-2 (ix), a
+    000001E4                       1269 00106$:
+                         000001E4  1270 	C$input_manager.c$141$4_0$517	= .
+                                   1271 	.globl	C$input_manager.c$141$4_0$517
+                                   1272 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:141: if(Keyboard_IsKeyPressed(keySet->Left))
+    000001E4 6B               [ 4] 1273 	ld	l, e
+                                   1274 ;	spillPairReg hl
+                                   1275 ;	spillPairReg hl
+    000001E5 62               [ 4] 1276 	ld	h, d
+                                   1277 ;	spillPairReg hl
+                                   1278 ;	spillPairReg hl
+    000001E6 23               [ 6] 1279 	inc	hl
+    000001E7 23               [ 6] 1280 	inc	hl
+    000001E8 23               [ 6] 1281 	inc	hl
+    000001E9 6E               [ 7] 1282 	ld	l, (hl)
+                                   1283 ;	spillPairReg hl
+    000001EA C5               [11] 1284 	push	bc
+    000001EB D5               [11] 1285 	push	de
+    000001EC 7D               [ 4] 1286 	ld	a, l
+    000001ED CDr00r00         [17] 1287 	call	_Keyboard_IsKeyPressed
+    000001F0 D1               [10] 1288 	pop	de
+    000001F1 C1               [10] 1289 	pop	bc
+    000001F2 B7               [ 4] 1290 	or	a, a
+    000001F3 28 08            [12] 1291 	jr	Z, 00108$
+                         000001F5  1292 	C$input_manager.c$142$4_0$517	= .
+                                   1293 	.globl	C$input_manager.c$142$4_0$517
+                                   1294 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:142: flag &= ~JOY_INPUT_DIR_LEFT;
+    000001F5 DD 7E FE         [19] 1295 	ld	a, -2 (ix)
+    000001F8 E6 FB            [ 7] 1296 	and	a, #0xfb
+    000001FA DD 77 FE         [19] 1297 	ld	-2 (ix), a
+    000001FD                       1298 00108$:
+                         000001FD  1299 	C$input_manager.c$143$4_0$517	= .
+                                   1300 	.globl	C$input_manager.c$143$4_0$517
+                                   1301 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:143: if(Keyboard_IsKeyPressed(keySet->TriggerA))
+    000001FD D5               [11] 1302 	push	de
+    000001FE FD E1            [14] 1303 	pop	iy
+    00000200 FD 6E 04         [19] 1304 	ld	l, 4 (iy)
+                                   1305 ;	spillPairReg hl
+    00000203 C5               [11] 1306 	push	bc
+    00000204 D5               [11] 1307 	push	de
+    00000205 7D               [ 4] 1308 	ld	a, l
+    00000206 CDr00r00         [17] 1309 	call	_Keyboard_IsKeyPressed
+    00000209 D1               [10] 1310 	pop	de
+    0000020A C1               [10] 1311 	pop	bc
+    0000020B B7               [ 4] 1312 	or	a, a
+    0000020C 28 08            [12] 1313 	jr	Z, 00110$
+                         0000020E  1314 	C$input_manager.c$144$4_0$517	= .
+                                   1315 	.globl	C$input_manager.c$144$4_0$517
+                                   1316 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:144: flag &= ~JOY_INPUT_TRIGGER_A;
+    0000020E DD 7E FE         [19] 1317 	ld	a, -2 (ix)
+    00000211 E6 EF            [ 7] 1318 	and	a, #0xef
+    00000213 DD 77 FE         [19] 1319 	ld	-2 (ix), a
+    00000216                       1320 00110$:
+                         00000216  1321 	C$input_manager.c$145$4_0$517	= .
+                                   1322 	.globl	C$input_manager.c$145$4_0$517
+                                   1323 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:145: if(Keyboard_IsKeyPressed(keySet->TriggerB))
+    00000216 21 05 00         [10] 1324 	ld	hl, #5
+    00000219 19               [11] 1325 	add	hl, de
+    0000021A 5E               [ 7] 1326 	ld	e, (hl)
+    0000021B C5               [11] 1327 	push	bc
+    0000021C 7B               [ 4] 1328 	ld	a, e
+    0000021D CDr00r00         [17] 1329 	call	_Keyboard_IsKeyPressed
+    00000220 C1               [10] 1330 	pop	bc
+    00000221 B7               [ 4] 1331 	or	a, a
+    00000222 28 08            [12] 1332 	jr	Z, 00112$
+                         00000224  1333 	C$input_manager.c$146$4_0$517	= .
+                                   1334 	.globl	C$input_manager.c$146$4_0$517
+                                   1335 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:146: flag &= ~JOY_INPUT_TRIGGER_B;
+    00000224 DD 7E FE         [19] 1336 	ld	a, -2 (ix)
+    00000227 E6 DF            [ 7] 1337 	and	a, #0xdf
+    00000229 DD 77 FE         [19] 1338 	ld	-2 (ix), a
+    0000022C                       1339 00112$:
+                         0000022C  1340 	C$input_manager.c$148$4_0$517	= .
+                                   1341 	.globl	C$input_manager.c$148$4_0$517
+                                   1342 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:148: proc->CurrentStatus = flag;
+    0000022C E1               [10] 1343 	pop	hl
+    0000022D E5               [11] 1344 	push	hl
+    0000022E DD 7E FE         [19] 1345 	ld	a, -2 (ix)
+    00000231 77               [ 7] 1346 	ld	(hl), a
+                         00000232  1347 	C$input_manager.c$152$2_0$513	= .
+                                   1348 	.globl	C$input_manager.c$152$2_0$513
+                                   1349 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:152: for(in = 0; in < IPM_INPUT_MAX; ++in)
+    00000232                       1350 00256$:
+    00000232 DD 7E EE         [19] 1351 	ld	a, -18 (ix)
+    00000235 C6 02            [ 7] 1352 	add	a, #0x02
+    00000237 DD 77 F0         [19] 1353 	ld	-16 (ix), a
+    0000023A DD 7E EF         [19] 1354 	ld	a, -17 (ix)
+    0000023D CE 00            [ 7] 1355 	adc	a, #0x00
+    0000023F DD 77 F1         [19] 1356 	ld	-15 (ix), a
+    00000242 DD 71 F2         [19] 1357 	ld	-14 (ix), c
+    00000245 DD 70 F3         [19] 1358 	ld	-13 (ix), b
+    00000248 DD 71 F4         [19] 1359 	ld	-12 (ix), c
+    0000024B DD 70 F5         [19] 1360 	ld	-11 (ix), b
+    0000024E DD 7E EE         [19] 1361 	ld	a, -18 (ix)
+    00000251 C6 05            [ 7] 1362 	add	a, #0x05
+    00000253 DD 77 F6         [19] 1363 	ld	-10 (ix), a
+    00000256 DD 7E EF         [19] 1364 	ld	a, -17 (ix)
+    00000259 CE 00            [ 7] 1365 	adc	a, #0x00
+    0000025B DD 77 F7         [19] 1366 	ld	-9 (ix), a
+    0000025E 1E 00            [ 7] 1367 	ld	e, #0x00
+    00000260                       1368 00197$:
+                         00000260  1369 	C$input_manager.c$155$2_0$513	= .
+                                   1370 	.globl	C$input_manager.c$155$2_0$513
+                                   1371 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:155: if(proc->Timer[in] < 0xFF)
+    00000260 7B               [ 4] 1372 	ld	a, e
+    00000261 DD 86 F6         [19] 1373 	add	a, -10 (ix)
+    00000264 DD 77 F8         [19] 1374 	ld	-8 (ix), a
+    00000267 3E 00            [ 7] 1375 	ld	a, #0x00
+    00000269 DD 8E F7         [19] 1376 	adc	a, -9 (ix)
+    0000026C DD 77 F9         [19] 1377 	ld	-7 (ix), a
+    0000026F DD 6E F8         [19] 1378 	ld	l, -8 (ix)
+    00000272 DD 66 F9         [19] 1379 	ld	h, -7 (ix)
+    00000275 7E               [ 7] 1380 	ld	a, (hl)
+    00000276 FE FF            [ 7] 1381 	cp	a, #0xff
+    00000278 30 08            [12] 1382 	jr	NC, 00117$
+                         0000027A  1383 	C$input_manager.c$156$5_1$520	= .
+                                   1384 	.globl	C$input_manager.c$156$5_1$520
+                                   1385 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:156: proc->Timer[in]++;
+    0000027A 3C               [ 4] 1386 	inc	a
+    0000027B DD 6E F8         [19] 1387 	ld	l, -8 (ix)
+    0000027E DD 66 F9         [19] 1388 	ld	h, -7 (ix)
+    00000281 77               [ 7] 1389 	ld	(hl), a
+    00000282                       1390 00117$:
+                         00000282  1391 	C$input_manager.c$159$2_0$513	= .
+                                   1392 	.globl	C$input_manager.c$159$2_0$513
+                                   1393 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:159: if((proc->State[in] & IPM_STATE_PRESSMASK) == IPM_STATE_PRESS) // PRESS >> ON
+    00000282 7B               [ 4] 1394 	ld	a, e
+    00000283 DD 86 F0         [19] 1395 	add	a, -16 (ix)
+    00000286 DD 77 FA         [19] 1396 	ld	-6 (ix), a
+    00000289 3E 00            [ 7] 1397 	ld	a, #0x00
+    0000028B DD 8E F1         [19] 1398 	adc	a, -15 (ix)
+    0000028E DD 77 FB         [19] 1399 	ld	-5 (ix), a
+                         00000291  1400 	C$input_manager.c$200$2_0$513	= .
+                                   1401 	.globl	C$input_manager.c$200$2_0$513
+                                   1402 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:200: proc->State[in] &= ~IPM_STATE_PRESSMASK;
+    00000291 DD 6E FA         [19] 1403 	ld	l, -6 (ix)
+    00000294 DD 66 FB         [19] 1404 	ld	h, -5 (ix)
+    00000297 56               [ 7] 1405 	ld	d, (hl)
+                         00000298  1406 	C$input_manager.c$159$2_0$513	= .
+                                   1407 	.globl	C$input_manager.c$159$2_0$513
+                                   1408 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:159: if((proc->State[in] & IPM_STATE_PRESSMASK) == IPM_STATE_PRESS) // PRESS >> ON
+    00000298 DD 72 FC         [19] 1409 	ld	-4 (ix), d
+    0000029B DD 36 FD 00      [19] 1410 	ld	-3 (ix), #0x00
+    0000029F DD 7E FC         [19] 1411 	ld	a, -4 (ix)
+    000002A2 E6 03            [ 7] 1412 	and	a, #0x03
+    000002A4 4F               [ 4] 1413 	ld	c, a
+    000002A5 06 00            [ 7] 1414 	ld	b, #0x00
+                         000002A7  1415 	C$input_manager.c$161$2_0$513	= .
+                                   1416 	.globl	C$input_manager.c$161$2_0$513
+                                   1417 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:161: proc->State[in] &= ~IPM_STATE_PRESSMASK;
+    000002A7 7A               [ 4] 1418 	ld	a, d
+    000002A8 E6 FC            [ 7] 1419 	and	a, #0xfc
+    000002AA DD 77 FE         [19] 1420 	ld	-2 (ix), a
+                         000002AD  1421 	C$input_manager.c$159$5_1$520	= .
+                                   1422 	.globl	C$input_manager.c$159$5_1$520
+                                   1423 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:159: if((proc->State[in] & IPM_STATE_PRESSMASK) == IPM_STATE_PRESS) // PRESS >> ON
+    000002AD 79               [ 4] 1424 	ld	a, c
+    000002AE 3D               [ 4] 1425 	dec	a
+    000002AF B0               [ 4] 1426 	or	a, b
+    000002B0 20 19            [12] 1427 	jr	NZ, 00133$
+                         000002B2  1428 	C$input_manager.c$161$6_1$521	= .
+                                   1429 	.globl	C$input_manager.c$161$6_1$521
+                                   1430 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:161: proc->State[in] &= ~IPM_STATE_PRESSMASK;
+    000002B2 DD 6E FA         [19] 1431 	ld	l, -6 (ix)
+    000002B5 DD 66 FB         [19] 1432 	ld	h, -5 (ix)
+    000002B8 DD 7E FE         [19] 1433 	ld	a, -2 (ix)
+    000002BB 77               [ 7] 1434 	ld	(hl), a
+                         000002BC  1435 	C$input_manager.c$162$6_1$521	= .
+                                   1436 	.globl	C$input_manager.c$162$6_1$521
+                                   1437 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:162: proc->State[in] |= IPM_STATE_ON;
+    000002BC DD 7E FE         [19] 1438 	ld	a, -2 (ix)
+    000002BF CB CF            [ 8] 1439 	set	1, a
+    000002C1 DD 6E FA         [19] 1440 	ld	l, -6 (ix)
+    000002C4 DD 66 FB         [19] 1441 	ld	h, -5 (ix)
+    000002C7 77               [ 7] 1442 	ld	(hl), a
+    000002C8 C3r55r03         [10] 1443 	jp	00134$
+    000002CB                       1444 00133$:
+                         000002CB  1445 	C$input_manager.c$164$5_1$520	= .
+                                   1446 	.globl	C$input_manager.c$164$5_1$520
+                                   1447 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:164: else if((proc->State[in] & IPM_STATE_PRESSMASK) == IPM_STATE_RELEASE) // RELEASE >> OFF
+    000002CB 79               [ 4] 1448 	ld	a, c
+    000002CC D6 03            [ 7] 1449 	sub	a, #0x03
+    000002CE B0               [ 4] 1450 	or	a, b
+    000002CF 20 1F            [12] 1451 	jr	NZ, 00130$
+                         000002D1  1452 	C$input_manager.c$166$6_1$522	= .
+                                   1453 	.globl	C$input_manager.c$166$6_1$522
+                                   1454 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:166: proc->State[in] &= ~IPM_STATE_PRESSMASK;
+    000002D1 DD 6E FA         [19] 1455 	ld	l, -6 (ix)
+    000002D4 DD 66 FB         [19] 1456 	ld	h, -5 (ix)
+    000002D7 DD 7E FE         [19] 1457 	ld	a, -2 (ix)
+    000002DA 77               [ 7] 1458 	ld	(hl), a
+                         000002DB  1459 	C$input_manager.c$167$6_1$522	= .
+                                   1460 	.globl	C$input_manager.c$167$6_1$522
+                                   1461 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:167: proc->State[in] &= ~IPM_STATE_HOLDMASK;
+    000002DB DD 7E FE         [19] 1462 	ld	a, -2 (ix)
+    000002DE E6 CF            [ 7] 1463 	and	a, #0xcf
+    000002E0 DD 6E FA         [19] 1464 	ld	l, -6 (ix)
+    000002E3 DD 66 FB         [19] 1465 	ld	h, -5 (ix)
+    000002E6 77               [ 7] 1466 	ld	(hl), a
+                         000002E7  1467 	C$input_manager.c$168$6_1$522	= .
+                                   1468 	.globl	C$input_manager.c$168$6_1$522
+                                   1469 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:168: proc->State[in] |= IPM_STATE_OFF;
+    000002E7 DD 6E FA         [19] 1470 	ld	l, -6 (ix)
+    000002EA DD 66 FB         [19] 1471 	ld	h, -5 (ix)
+    000002ED 77               [ 7] 1472 	ld	(hl), a
+    000002EE 18 65            [12] 1473 	jr	00134$
+    000002F0                       1474 00130$:
+                         000002F0  1475 	C$input_manager.c$170$5_1$520	= .
+                                   1476 	.globl	C$input_manager.c$170$5_1$520
+                                   1477 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:170: else if(((proc->State[in] & IPM_STATE_HOLDMASK) == 0) && ((proc->State[in] & IPM_STATE_PRESSMASK) == IPM_STATE_ON) && (proc->Timer[in] > g_IPM.Config.HoldTimer)) // ON >> ON + HOLD
+    000002F0 7A               [ 4] 1478 	ld	a, d
+    000002F1 E6 30            [ 7] 1479 	and	a, #0x30
+    000002F3 20 20            [12] 1480 	jr	NZ, 00125$
+    000002F5 79               [ 4] 1481 	ld	a, c
+    000002F6 D6 02            [ 7] 1482 	sub	a, #0x02
+    000002F8 B0               [ 4] 1483 	or	a, b
+    000002F9 20 1A            [12] 1484 	jr	NZ, 00125$
+    000002FB 21r7Fr00         [10] 1485 	ld	hl, #_g_IPM + 127
+    000002FE 4E               [ 7] 1486 	ld	c, (hl)
+    000002FF DD 6E F8         [19] 1487 	ld	l, -8 (ix)
+    00000302 DD 66 F9         [19] 1488 	ld	h, -7 (ix)
+    00000305 46               [ 7] 1489 	ld	b, (hl)
+    00000306 79               [ 4] 1490 	ld	a, c
+    00000307 90               [ 4] 1491 	sub	a, b
+    00000308 30 0B            [12] 1492 	jr	NC, 00125$
+                         0000030A  1493 	C$input_manager.c$172$6_1$523	= .
+                                   1494 	.globl	C$input_manager.c$172$6_1$523
+                                   1495 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:172: proc->State[in] |= IPM_STATE_HOLD;
+    0000030A CB E2            [ 8] 1496 	set	4, d
+    0000030C DD 6E FA         [19] 1497 	ld	l, -6 (ix)
+    0000030F DD 66 FB         [19] 1498 	ld	h, -5 (ix)
+    00000312 72               [ 7] 1499 	ld	(hl), d
+    00000313 18 40            [12] 1500 	jr	00134$
+    00000315                       1501 00125$:
+                         00000315  1502 	C$input_manager.c$174$5_1$520	= .
+                                   1503 	.globl	C$input_manager.c$174$5_1$520
+                                   1504 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:174: else if(((proc->State[in] & IPM_STATE_HOLDMASK) == IPM_STATE_HOLD)) // ON + HOLD >> ON + HOLDING
+    00000315 DD 7E FC         [19] 1505 	ld	a, -4 (ix)
+    00000318 E6 30            [ 7] 1506 	and	a, #0x30
+    0000031A 4F               [ 4] 1507 	ld	c, a
+    0000031B 06 00            [ 7] 1508 	ld	b, #0x00
+    0000031D 79               [ 4] 1509 	ld	a, c
+    0000031E D6 10            [ 7] 1510 	sub	a, #0x10
+    00000320 B0               [ 4] 1511 	or	a, b
+    00000321 20 15            [12] 1512 	jr	NZ, 00122$
+                         00000323  1513 	C$input_manager.c$176$6_1$524	= .
+                                   1514 	.globl	C$input_manager.c$176$6_1$524
+                                   1515 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:176: proc->State[in] &= ~IPM_STATE_HOLDMASK;
+    00000323 7A               [ 4] 1516 	ld	a, d
+    00000324 E6 CF            [ 7] 1517 	and	a, #0xcf
+    00000326 DD 6E FA         [19] 1518 	ld	l, -6 (ix)
+    00000329 DD 66 FB         [19] 1519 	ld	h, -5 (ix)
+    0000032C 77               [ 7] 1520 	ld	(hl), a
+                         0000032D  1521 	C$input_manager.c$177$6_1$524	= .
+                                   1522 	.globl	C$input_manager.c$177$6_1$524
+                                   1523 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:177: proc->State[in] |= IPM_STATE_HOLDING;
+    0000032D CB EF            [ 8] 1524 	set	5, a
+    0000032F DD 6E FA         [19] 1525 	ld	l, -6 (ix)
+    00000332 DD 66 FB         [19] 1526 	ld	h, -5 (ix)
+    00000335 77               [ 7] 1527 	ld	(hl), a
+    00000336 18 1D            [12] 1528 	jr	00134$
+    00000338                       1529 00122$:
+                         00000338  1530 	C$input_manager.c$179$5_1$520	= .
+                                   1531 	.globl	C$input_manager.c$179$5_1$520
+                                   1532 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:179: else if(((proc->State[in] & IPM_STATE_PRESSMASK) == IPM_STATE_OFF) && (proc->Timer[in] > g_IPM.Config.DoubleClickTimer)) // OFF + DBL >> OFF
+    00000338 7A               [ 4] 1533 	ld	a, d
+    00000339 E6 03            [ 7] 1534 	and	a, #0x03
+    0000033B 20 18            [12] 1535 	jr	NZ, 00134$
+    0000033D 21r80r00         [10] 1536 	ld	hl, #(_g_IPM + 128)
+    00000340 4E               [ 7] 1537 	ld	c, (hl)
+    00000341 DD 6E F8         [19] 1538 	ld	l, -8 (ix)
+    00000344 DD 66 F9         [19] 1539 	ld	h, -7 (ix)
+    00000347 46               [ 7] 1540 	ld	b, (hl)
+    00000348 79               [ 4] 1541 	ld	a, c
+    00000349 90               [ 4] 1542 	sub	a, b
+    0000034A 30 09            [12] 1543 	jr	NC, 00134$
+                         0000034C  1544 	C$input_manager.c$181$6_1$525	= .
+                                   1545 	.globl	C$input_manager.c$181$6_1$525
+                                   1546 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:181: proc->State[in] &= ~IPM_STATE_DOUBLE;
+    0000034C CB BA            [ 8] 1547 	res	7, d
+    0000034E DD 6E FA         [19] 1548 	ld	l, -6 (ix)
+    00000351 DD 66 FB         [19] 1549 	ld	h, -5 (ix)
+    00000354 72               [ 7] 1550 	ld	(hl), d
+    00000355                       1551 00134$:
+                         00000355  1552 	C$input_manager.c$123$2_0$513	= .
+                                   1553 	.globl	C$input_manager.c$123$2_0$513
+                                   1554 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:123: proc->PreviousStatus = proc->CurrentStatus;
+    00000355 E1               [10] 1555 	pop	hl
+    00000356 E5               [11] 1556 	push	hl
+    00000357 7E               [ 7] 1557 	ld	a, (hl)
+    00000358 DD 77 FE         [19] 1558 	ld	-2 (ix), a
+                         0000035B  1559 	C$input_manager.c$186$5_2$526	= .
+                                   1560 	.globl	C$input_manager.c$186$5_2$526
+                                   1561 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:186: if(in == IPM_INPUT_STICK)
+    0000035B 7B               [ 4] 1562 	ld	a, e
+    0000035C B7               [ 4] 1563 	or	a, a
+    0000035D 20 2E            [12] 1564 	jr	NZ, 00136$
+                         0000035F  1565 	C$input_manager.c$188$6_2$527	= .
+                                   1566 	.globl	C$input_manager.c$188$6_2$527
+                                   1567 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:188: curOn = (proc->CurrentStatus & JOY_INPUT_DIR_MASK) != JOY_INPUT_DIR_MASK;
+    0000035F DD 7E FE         [19] 1568 	ld	a, -2 (ix)
+    00000362 E6 0F            [ 7] 1569 	and	a, #0x0f
+    00000364 4F               [ 4] 1570 	ld	c, a
+    00000365 06 00            [ 7] 1571 	ld	b, #0x00
+    00000367 79               [ 4] 1572 	ld	a, c
+    00000368 D6 0F            [ 7] 1573 	sub	a, #0x0f
+    0000036A B0               [ 4] 1574 	or	a, b
+    0000036B 3E 01            [ 7] 1575 	ld	a, #0x01
+    0000036D 28 01            [12] 1576 	jr	Z, 00554$
+    0000036F AF               [ 4] 1577 	xor	a, a
+    00000370                       1578 00554$:
+    00000370 EE 01            [ 7] 1579 	xor	a, #0x01
+    00000372 4F               [ 4] 1580 	ld	c, a
+                         00000373  1581 	C$input_manager.c$189$6_2$527	= .
+                                   1582 	.globl	C$input_manager.c$189$6_2$527
+                                   1583 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:189: prevOn = (proc->PreviousStatus & JOY_INPUT_DIR_MASK) != JOY_INPUT_DIR_MASK;
+    00000373 DD 6E F4         [19] 1584 	ld	l, -12 (ix)
+    00000376 DD 66 F5         [19] 1585 	ld	h, -11 (ix)
+    00000379 7E               [ 7] 1586 	ld	a, (hl)
+    0000037A E6 0F            [ 7] 1587 	and	a, #0x0f
+    0000037C 16 00            [ 7] 1588 	ld	d, #0x00
+    0000037E D6 0F            [ 7] 1589 	sub	a, #0x0f
+    00000380 B2               [ 4] 1590 	or	a, d
+    00000381 3E 01            [ 7] 1591 	ld	a, #0x01
+    00000383 28 01            [12] 1592 	jr	Z, 00556$
+    00000385 AF               [ 4] 1593 	xor	a, a
+    00000386                       1594 00556$:
+    00000386 EE 01            [ 7] 1595 	xor	a, #0x01
+    00000388 DD 77 FE         [19] 1596 	ld	-2 (ix), a
+    0000038B 18 24            [12] 1597 	jr	00137$
+    0000038D                       1598 00136$:
+                         0000038D  1599 	C$input_manager.c$193$6_2$528	= .
+                                   1600 	.globl	C$input_manager.c$193$6_2$528
+                                   1601 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:193: u8 mask = (in == IPM_INPUT_BUTTON_A) ? JOY_INPUT_TRIGGER_A : JOY_INPUT_TRIGGER_B;
+    0000038D 7B               [ 4] 1602 	ld	a, e
+    0000038E 3D               [ 4] 1603 	dec	a
+    0000038F 20 04            [12] 1604 	jr	NZ, 00229$
+    00000391 06 10            [ 7] 1605 	ld	b, #0x10
+    00000393 18 02            [12] 1606 	jr	00230$
+    00000395                       1607 00229$:
+    00000395 06 20            [ 7] 1608 	ld	b, #0x20
+    00000397                       1609 00230$:
+                         00000397  1610 	C$input_manager.c$194$6_2$528	= .
+                                   1611 	.globl	C$input_manager.c$194$6_2$528
+                                   1612 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:194: curOn = (proc->CurrentStatus & mask) == 0;
+    00000397 DD 7E FE         [19] 1613 	ld	a, -2 (ix)
+    0000039A A0               [ 4] 1614 	and	a,b
+    0000039B 3E 01            [ 7] 1615 	ld	a, #0x01
+    0000039D 28 01            [12] 1616 	jr	Z, 00560$
+    0000039F AF               [ 4] 1617 	xor	a, a
+    000003A0                       1618 00560$:
+    000003A0 4F               [ 4] 1619 	ld	c, a
+                         000003A1  1620 	C$input_manager.c$195$6_2$528	= .
+                                   1621 	.globl	C$input_manager.c$195$6_2$528
+                                   1622 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:195: prevOn = (proc->PreviousStatus & mask) == 0;
+    000003A1 DD 6E F2         [19] 1623 	ld	l, -14 (ix)
+    000003A4 DD 66 F3         [19] 1624 	ld	h, -13 (ix)
+    000003A7 7E               [ 7] 1625 	ld	a, (hl)
+    000003A8 A0               [ 4] 1626 	and	a,b
+    000003A9 3E 01            [ 7] 1627 	ld	a, #0x01
+    000003AB 28 01            [12] 1628 	jr	Z, 00562$
+    000003AD AF               [ 4] 1629 	xor	a, a
+    000003AE                       1630 00562$:
+    000003AE DD 77 FE         [19] 1631 	ld	-2 (ix), a
+    000003B1                       1632 00137$:
+                         000003B1  1633 	C$input_manager.c$198$5_2$526	= .
+                                   1634 	.globl	C$input_manager.c$198$5_2$526
+                                   1635 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:198: if(curOn && !prevOn) // OFF >> PRESS
+    000003B1 79               [ 4] 1636 	ld	a, c
+    000003B2 B7               [ 4] 1637 	or	a, a
+    000003B3 28 48            [12] 1638 	jr	Z, 00144$
+    000003B5 DD 7E FE         [19] 1639 	ld	a, -2 (ix)
+    000003B8 B7               [ 4] 1640 	or	a, a
+    000003B9 20 42            [12] 1641 	jr	NZ, 00144$
+                         000003BB  1642 	C$input_manager.c$200$6_2$529	= .
+                                   1643 	.globl	C$input_manager.c$200$6_2$529
+                                   1644 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:200: proc->State[in] &= ~IPM_STATE_PRESSMASK;
+    000003BB DD 6E FA         [19] 1645 	ld	l, -6 (ix)
+    000003BE DD 66 FB         [19] 1646 	ld	h, -5 (ix)
+    000003C1 7E               [ 7] 1647 	ld	a, (hl)
+    000003C2 E6 FC            [ 7] 1648 	and	a, #0xfc
+    000003C4 DD 6E FA         [19] 1649 	ld	l, -6 (ix)
+    000003C7 DD 66 FB         [19] 1650 	ld	h, -5 (ix)
+    000003CA 77               [ 7] 1651 	ld	(hl), a
+                         000003CB  1652 	C$input_manager.c$201$6_2$529	= .
+                                   1653 	.globl	C$input_manager.c$201$6_2$529
+                                   1654 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:201: proc->State[in] |= IPM_STATE_PRESS;
+    000003CB CB C7            [ 8] 1655 	set	0, a
+    000003CD DD 6E FA         [19] 1656 	ld	l, -6 (ix)
+    000003D0 DD 66 FB         [19] 1657 	ld	h, -5 (ix)
+    000003D3 77               [ 7] 1658 	ld	(hl), a
+                         000003D4  1659 	C$input_manager.c$202$6_2$529	= .
+                                   1660 	.globl	C$input_manager.c$202$6_2$529
+                                   1661 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:202: if(proc->Timer[in] <= g_IPM.Config.DoubleClickTimer)
+    000003D4 21r80r00         [10] 1662 	ld	hl, #(_g_IPM + 128)
+    000003D7 4E               [ 7] 1663 	ld	c, (hl)
+    000003D8 DD 6E F8         [19] 1664 	ld	l, -8 (ix)
+    000003DB DD 66 F9         [19] 1665 	ld	h, -7 (ix)
+    000003DE 46               [ 7] 1666 	ld	b, (hl)
+    000003DF 79               [ 4] 1667 	ld	a, c
+    000003E0 90               [ 4] 1668 	sub	a, b
+    000003E1 38 10            [12] 1669 	jr	C, 00139$
+                         000003E3  1670 	C$input_manager.c$203$6_2$529	= .
+                                   1671 	.globl	C$input_manager.c$203$6_2$529
+                                   1672 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:203: proc->State[in] |= IPM_STATE_DOUBLE;
+    000003E3 DD 6E FA         [19] 1673 	ld	l, -6 (ix)
+    000003E6 DD 66 FB         [19] 1674 	ld	h, -5 (ix)
+    000003E9 7E               [ 7] 1675 	ld	a, (hl)
+    000003EA CB FF            [ 8] 1676 	set	7, a
+    000003EC DD 6E FA         [19] 1677 	ld	l, -6 (ix)
+    000003EF DD 66 FB         [19] 1678 	ld	h, -5 (ix)
+    000003F2 77               [ 7] 1679 	ld	(hl), a
+    000003F3                       1680 00139$:
+                         000003F3  1681 	C$input_manager.c$204$6_2$529	= .
+                                   1682 	.globl	C$input_manager.c$204$6_2$529
+                                   1683 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:204: proc->Timer[in] = 0;
+    000003F3 DD 6E F8         [19] 1684 	ld	l, -8 (ix)
+    000003F6 DD 66 F9         [19] 1685 	ld	h, -7 (ix)
+    000003F9 36 00            [10] 1686 	ld	(hl), #0x00
+    000003FB 18 1A            [12] 1687 	jr	00198$
+    000003FD                       1688 00144$:
+                         000003FD  1689 	C$input_manager.c$206$5_2$526	= .
+                                   1690 	.globl	C$input_manager.c$206$5_2$526
+                                   1691 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:206: else if(!curOn && prevOn) // ON >> RELEASE
+    000003FD 79               [ 4] 1692 	ld	a, c
+    000003FE B7               [ 4] 1693 	or	a, a
+    000003FF 20 16            [12] 1694 	jr	NZ, 00198$
+    00000401 DD 7E FE         [19] 1695 	ld	a, -2 (ix)
+    00000404 B7               [ 4] 1696 	or	a, a
+    00000405 28 10            [12] 1697 	jr	Z, 00198$
+                         00000407  1698 	C$input_manager.c$208$6_2$530	= .
+                                   1699 	.globl	C$input_manager.c$208$6_2$530
+                                   1700 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:208: proc->State[in] = IPM_STATE_RELEASE;
+    00000407 DD 6E FA         [19] 1701 	ld	l, -6 (ix)
+    0000040A DD 66 FB         [19] 1702 	ld	h, -5 (ix)
+    0000040D 36 03            [10] 1703 	ld	(hl), #0x03
+                         0000040F  1704 	C$input_manager.c$209$6_2$530	= .
+                                   1705 	.globl	C$input_manager.c$209$6_2$530
+                                   1706 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:209: proc->Timer[in] = 0;
+    0000040F DD 6E F8         [19] 1707 	ld	l, -8 (ix)
+    00000412 DD 66 F9         [19] 1708 	ld	h, -7 (ix)
+    00000415 36 00            [10] 1709 	ld	(hl), #0x00
+    00000417                       1710 00198$:
+                         00000417  1711 	C$input_manager.c$152$4_1$519	= .
+                                   1712 	.globl	C$input_manager.c$152$4_1$519
+                                   1713 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:152: for(in = 0; in < IPM_INPUT_MAX; ++in)
+    00000417 1C               [ 4] 1714 	inc	e
+    00000418 7B               [ 4] 1715 	ld	a, e
+    00000419 D6 03            [ 7] 1716 	sub	a, #0x03
+    0000041B DAr60r02         [10] 1717 	jp	C, 00197$
+                         0000041E  1718 	C$input_manager.c$120$2_0$514	= .
+                                   1719 	.globl	C$input_manager.c$120$2_0$514
+                                   1720 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:120: for(u8 dev = 0; dev < IPM_DEVICE_MAX; ++dev)
+    0000041E DD 34 FF         [23] 1721 	inc	-1 (ix)
+    00000421 C3r4Br01         [10] 1722 	jp	00200$
+    00000424                       1723 00148$:
+                         00000424  1724 	C$input_manager.c$215$2_0$531	= .
+                                   1725 	.globl	C$input_manager.c$215$2_0$531
+                                   1726 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:215: for(u8 i = 0; i < g_IPM.EventsNum; ++i)
+    00000424 DD 36 FD 00      [19] 1727 	ld	-3 (ix), #0x00
+    00000428                       1728 00224$:
+    00000428 21r70r00         [10] 1729 	ld	hl, #_g_IPM + 112
+    0000042B DD 7E FD         [19] 1730 	ld	a,-3 (ix)
+    0000042E 96               [ 7] 1731 	sub	a,(hl)
+    0000042F D2r96r07         [10] 1732 	jp	NC, 00225$
+                         00000432  1733 	C$input_manager.c$217$3_0$532	= .
+                                   1734 	.globl	C$input_manager.c$217$3_0$532
+                                   1735 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:217: IPM_Event* entry = &g_IPM.Events[i];
+    00000432 01r20r00         [10] 1736 	ld	bc, #_g_IPM + 32
+    00000435 DD 6E FD         [19] 1737 	ld	l, -3 (ix)
+                                   1738 ;	spillPairReg hl
+                                   1739 ;	spillPairReg hl
+    00000438 5D               [ 4] 1740 	ld	e, l
+    00000439 29               [11] 1741 	add	hl, hl
+    0000043A 29               [11] 1742 	add	hl, hl
+    0000043B 19               [11] 1743 	add	hl, de
+    0000043C 26 00            [ 7] 1744 	ld	h, #0x00
+    0000043E 09               [11] 1745 	add	hl, bc
+                         0000043F  1746 	C$input_manager.c$219$3_0$532	= .
+                                   1747 	.globl	C$input_manager.c$219$3_0$532
+                                   1748 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:219: IPM_cb cb = entry->Callback;
+                                   1749 ;	spillPairReg hl
+                                   1750 ;	spillPairReg hl
+    0000043F DD 75 F9         [19] 1751 	ld	-7 (ix), l
+    00000442 DD 74 FA         [19] 1752 	ld	-6 (ix), h
+                                   1753 ;	spillPairReg hl
+                                   1754 ;	spillPairReg hl
+    00000445 23               [ 6] 1755 	inc	hl
+    00000446 23               [ 6] 1756 	inc	hl
+    00000447 23               [ 6] 1757 	inc	hl
+    00000448 7E               [ 7] 1758 	ld	a, (hl)
+    00000449 DD 77 F3         [19] 1759 	ld	-13 (ix), a
+    0000044C 23               [ 6] 1760 	inc	hl
+    0000044D 7E               [ 7] 1761 	ld	a, (hl)
+                         0000044E  1762 	C$input_manager.c$220$3_0$532	= .
+                                   1763 	.globl	C$input_manager.c$220$3_0$532
+                                   1764 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:220: if(cb == NULL)
+    0000044E DD 77 F4         [19] 1765 	ld	-12 (ix), a
+    00000451 DD B6 F3         [19] 1766 	or	a, -13 (ix)
+    00000454 CAr90r07         [10] 1767 	jp	Z, 00195$
+                         00000457  1768 	C$input_manager.c$223$3_0$532	= .
+                                   1769 	.globl	C$input_manager.c$223$3_0$532
+                                   1770 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:223: if(entry->Device < IPM_DEVICE_MAX)
+    00000457 DD 6E F9         [19] 1771 	ld	l, -7 (ix)
+    0000045A DD 66 FA         [19] 1772 	ld	h, -6 (ix)
+    0000045D 4E               [ 7] 1773 	ld	c, (hl)
+                         0000045E  1774 	C$input_manager.c$226$2_0$513	= .
+                                   1775 	.globl	C$input_manager.c$226$2_0$513
+                                   1776 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:226: if(entry->Event < IPM_EVENT_MAX)
+    0000045E DD 7E F9         [19] 1777 	ld	a, -7 (ix)
+    00000461 C6 02            [ 7] 1778 	add	a, #0x02
+    00000463 DD 77 FB         [19] 1779 	ld	-5 (ix), a
+    00000466 DD 7E FA         [19] 1780 	ld	a, -6 (ix)
+    00000469 CE 00            [ 7] 1781 	adc	a, #0x00
+    0000046B DD 77 FC         [19] 1782 	ld	-4 (ix), a
+                         0000046E  1783 	C$input_manager.c$229$2_0$513	= .
+                                   1784 	.globl	C$input_manager.c$229$2_0$513
+                                   1785 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:229: if(entry->Input < IPM_INPUT_MAX)
+    0000046E DD 7E F9         [19] 1786 	ld	a, -7 (ix)
+    00000471 C6 01            [ 7] 1787 	add	a, #0x01
+    00000473 DD 77 FE         [19] 1788 	ld	-2 (ix), a
+    00000476 DD 7E FA         [19] 1789 	ld	a, -6 (ix)
+    00000479 CE 00            [ 7] 1790 	adc	a, #0x00
+    0000047B DD 77 FF         [19] 1791 	ld	-1 (ix), a
+                         0000047E  1792 	C$input_manager.c$232$2_0$513	= .
+                                   1793 	.globl	C$input_manager.c$232$2_0$513
+                                   1794 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:232: if(g_IPM.Checker[ev](dev, in))
+                         0000047E  1795 	C$input_manager.c$223$3_0$532	= .
+                                   1796 	.globl	C$input_manager.c$223$3_0$532
+                                   1797 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:223: if(entry->Device < IPM_DEVICE_MAX)
+    0000047E 79               [ 4] 1798 	ld	a, c
+    0000047F D6 04            [ 7] 1799 	sub	a, #0x04
+    00000481 D2r12r06         [10] 1800 	jp	NC, 00289$
+                         00000484  1801 	C$input_manager.c$225$4_0$533	= .
+                                   1802 	.globl	C$input_manager.c$225$4_0$533
+                                   1803 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:225: u8 dev = entry->Device;
+    00000484 DD 71 F6         [19] 1804 	ld	-10 (ix), c
+                         00000487  1805 	C$input_manager.c$226$4_0$533	= .
+                                   1806 	.globl	C$input_manager.c$226$4_0$533
+                                   1807 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:226: if(entry->Event < IPM_EVENT_MAX)
+    00000487 DD 6E FB         [19] 1808 	ld	l, -5 (ix)
+    0000048A DD 66 FC         [19] 1809 	ld	h, -4 (ix)
+    0000048D 7E               [ 7] 1810 	ld	a, (hl)
+    0000048E FE 05            [ 7] 1811 	cp	a, #0x05
+    00000490 D2r18r05         [10] 1812 	jp	NC, 00274$
+                         00000493  1813 	C$input_manager.c$228$5_0$534	= .
+                                   1814 	.globl	C$input_manager.c$228$5_0$534
+                                   1815 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:228: u8 ev = entry->Event;
+    00000493 47               [ 4] 1816 	ld	b, a
+                         00000494  1817 	C$input_manager.c$229$5_0$534	= .
+                                   1818 	.globl	C$input_manager.c$229$5_0$534
+                                   1819 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:229: if(entry->Input < IPM_INPUT_MAX)
+    00000494 DD 6E FE         [19] 1820 	ld	l, -2 (ix)
+    00000497 DD 66 FF         [19] 1821 	ld	h, -1 (ix)
+    0000049A 4E               [ 7] 1822 	ld	c, (hl)
+                         0000049B  1823 	C$input_manager.c$232$2_0$513	= .
+                                   1824 	.globl	C$input_manager.c$232$2_0$513
+                                   1825 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:232: if(g_IPM.Checker[ev](dev, in))
+    0000049B 78               [ 4] 1826 	ld	a, b
+    0000049C 87               [ 4] 1827 	add	a, a
+    0000049D 5F               [ 4] 1828 	ld	e, a
+    0000049E 21r71r00         [10] 1829 	ld	hl, #(_g_IPM + 113)
+    000004A1 16 00            [ 7] 1830 	ld	d, #0x00
+    000004A3 19               [11] 1831 	add	hl, de
+                         000004A4  1832 	C$input_manager.c$229$5_0$534	= .
+                                   1833 	.globl	C$input_manager.c$229$5_0$534
+                                   1834 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:229: if(entry->Input < IPM_INPUT_MAX)
+    000004A4 79               [ 4] 1835 	ld	a, c
+    000004A5 D6 03            [ 7] 1836 	sub	a, #0x03
+    000004A7 30 2D            [12] 1837 	jr	NC, 00267$
+                         000004A9  1838 	C$input_manager.c$231$6_0$535	= .
+                                   1839 	.globl	C$input_manager.c$231$6_0$535
+                                   1840 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:231: u8 in = entry->Input;
+                         000004A9  1841 	C$input_manager.c$232$6_0$535	= .
+                                   1842 	.globl	C$input_manager.c$232$6_0$535
+                                   1843 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:232: if(g_IPM.Checker[ev](dev, in))
+    000004A9 5E               [ 7] 1844 	ld	e, (hl)
+    000004AA 23               [ 6] 1845 	inc	hl
+    000004AB 56               [ 7] 1846 	ld	d, (hl)
+    000004AC C5               [11] 1847 	push	bc
+    000004AD 69               [ 4] 1848 	ld	l, c
+                                   1849 ;	spillPairReg hl
+                                   1850 ;	spillPairReg hl
+    000004AE DD 7E F6         [19] 1851 	ld	a, -10 (ix)
+    000004B1 D5               [11] 1852 	push	de
+    000004B2 FD E1            [14] 1853 	pop	iy
+    000004B4 CDr00r00         [17] 1854 	call	___sdcc_call_iy
+    000004B7 C1               [10] 1855 	pop	bc
+    000004B8 B7               [ 4] 1856 	or	a, a
+    000004B9 CAr90r07         [10] 1857 	jp	Z, 00195$
+                         000004BC  1858 	C$input_manager.c$233$6_0$535	= .
+                                   1859 	.globl	C$input_manager.c$233$6_0$535
+                                   1860 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:233: cb(dev, in, ev);
+    000004BC C5               [11] 1861 	push	bc
+    000004BD 33               [ 6] 1862 	inc	sp
+    000004BE 69               [ 4] 1863 	ld	l, c
+                                   1864 ;	spillPairReg hl
+                                   1865 ;	spillPairReg hl
+    000004BF DD 7E F6         [19] 1866 	ld	a, -10 (ix)
+    000004C2 FD E5            [15] 1867 	push	iy
+    000004C4 E3               [19] 1868 	ex	(sp), hl
+    000004C5 DD 6E F3         [19] 1869 	ld	l, -13 (ix)
+                                   1870 ;	spillPairReg hl
+                                   1871 ;	spillPairReg hl
+    000004C8 E3               [19] 1872 	ex	(sp), hl
+    000004C9 E3               [19] 1873 	ex	(sp), hl
+    000004CA DD 66 F4         [19] 1874 	ld	h, -12 (ix)
+                                   1875 ;	spillPairReg hl
+                                   1876 ;	spillPairReg hl
+    000004CD E3               [19] 1877 	ex	(sp), hl
+    000004CE FD E1            [14] 1878 	pop	iy
+    000004D0 CDr00r00         [17] 1879 	call	___sdcc_call_iy
+    000004D3 C3r90r07         [10] 1880 	jp	00195$
+                         000004D6  1881 	C$input_manager.c$237$2_0$513	= .
+                                   1882 	.globl	C$input_manager.c$237$2_0$513
+                                   1883 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:237: for(u8 in = 0; in < IPM_INPUT_MAX; ++in)
+    000004D6                       1884 00267$:
+    000004D6 DD 75 FE         [19] 1885 	ld	-2 (ix), l
+    000004D9 DD 74 FF         [19] 1886 	ld	-1 (ix), h
+    000004DC 0E 00            [ 7] 1887 	ld	c, #0x00
+    000004DE                       1888 00203$:
+    000004DE 79               [ 4] 1889 	ld	a, c
+    000004DF D6 03            [ 7] 1890 	sub	a, #0x03
+    000004E1 D2r90r07         [10] 1891 	jp	NC, 00195$
+                         000004E4  1892 	C$input_manager.c$238$7_0$537	= .
+                                   1893 	.globl	C$input_manager.c$238$7_0$537
+                                   1894 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:238: if(g_IPM.Checker[ev](dev, in))
+    000004E4 DD 6E FE         [19] 1895 	ld	l, -2 (ix)
+    000004E7 DD 66 FF         [19] 1896 	ld	h, -1 (ix)
+    000004EA 5E               [ 7] 1897 	ld	e, (hl)
+    000004EB 23               [ 6] 1898 	inc	hl
+    000004EC 56               [ 7] 1899 	ld	d, (hl)
+    000004ED C5               [11] 1900 	push	bc
+    000004EE 69               [ 4] 1901 	ld	l, c
+                                   1902 ;	spillPairReg hl
+                                   1903 ;	spillPairReg hl
+    000004EF DD 7E F6         [19] 1904 	ld	a, -10 (ix)
+    000004F2 D5               [11] 1905 	push	de
+    000004F3 FD E1            [14] 1906 	pop	iy
+    000004F5 CDr00r00         [17] 1907 	call	___sdcc_call_iy
+    000004F8 C1               [10] 1908 	pop	bc
+    000004F9 B7               [ 4] 1909 	or	a, a
+    000004FA 28 19            [12] 1910 	jr	Z, 00204$
+                         000004FC  1911 	C$input_manager.c$239$7_0$537	= .
+                                   1912 	.globl	C$input_manager.c$239$7_0$537
+                                   1913 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:239: cb(dev, in, ev);
+    000004FC C5               [11] 1914 	push	bc
+    000004FD C5               [11] 1915 	push	bc
+    000004FE 33               [ 6] 1916 	inc	sp
+    000004FF 69               [ 4] 1917 	ld	l, c
+                                   1918 ;	spillPairReg hl
+                                   1919 ;	spillPairReg hl
+    00000500 DD 7E F6         [19] 1920 	ld	a, -10 (ix)
+    00000503 FD E5            [15] 1921 	push	iy
+    00000505 E3               [19] 1922 	ex	(sp), hl
+    00000506 DD 6E F3         [19] 1923 	ld	l, -13 (ix)
+                                   1924 ;	spillPairReg hl
+                                   1925 ;	spillPairReg hl
+    00000509 E3               [19] 1926 	ex	(sp), hl
+    0000050A E3               [19] 1927 	ex	(sp), hl
+    0000050B DD 66 F4         [19] 1928 	ld	h, -12 (ix)
+                                   1929 ;	spillPairReg hl
+                                   1930 ;	spillPairReg hl
+    0000050E E3               [19] 1931 	ex	(sp), hl
+    0000050F FD E1            [14] 1932 	pop	iy
+    00000511 CDr00r00         [17] 1933 	call	___sdcc_call_iy
+    00000514 C1               [10] 1934 	pop	bc
+    00000515                       1935 00204$:
+                         00000515  1936 	C$input_manager.c$237$7_0$537	= .
+                                   1937 	.globl	C$input_manager.c$237$7_0$537
+                                   1938 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:237: for(u8 in = 0; in < IPM_INPUT_MAX; ++in)
+    00000515 0C               [ 4] 1939 	inc	c
+    00000516 18 C6            [12] 1940 	jr	00203$
+                         00000518  1941 	C$input_manager.c$244$2_0$513	= .
+                                   1942 	.globl	C$input_manager.c$244$2_0$513
+                                   1943 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:244: for(u8 ev = 0; ev < IPM_EVENT_MAX; ++ev)
+    00000518                       1944 00274$:
+    00000518 DD 7E FE         [19] 1945 	ld	a, -2 (ix)
+    0000051B DD 77 F7         [19] 1946 	ld	-9 (ix), a
+    0000051E DD 7E FF         [19] 1947 	ld	a, -1 (ix)
+    00000521 DD 77 F8         [19] 1948 	ld	-8 (ix), a
+    00000524 DD 36 FE 00      [19] 1949 	ld	-2 (ix), #0x00
+    00000528                       1950 00209$:
+    00000528 DD 7E FE         [19] 1951 	ld	a, -2 (ix)
+    0000052B D6 05            [ 7] 1952 	sub	a, #0x05
+    0000052D D2r90r07         [10] 1953 	jp	NC, 00195$
+                         00000530  1954 	C$input_manager.c$246$7_0$540	= .
+                                   1955 	.globl	C$input_manager.c$246$7_0$540
+                                   1956 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:246: if(entry->Input < IPM_INPUT_MAX)
+    00000530 DD 6E F7         [19] 1957 	ld	l, -9 (ix)
+    00000533 DD 66 F8         [19] 1958 	ld	h, -8 (ix)
+    00000536 7E               [ 7] 1959 	ld	a, (hl)
+    00000537 DD 77 FC         [19] 1960 	ld	-4 (ix), a
+                         0000053A  1961 	C$input_manager.c$249$2_0$513	= .
+                                   1962 	.globl	C$input_manager.c$249$2_0$513
+                                   1963 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:249: if(g_IPM.Checker[ev](dev, in))
+    0000053A DD 7E FE         [19] 1964 	ld	a, -2 (ix)
+    0000053D 87               [ 4] 1965 	add	a, a
+    0000053E DD 77 FF         [19] 1966 	ld	-1 (ix), a
+                         00000541  1967 	C$input_manager.c$246$7_0$540	= .
+                                   1968 	.globl	C$input_manager.c$246$7_0$540
+                                   1969 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:246: if(entry->Input < IPM_INPUT_MAX)
+    00000541 DD 7E FC         [19] 1970 	ld	a, -4 (ix)
+    00000544 D6 03            [ 7] 1971 	sub	a, #0x03
+    00000546 30 5D            [12] 1972 	jr	NC, 00273$
+                         00000548  1973 	C$input_manager.c$248$8_0$541	= .
+                                   1974 	.globl	C$input_manager.c$248$8_0$541
+                                   1975 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:248: u8 in = entry->Input;
+    00000548 DD 7E FC         [19] 1976 	ld	a, -4 (ix)
+    0000054B DD 77 FA         [19] 1977 	ld	-6 (ix), a
+                         0000054E  1978 	C$input_manager.c$249$8_0$541	= .
+                                   1979 	.globl	C$input_manager.c$249$8_0$541
+                                   1980 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:249: if(g_IPM.Checker[ev](dev, in))
+    0000054E 3Er71            [ 7] 1981 	ld	a, #<((_g_IPM + 113))
+    00000550 DD 86 FF         [19] 1982 	add	a, -1 (ix)
+    00000553 DD 77 FB         [19] 1983 	ld	-5 (ix), a
+    00000556 3Es00            [ 7] 1984 	ld	a, #>((_g_IPM + 113))
+    00000558 CE 00            [ 7] 1985 	adc	a, #0x00
+    0000055A DD 77 FC         [19] 1986 	ld	-4 (ix), a
+    0000055D DD 6E FB         [19] 1987 	ld	l, -5 (ix)
+    00000560 DD 66 FC         [19] 1988 	ld	h, -4 (ix)
+    00000563 7E               [ 7] 1989 	ld	a, (hl)
+    00000564 DD 77 FB         [19] 1990 	ld	-5 (ix), a
+    00000567 23               [ 6] 1991 	inc	hl
+    00000568 7E               [ 7] 1992 	ld	a, (hl)
+    00000569 DD 77 FC         [19] 1993 	ld	-4 (ix), a
+    0000056C DD 6E FA         [19] 1994 	ld	l, -6 (ix)
+                                   1995 ;	spillPairReg hl
+                                   1996 ;	spillPairReg hl
+    0000056F DD 7E F6         [19] 1997 	ld	a, -10 (ix)
+    00000572 FD E5            [15] 1998 	push	iy
+    00000574 E3               [19] 1999 	ex	(sp), hl
+    00000575 DD 6E FB         [19] 2000 	ld	l, -5 (ix)
+                                   2001 ;	spillPairReg hl
+                                   2002 ;	spillPairReg hl
+    00000578 E3               [19] 2003 	ex	(sp), hl
+    00000579 E3               [19] 2004 	ex	(sp), hl
+    0000057A DD 66 FC         [19] 2005 	ld	h, -4 (ix)
+                                   2006 ;	spillPairReg hl
+                                   2007 ;	spillPairReg hl
+    0000057D E3               [19] 2008 	ex	(sp), hl
+    0000057E FD E1            [14] 2009 	pop	iy
+    00000580 CDr00r00         [17] 2010 	call	___sdcc_call_iy
+    00000583 B7               [ 4] 2011 	or	a, a
+    00000584 CAr0Cr06         [10] 2012 	jp	Z, 00210$
+                         00000587  2013 	C$input_manager.c$250$8_0$541	= .
+                                   2014 	.globl	C$input_manager.c$250$8_0$541
+                                   2015 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:250: cb(dev, in, ev);
+    00000587 DD 7E FE         [19] 2016 	ld	a, -2 (ix)
+    0000058A F5               [11] 2017 	push	af
+    0000058B 33               [ 6] 2018 	inc	sp
+    0000058C DD 6E FA         [19] 2019 	ld	l, -6 (ix)
+                                   2020 ;	spillPairReg hl
+                                   2021 ;	spillPairReg hl
+    0000058F DD 7E F6         [19] 2022 	ld	a, -10 (ix)
+    00000592 FD E5            [15] 2023 	push	iy
+    00000594 E3               [19] 2024 	ex	(sp), hl
+    00000595 DD 6E F3         [19] 2025 	ld	l, -13 (ix)
+                                   2026 ;	spillPairReg hl
+                                   2027 ;	spillPairReg hl
+    00000598 E3               [19] 2028 	ex	(sp), hl
+    00000599 E3               [19] 2029 	ex	(sp), hl
+    0000059A DD 66 F4         [19] 2030 	ld	h, -12 (ix)
+                                   2031 ;	spillPairReg hl
+                                   2032 ;	spillPairReg hl
+    0000059D E3               [19] 2033 	ex	(sp), hl
+    0000059E FD E1            [14] 2034 	pop	iy
+    000005A0 CDr00r00         [17] 2035 	call	___sdcc_call_iy
+    000005A3 18 67            [12] 2036 	jr	00210$
+                         000005A5  2037 	C$input_manager.c$254$2_0$513	= .
+                                   2038 	.globl	C$input_manager.c$254$2_0$513
+                                   2039 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:254: for(u8 in = 0; in < IPM_INPUT_MAX; ++in)
+    000005A5                       2040 00273$:
+    000005A5 DD 7E FF         [19] 2041 	ld	a, -1 (ix)
+    000005A8 C6r71            [ 7] 2042 	add	a, #<((_g_IPM + 113))
+    000005AA DD 77 F9         [19] 2043 	ld	-7 (ix), a
+    000005AD 3E 00            [ 7] 2044 	ld	a, #0x00
+    000005AF CEs00            [ 7] 2045 	adc	a, #>((_g_IPM + 113))
+    000005B1 DD 77 FA         [19] 2046 	ld	-6 (ix), a
+    000005B4 DD 36 FF 00      [19] 2047 	ld	-1 (ix), #0x00
+    000005B8                       2048 00206$:
+    000005B8 DD 7E FF         [19] 2049 	ld	a, -1 (ix)
+    000005BB D6 03            [ 7] 2050 	sub	a, #0x03
+    000005BD 30 4D            [12] 2051 	jr	NC, 00210$
+                         000005BF  2052 	C$input_manager.c$255$9_0$543	= .
+                                   2053 	.globl	C$input_manager.c$255$9_0$543
+                                   2054 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:255: if(g_IPM.Checker[ev](dev, in))
+    000005BF DD 6E F9         [19] 2055 	ld	l, -7 (ix)
+    000005C2 DD 66 FA         [19] 2056 	ld	h, -6 (ix)
+    000005C5 7E               [ 7] 2057 	ld	a, (hl)
+    000005C6 DD 77 FB         [19] 2058 	ld	-5 (ix), a
+    000005C9 23               [ 6] 2059 	inc	hl
+    000005CA 7E               [ 7] 2060 	ld	a, (hl)
+    000005CB DD 77 FC         [19] 2061 	ld	-4 (ix), a
+    000005CE DD 6E FF         [19] 2062 	ld	l, -1 (ix)
+                                   2063 ;	spillPairReg hl
+                                   2064 ;	spillPairReg hl
+    000005D1 DD 7E F6         [19] 2065 	ld	a, -10 (ix)
+    000005D4 FD E5            [15] 2066 	push	iy
+    000005D6 E3               [19] 2067 	ex	(sp), hl
+    000005D7 DD 6E FB         [19] 2068 	ld	l, -5 (ix)
+                                   2069 ;	spillPairReg hl
+                                   2070 ;	spillPairReg hl
+    000005DA E3               [19] 2071 	ex	(sp), hl
+    000005DB E3               [19] 2072 	ex	(sp), hl
+    000005DC DD 66 FC         [19] 2073 	ld	h, -4 (ix)
+                                   2074 ;	spillPairReg hl
+                                   2075 ;	spillPairReg hl
+    000005DF E3               [19] 2076 	ex	(sp), hl
+    000005E0 FD E1            [14] 2077 	pop	iy
+    000005E2 CDr00r00         [17] 2078 	call	___sdcc_call_iy
+    000005E5 DD 77 FC         [19] 2079 	ld	-4 (ix), a
+    000005E8 B7               [ 4] 2080 	or	a, a
+    000005E9 28 1C            [12] 2081 	jr	Z, 00207$
+                         000005EB  2082 	C$input_manager.c$256$9_0$543	= .
+                                   2083 	.globl	C$input_manager.c$256$9_0$543
+                                   2084 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:256: cb(dev, in, ev);
+    000005EB DD 7E FE         [19] 2085 	ld	a, -2 (ix)
+    000005EE F5               [11] 2086 	push	af
+    000005EF 33               [ 6] 2087 	inc	sp
+    000005F0 DD 6E FF         [19] 2088 	ld	l, -1 (ix)
+                                   2089 ;	spillPairReg hl
+                                   2090 ;	spillPairReg hl
+    000005F3 DD 7E F6         [19] 2091 	ld	a, -10 (ix)
+    000005F6 FD E5            [15] 2092 	push	iy
+    000005F8 E3               [19] 2093 	ex	(sp), hl
+    000005F9 DD 6E F3         [19] 2094 	ld	l, -13 (ix)
+                                   2095 ;	spillPairReg hl
+                                   2096 ;	spillPairReg hl
+    000005FC E3               [19] 2097 	ex	(sp), hl
+    000005FD E3               [19] 2098 	ex	(sp), hl
+    000005FE DD 66 F4         [19] 2099 	ld	h, -12 (ix)
+                                   2100 ;	spillPairReg hl
+                                   2101 ;	spillPairReg hl
+    00000601 E3               [19] 2102 	ex	(sp), hl
+    00000602 FD E1            [14] 2103 	pop	iy
+    00000604 CDr00r00         [17] 2104 	call	___sdcc_call_iy
+    00000607                       2105 00207$:
+                         00000607  2106 	C$input_manager.c$254$9_0$543	= .
+                                   2107 	.globl	C$input_manager.c$254$9_0$543
+                                   2108 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:254: for(u8 in = 0; in < IPM_INPUT_MAX; ++in)
+    00000607 DD 34 FF         [23] 2109 	inc	-1 (ix)
+    0000060A 18 AC            [12] 2110 	jr	00206$
+    0000060C                       2111 00210$:
+                         0000060C  2112 	C$input_manager.c$244$6_0$539	= .
+                                   2113 	.globl	C$input_manager.c$244$6_0$539
+                                   2114 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:244: for(u8 ev = 0; ev < IPM_EVENT_MAX; ++ev)
+    0000060C DD 34 FE         [23] 2115 	inc	-2 (ix)
+    0000060F C3r28r05         [10] 2116 	jp	00209$
+                         00000612  2117 	C$input_manager.c$263$2_0$513	= .
+                                   2118 	.globl	C$input_manager.c$263$2_0$513
+                                   2119 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:263: for(u8 dev = 0; dev < IPM_DEVICE_MAX; ++dev)
+    00000612                       2120 00289$:
+    00000612 DD 7E FE         [19] 2121 	ld	a, -2 (ix)
+    00000615 DD 77 F5         [19] 2122 	ld	-11 (ix), a
+    00000618 DD 7E FF         [19] 2123 	ld	a, -1 (ix)
+    0000061B DD 77 F6         [19] 2124 	ld	-10 (ix), a
+    0000061E DD 7E FB         [19] 2125 	ld	a, -5 (ix)
+    00000621 DD 77 F7         [19] 2126 	ld	-9 (ix), a
+    00000624 DD 7E FC         [19] 2127 	ld	a, -4 (ix)
+    00000627 DD 77 F8         [19] 2128 	ld	-8 (ix), a
+    0000062A DD 7E FE         [19] 2129 	ld	a, -2 (ix)
+    0000062D DD 77 F9         [19] 2130 	ld	-7 (ix), a
+    00000630 DD 7E FF         [19] 2131 	ld	a, -1 (ix)
+    00000633 DD 77 FA         [19] 2132 	ld	-6 (ix), a
+    00000636 DD 36 FE 00      [19] 2133 	ld	-2 (ix), #0x00
+    0000063A                       2134 00221$:
+    0000063A DD 7E FE         [19] 2135 	ld	a, -2 (ix)
+    0000063D D6 04            [ 7] 2136 	sub	a, #0x04
+    0000063F D2r90r07         [10] 2137 	jp	NC, 00195$
+                         00000642  2138 	C$input_manager.c$265$6_0$546	= .
+                                   2139 	.globl	C$input_manager.c$265$6_0$546
+                                   2140 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:265: if(entry->Event < IPM_EVENT_MAX)
+    00000642 DD 6E F7         [19] 2141 	ld	l, -9 (ix)
+    00000645 DD 66 F8         [19] 2142 	ld	h, -8 (ix)
+    00000648 7E               [ 7] 2143 	ld	a, (hl)
+    00000649 DD 77 FF         [19] 2144 	ld	-1 (ix), a
+    0000064C D6 05            [ 7] 2145 	sub	a, #0x05
+    0000064E D2rDFr06         [10] 2146 	jp	NC, 00288$
+                         00000651  2147 	C$input_manager.c$267$7_0$547	= .
+                                   2148 	.globl	C$input_manager.c$267$7_0$547
+                                   2149 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:267: u8 ev = entry->Event;
+    00000651 DD 46 FF         [19] 2150 	ld	b, -1 (ix)
+                         00000654  2151 	C$input_manager.c$268$7_0$547	= .
+                                   2152 	.globl	C$input_manager.c$268$7_0$547
+                                   2153 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:268: if(entry->Input < IPM_INPUT_MAX)
+    00000654 DD 6E F5         [19] 2154 	ld	l, -11 (ix)
+    00000657 DD 66 F6         [19] 2155 	ld	h, -10 (ix)
+    0000065A 4E               [ 7] 2156 	ld	c, (hl)
+                         0000065B  2157 	C$input_manager.c$271$2_0$513	= .
+                                   2158 	.globl	C$input_manager.c$271$2_0$513
+                                   2159 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:271: if(g_IPM.Checker[ev](dev, in))
+    0000065B 78               [ 4] 2160 	ld	a, b
+    0000065C 87               [ 4] 2161 	add	a, a
+    0000065D 5F               [ 4] 2162 	ld	e, a
+                         0000065E  2163 	C$input_manager.c$268$7_0$547	= .
+                                   2164 	.globl	C$input_manager.c$268$7_0$547
+                                   2165 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:268: if(entry->Input < IPM_INPUT_MAX)
+    0000065E 79               [ 4] 2166 	ld	a, c
+    0000065F D6 03            [ 7] 2167 	sub	a, #0x03
+    00000661 30 33            [12] 2168 	jr	NC, 00281$
+                         00000663  2169 	C$input_manager.c$270$8_0$548	= .
+                                   2170 	.globl	C$input_manager.c$270$8_0$548
+                                   2171 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:270: u8 in = entry->Input;
+                         00000663  2172 	C$input_manager.c$271$8_0$548	= .
+                                   2173 	.globl	C$input_manager.c$271$8_0$548
+                                   2174 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:271: if(g_IPM.Checker[ev](dev, in))
+    00000663 21r71r00         [10] 2175 	ld	hl, #(_g_IPM + 113)
+    00000666 16 00            [ 7] 2176 	ld	d, #0x00
+    00000668 19               [11] 2177 	add	hl, de
+    00000669 5E               [ 7] 2178 	ld	e, (hl)
+    0000066A 23               [ 6] 2179 	inc	hl
+    0000066B 56               [ 7] 2180 	ld	d, (hl)
+    0000066C C5               [11] 2181 	push	bc
+    0000066D 69               [ 4] 2182 	ld	l, c
+                                   2183 ;	spillPairReg hl
+                                   2184 ;	spillPairReg hl
+    0000066E DD 7E FE         [19] 2185 	ld	a, -2 (ix)
+    00000671 D5               [11] 2186 	push	de
+    00000672 FD E1            [14] 2187 	pop	iy
+    00000674 CDr00r00         [17] 2188 	call	___sdcc_call_iy
+    00000677 C1               [10] 2189 	pop	bc
+    00000678 B7               [ 4] 2190 	or	a, a
+    00000679 CAr8Ar07         [10] 2191 	jp	Z, 00222$
+                         0000067C  2192 	C$input_manager.c$272$8_0$548	= .
+                                   2193 	.globl	C$input_manager.c$272$8_0$548
+                                   2194 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:272: cb(dev, in, ev);
+    0000067C C5               [11] 2195 	push	bc
+    0000067D 33               [ 6] 2196 	inc	sp
+    0000067E 69               [ 4] 2197 	ld	l, c
+                                   2198 ;	spillPairReg hl
+                                   2199 ;	spillPairReg hl
+    0000067F DD 7E FE         [19] 2200 	ld	a, -2 (ix)
+    00000682 FD E5            [15] 2201 	push	iy
+    00000684 E3               [19] 2202 	ex	(sp), hl
+    00000685 DD 6E F3         [19] 2203 	ld	l, -13 (ix)
+                                   2204 ;	spillPairReg hl
+                                   2205 ;	spillPairReg hl
+    00000688 E3               [19] 2206 	ex	(sp), hl
+    00000689 E3               [19] 2207 	ex	(sp), hl
+    0000068A DD 66 F4         [19] 2208 	ld	h, -12 (ix)
+                                   2209 ;	spillPairReg hl
+                                   2210 ;	spillPairReg hl
+    0000068D E3               [19] 2211 	ex	(sp), hl
+    0000068E FD E1            [14] 2212 	pop	iy
+    00000690 CDr00r00         [17] 2213 	call	___sdcc_call_iy
+    00000693 C3r8Ar07         [10] 2214 	jp	00222$
+                         00000696  2215 	C$input_manager.c$276$2_0$513	= .
+                                   2216 	.globl	C$input_manager.c$276$2_0$513
+                                   2217 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:276: for(u8 in = 0; in < IPM_INPUT_MAX; ++in)
+    00000696                       2218 00281$:
+    00000696 3Er71            [ 7] 2219 	ld	a, #<((_g_IPM + 113))
+    00000698 83               [ 4] 2220 	add	a, e
+    00000699 DD 77 FB         [19] 2221 	ld	-5 (ix), a
+    0000069C 3Es00            [ 7] 2222 	ld	a, #>((_g_IPM + 113))
+    0000069E CE 00            [ 7] 2223 	adc	a, #0x00
+    000006A0 DD 77 FC         [19] 2224 	ld	-4 (ix), a
+    000006A3 0E 00            [ 7] 2225 	ld	c, #0x00
+    000006A5                       2226 00212$:
+    000006A5 79               [ 4] 2227 	ld	a, c
+    000006A6 D6 03            [ 7] 2228 	sub	a, #0x03
+    000006A8 D2r8Ar07         [10] 2229 	jp	NC, 00222$
+                         000006AB  2230 	C$input_manager.c$277$9_0$550	= .
+                                   2231 	.globl	C$input_manager.c$277$9_0$550
+                                   2232 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:277: if(g_IPM.Checker[ev](dev, in))
+    000006AB DD 6E FB         [19] 2233 	ld	l, -5 (ix)
+    000006AE DD 66 FC         [19] 2234 	ld	h, -4 (ix)
+    000006B1 5E               [ 7] 2235 	ld	e, (hl)
+    000006B2 23               [ 6] 2236 	inc	hl
+    000006B3 56               [ 7] 2237 	ld	d, (hl)
+    000006B4 C5               [11] 2238 	push	bc
+    000006B5 69               [ 4] 2239 	ld	l, c
+                                   2240 ;	spillPairReg hl
+                                   2241 ;	spillPairReg hl
+    000006B6 DD 7E FE         [19] 2242 	ld	a, -2 (ix)
+    000006B9 D5               [11] 2243 	push	de
+    000006BA FD E1            [14] 2244 	pop	iy
+    000006BC CDr00r00         [17] 2245 	call	___sdcc_call_iy
+    000006BF C1               [10] 2246 	pop	bc
+    000006C0 B7               [ 4] 2247 	or	a, a
+    000006C1 28 19            [12] 2248 	jr	Z, 00213$
+                         000006C3  2249 	C$input_manager.c$278$9_0$550	= .
+                                   2250 	.globl	C$input_manager.c$278$9_0$550
+                                   2251 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:278: cb(dev, in, ev);
+    000006C3 C5               [11] 2252 	push	bc
+    000006C4 C5               [11] 2253 	push	bc
+    000006C5 33               [ 6] 2254 	inc	sp
+    000006C6 69               [ 4] 2255 	ld	l, c
+                                   2256 ;	spillPairReg hl
+                                   2257 ;	spillPairReg hl
+    000006C7 DD 7E FE         [19] 2258 	ld	a, -2 (ix)
+    000006CA FD E5            [15] 2259 	push	iy
+    000006CC E3               [19] 2260 	ex	(sp), hl
+    000006CD DD 6E F3         [19] 2261 	ld	l, -13 (ix)
+                                   2262 ;	spillPairReg hl
+                                   2263 ;	spillPairReg hl
+    000006D0 E3               [19] 2264 	ex	(sp), hl
+    000006D1 E3               [19] 2265 	ex	(sp), hl
+    000006D2 DD 66 F4         [19] 2266 	ld	h, -12 (ix)
+                                   2267 ;	spillPairReg hl
+                                   2268 ;	spillPairReg hl
+    000006D5 E3               [19] 2269 	ex	(sp), hl
+    000006D6 FD E1            [14] 2270 	pop	iy
+    000006D8 CDr00r00         [17] 2271 	call	___sdcc_call_iy
+    000006DB C1               [10] 2272 	pop	bc
+    000006DC                       2273 00213$:
+                         000006DC  2274 	C$input_manager.c$276$9_0$550	= .
+                                   2275 	.globl	C$input_manager.c$276$9_0$550
+                                   2276 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:276: for(u8 in = 0; in < IPM_INPUT_MAX; ++in)
+    000006DC 0C               [ 4] 2277 	inc	c
+    000006DD 18 C6            [12] 2278 	jr	00212$
+                         000006DF  2279 	C$input_manager.c$283$2_0$513	= .
+                                   2280 	.globl	C$input_manager.c$283$2_0$513
+                                   2281 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:283: for(u8 ev = 0; ev < IPM_EVENT_MAX; ++ev)
+    000006DF                       2282 00288$:
+    000006DF DD 36 FF 00      [19] 2283 	ld	-1 (ix), #0x00
+    000006E3                       2284 00218$:
+    000006E3 DD 7E FF         [19] 2285 	ld	a, -1 (ix)
+    000006E6 D6 05            [ 7] 2286 	sub	a, #0x05
+    000006E8 D2r8Ar07         [10] 2287 	jp	NC, 00222$
+                         000006EB  2288 	C$input_manager.c$285$9_0$553	= .
+                                   2289 	.globl	C$input_manager.c$285$9_0$553
+                                   2290 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:285: if(entry->Input < IPM_INPUT_MAX)
+    000006EB DD 6E F9         [19] 2291 	ld	l, -7 (ix)
+    000006EE DD 66 FA         [19] 2292 	ld	h, -6 (ix)
+    000006F1 4E               [ 7] 2293 	ld	c, (hl)
+                         000006F2  2294 	C$input_manager.c$288$2_0$513	= .
+                                   2295 	.globl	C$input_manager.c$288$2_0$513
+                                   2296 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:288: if(g_IPM.Checker[ev](dev, in))
+    000006F2 DD 7E FF         [19] 2297 	ld	a, -1 (ix)
+    000006F5 87               [ 4] 2298 	add	a, a
+    000006F6 DD 77 FC         [19] 2299 	ld	-4 (ix), a
+                         000006F9  2300 	C$input_manager.c$285$9_0$553	= .
+                                   2301 	.globl	C$input_manager.c$285$9_0$553
+                                   2302 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:285: if(entry->Input < IPM_INPUT_MAX)
+    000006F9 79               [ 4] 2303 	ld	a, c
+    000006FA D6 03            [ 7] 2304 	sub	a, #0x03
+    000006FC 30 39            [12] 2305 	jr	NC, 00287$
+                         000006FE  2306 	C$input_manager.c$287$10_0$554	= .
+                                   2307 	.globl	C$input_manager.c$287$10_0$554
+                                   2308 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:287: u8 in = entry->Input;
+                         000006FE  2309 	C$input_manager.c$288$10_0$554	= .
+                                   2310 	.globl	C$input_manager.c$288$10_0$554
+                                   2311 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:288: if(g_IPM.Checker[ev](dev, in))
+    000006FE 3Er71            [ 7] 2312 	ld	a, #<((_g_IPM + 113))
+    00000700 DD 86 FC         [19] 2313 	add	a, -4 (ix)
+    00000703 6F               [ 4] 2314 	ld	l, a
+                                   2315 ;	spillPairReg hl
+                                   2316 ;	spillPairReg hl
+    00000704 3Es00            [ 7] 2317 	ld	a, #>((_g_IPM + 113))
+    00000706 CE 00            [ 7] 2318 	adc	a, #0x00
+    00000708 67               [ 4] 2319 	ld	h, a
+                                   2320 ;	spillPairReg hl
+                                   2321 ;	spillPairReg hl
+    00000709 5E               [ 7] 2322 	ld	e, (hl)
+    0000070A 23               [ 6] 2323 	inc	hl
+    0000070B 56               [ 7] 2324 	ld	d, (hl)
+    0000070C C5               [11] 2325 	push	bc
+    0000070D 69               [ 4] 2326 	ld	l, c
+                                   2327 ;	spillPairReg hl
+                                   2328 ;	spillPairReg hl
+    0000070E DD 7E FE         [19] 2329 	ld	a, -2 (ix)
+    00000711 D5               [11] 2330 	push	de
+    00000712 FD E1            [14] 2331 	pop	iy
+    00000714 CDr00r00         [17] 2332 	call	___sdcc_call_iy
+    00000717 C1               [10] 2333 	pop	bc
+    00000718 B7               [ 4] 2334 	or	a, a
+    00000719 28 69            [12] 2335 	jr	Z, 00219$
+                         0000071B  2336 	C$input_manager.c$289$10_0$554	= .
+                                   2337 	.globl	C$input_manager.c$289$10_0$554
+                                   2338 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:289: cb(dev, in, ev);
+    0000071B DD 7E FF         [19] 2339 	ld	a, -1 (ix)
+    0000071E F5               [11] 2340 	push	af
+    0000071F 33               [ 6] 2341 	inc	sp
+    00000720 69               [ 4] 2342 	ld	l, c
+                                   2343 ;	spillPairReg hl
+                                   2344 ;	spillPairReg hl
+    00000721 DD 7E FE         [19] 2345 	ld	a, -2 (ix)
+    00000724 FD E5            [15] 2346 	push	iy
+    00000726 E3               [19] 2347 	ex	(sp), hl
+    00000727 DD 6E F3         [19] 2348 	ld	l, -13 (ix)
+                                   2349 ;	spillPairReg hl
+                                   2350 ;	spillPairReg hl
+    0000072A E3               [19] 2351 	ex	(sp), hl
+    0000072B E3               [19] 2352 	ex	(sp), hl
+    0000072C DD 66 F4         [19] 2353 	ld	h, -12 (ix)
+                                   2354 ;	spillPairReg hl
+                                   2355 ;	spillPairReg hl
+    0000072F E3               [19] 2356 	ex	(sp), hl
+    00000730 FD E1            [14] 2357 	pop	iy
+    00000732 CDr00r00         [17] 2358 	call	___sdcc_call_iy
+    00000735 18 4D            [12] 2359 	jr	00219$
+                         00000737  2360 	C$input_manager.c$293$2_0$513	= .
+                                   2361 	.globl	C$input_manager.c$293$2_0$513
+                                   2362 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:293: for(u8 in = 0; in < IPM_INPUT_MAX; ++in)
+    00000737                       2363 00287$:
+    00000737 DD 7E FC         [19] 2364 	ld	a, -4 (ix)
+    0000073A C6r71            [ 7] 2365 	add	a, #<((_g_IPM + 113))
+    0000073C DD 77 FB         [19] 2366 	ld	-5 (ix), a
+    0000073F 3E 00            [ 7] 2367 	ld	a, #0x00
+    00000741 CEs00            [ 7] 2368 	adc	a, #>((_g_IPM + 113))
+    00000743 DD 77 FC         [19] 2369 	ld	-4 (ix), a
+    00000746 0E 00            [ 7] 2370 	ld	c, #0x00
+    00000748                       2371 00215$:
+    00000748 79               [ 4] 2372 	ld	a, c
+    00000749 D6 03            [ 7] 2373 	sub	a, #0x03
+    0000074B 30 37            [12] 2374 	jr	NC, 00219$
+                         0000074D  2375 	C$input_manager.c$294$11_0$556	= .
+                                   2376 	.globl	C$input_manager.c$294$11_0$556
+                                   2377 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:294: if(g_IPM.Checker[ev](dev, in))
+    0000074D DD 6E FB         [19] 2378 	ld	l, -5 (ix)
+    00000750 DD 66 FC         [19] 2379 	ld	h, -4 (ix)
+    00000753 5E               [ 7] 2380 	ld	e, (hl)
+    00000754 23               [ 6] 2381 	inc	hl
+    00000755 56               [ 7] 2382 	ld	d, (hl)
+    00000756 C5               [11] 2383 	push	bc
+    00000757 69               [ 4] 2384 	ld	l, c
+                                   2385 ;	spillPairReg hl
+                                   2386 ;	spillPairReg hl
+    00000758 DD 7E FE         [19] 2387 	ld	a, -2 (ix)
+    0000075B D5               [11] 2388 	push	de
+    0000075C FD E1            [14] 2389 	pop	iy
+    0000075E CDr00r00         [17] 2390 	call	___sdcc_call_iy
+    00000761 C1               [10] 2391 	pop	bc
+    00000762 B7               [ 4] 2392 	or	a, a
+    00000763 28 1C            [12] 2393 	jr	Z, 00216$
+                         00000765  2394 	C$input_manager.c$295$11_0$556	= .
+                                   2395 	.globl	C$input_manager.c$295$11_0$556
+                                   2396 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:295: cb(dev, in, ev);
+    00000765 C5               [11] 2397 	push	bc
+    00000766 DD 7E FF         [19] 2398 	ld	a, -1 (ix)
+    00000769 F5               [11] 2399 	push	af
+    0000076A 33               [ 6] 2400 	inc	sp
+    0000076B 69               [ 4] 2401 	ld	l, c
+                                   2402 ;	spillPairReg hl
+                                   2403 ;	spillPairReg hl
+    0000076C DD 7E FE         [19] 2404 	ld	a, -2 (ix)
+    0000076F FD E5            [15] 2405 	push	iy
+    00000771 E3               [19] 2406 	ex	(sp), hl
+    00000772 DD 6E F3         [19] 2407 	ld	l, -13 (ix)
+                                   2408 ;	spillPairReg hl
+                                   2409 ;	spillPairReg hl
+    00000775 E3               [19] 2410 	ex	(sp), hl
+    00000776 E3               [19] 2411 	ex	(sp), hl
+    00000777 DD 66 F4         [19] 2412 	ld	h, -12 (ix)
+                                   2413 ;	spillPairReg hl
+                                   2414 ;	spillPairReg hl
+    0000077A E3               [19] 2415 	ex	(sp), hl
+    0000077B FD E1            [14] 2416 	pop	iy
+    0000077D CDr00r00         [17] 2417 	call	___sdcc_call_iy
+    00000780 C1               [10] 2418 	pop	bc
+    00000781                       2419 00216$:
+                         00000781  2420 	C$input_manager.c$293$11_0$556	= .
+                                   2421 	.globl	C$input_manager.c$293$11_0$556
+                                   2422 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:293: for(u8 in = 0; in < IPM_INPUT_MAX; ++in)
+    00000781 0C               [ 4] 2423 	inc	c
+    00000782 18 C4            [12] 2424 	jr	00215$
+    00000784                       2425 00219$:
+                         00000784  2426 	C$input_manager.c$283$8_0$552	= .
+                                   2427 	.globl	C$input_manager.c$283$8_0$552
+                                   2428 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:283: for(u8 ev = 0; ev < IPM_EVENT_MAX; ++ev)
+    00000784 DD 34 FF         [23] 2429 	inc	-1 (ix)
+    00000787 C3rE3r06         [10] 2430 	jp	00218$
+    0000078A                       2431 00222$:
+                         0000078A  2432 	C$input_manager.c$263$5_0$545	= .
+                                   2433 	.globl	C$input_manager.c$263$5_0$545
+                                   2434 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:263: for(u8 dev = 0; dev < IPM_DEVICE_MAX; ++dev)
+    0000078A DD 34 FE         [23] 2435 	inc	-2 (ix)
+    0000078D C3r3Ar06         [10] 2436 	jp	00221$
+    00000790                       2437 00195$:
+                         00000790  2438 	C$input_manager.c$215$2_0$531	= .
+                                   2439 	.globl	C$input_manager.c$215$2_0$531
+                                   2440 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:215: for(u8 i = 0; i < g_IPM.EventsNum; ++i)
+    00000790 DD 34 FD         [23] 2441 	inc	-3 (ix)
+    00000793 C3r28r04         [10] 2442 	jp	00224$
+    00000796                       2443 00225$:
+                         00000796  2444 	C$input_manager.c$302$2_0$513	= .
+                                   2445 	.globl	C$input_manager.c$302$2_0$513
+                                   2446 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:302: }
+    00000796 DD F9            [10] 2447 	ld	sp, ix
+    00000798 DD E1            [14] 2448 	pop	ix
+                         0000079A  2449 	C$input_manager.c$302$2_0$513	= .
+                                   2450 	.globl	C$input_manager.c$302$2_0$513
+                         0000079A  2451 	XG$IPM_Update$0$0	= .
+                                   2452 	.globl	XG$IPM_Update$0$0
+    0000079A C9               [10] 2453 	ret
+                         0000079B  2454 	G$IPM_RegisterEvent$0$0	= .
+                                   2455 	.globl	G$IPM_RegisterEvent$0$0
+                         0000079B  2456 	C$input_manager.c$306$2_0$558	= .
+                                   2457 	.globl	C$input_manager.c$306$2_0$558
+                                   2458 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:306: bool IPM_RegisterEvent(u8 dev, u8 input, u8 event, IPM_cb cb)
+                                   2459 ;	---------------------------------
+                                   2460 ; Function IPM_RegisterEvent
+                                   2461 ; ---------------------------------
+    0000079B                       2462 _IPM_RegisterEvent::
+    0000079B DD E5            [15] 2463 	push	ix
+    0000079D DD 21 00 00      [14] 2464 	ld	ix,#0
+    000007A1 DD 39            [15] 2465 	add	ix,sp
+    000007A3 F5               [11] 2466 	push	af
+    000007A4 3B               [ 6] 2467 	dec	sp
+    000007A5 DD 77 FF         [19] 2468 	ld	-1 (ix), a
+    000007A8 DD 75 FE         [19] 2469 	ld	-2 (ix), l
+                         000007AB  2470 	C$input_manager.c$308$1_0$558	= .
+                                   2471 	.globl	C$input_manager.c$308$1_0$558
+                                   2472 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:308: if(g_IPM.EventsNum < IPM_EVENT_TAB_SIZE - 1)
+    000007AB 3Ar70r00         [13] 2473 	ld	a, (#(_g_IPM + 112) + 0)
+    000007AE DD 77 FD         [19] 2474 	ld	-3 (ix), a
+    000007B1 D6 0F            [ 7] 2475 	sub	a, #0x0f
+    000007B3 30 39            [12] 2476 	jr	NC, 00102$
+                         000007B5  2477 	C$input_manager.c$310$2_0$559	= .
+                                   2478 	.globl	C$input_manager.c$310$2_0$559
+                                   2479 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:310: u8 i = g_IPM.EventsNum++;
+    000007B5 DD 7E FD         [19] 2480 	ld	a, -3 (ix)
+    000007B8 3C               [ 4] 2481 	inc	a
+    000007B9 21r70r00         [10] 2482 	ld	hl, #(_g_IPM + 112)
+    000007BC 77               [ 7] 2483 	ld	(hl), a
+    000007BD DD 5E FD         [19] 2484 	ld	e, -3 (ix)
+                         000007C0  2485 	C$input_manager.c$311$2_0$559	= .
+                                   2486 	.globl	C$input_manager.c$311$2_0$559
+                                   2487 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:311: IPM_Event* ev = &g_IPM.Events[i];
+    000007C0 01r20r00         [10] 2488 	ld	bc, #_g_IPM + 32
+    000007C3 6B               [ 4] 2489 	ld	l, e
+                                   2490 ;	spillPairReg hl
+                                   2491 ;	spillPairReg hl
+    000007C4 29               [11] 2492 	add	hl, hl
+    000007C5 29               [11] 2493 	add	hl, hl
+    000007C6 19               [11] 2494 	add	hl, de
+    000007C7 26 00            [ 7] 2495 	ld	h, #0x00
+    000007C9 09               [11] 2496 	add	hl, bc
+    000007CA EB               [ 4] 2497 	ex	de, hl
+                         000007CB  2498 	C$input_manager.c$312$2_0$559	= .
+                                   2499 	.globl	C$input_manager.c$312$2_0$559
+                                   2500 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:312: ev->Device = dev;
+    000007CB DD 7E FF         [19] 2501 	ld	a, -1 (ix)
+    000007CE 12               [ 7] 2502 	ld	(de), a
+                         000007CF  2503 	C$input_manager.c$313$2_0$559	= .
+                                   2504 	.globl	C$input_manager.c$313$2_0$559
+                                   2505 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:313: ev->Input = input;
+    000007CF 4B               [ 4] 2506 	ld	c, e
+    000007D0 42               [ 4] 2507 	ld	b, d
+    000007D1 03               [ 6] 2508 	inc	bc
+    000007D2 DD 7E FE         [19] 2509 	ld	a, -2 (ix)
+    000007D5 02               [ 7] 2510 	ld	(bc), a
+                         000007D6  2511 	C$input_manager.c$314$2_0$559	= .
+                                   2512 	.globl	C$input_manager.c$314$2_0$559
+                                   2513 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:314: ev->Event = event;
+    000007D6 4B               [ 4] 2514 	ld	c, e
+    000007D7 42               [ 4] 2515 	ld	b, d
+    000007D8 03               [ 6] 2516 	inc	bc
+    000007D9 03               [ 6] 2517 	inc	bc
+    000007DA DD 7E 04         [19] 2518 	ld	a, 4 (ix)
+    000007DD 02               [ 7] 2519 	ld	(bc), a
+                         000007DE  2520 	C$input_manager.c$315$2_0$559	= .
+                                   2521 	.globl	C$input_manager.c$315$2_0$559
+                                   2522 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:315: ev->Callback = cb;
+    000007DE 13               [ 6] 2523 	inc	de
+    000007DF 13               [ 6] 2524 	inc	de
+    000007E0 13               [ 6] 2525 	inc	de
+    000007E1 DD 7E 05         [19] 2526 	ld	a, 5 (ix)
+    000007E4 12               [ 7] 2527 	ld	(de), a
+    000007E5 13               [ 6] 2528 	inc	de
+    000007E6 DD 7E 06         [19] 2529 	ld	a, 6 (ix)
+    000007E9 12               [ 7] 2530 	ld	(de), a
+                         000007EA  2531 	C$input_manager.c$316$2_0$559	= .
+                                   2532 	.globl	C$input_manager.c$316$2_0$559
+                                   2533 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:316: return TRUE;
+    000007EA 3E 01            [ 7] 2534 	ld	a, #0x01
+    000007EC 18 01            [12] 2535 	jr	00103$
+    000007EE                       2536 00102$:
+                         000007EE  2537 	C$input_manager.c$318$1_0$558	= .
+                                   2538 	.globl	C$input_manager.c$318$1_0$558
+                                   2539 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:318: return FALSE;
+    000007EE AF               [ 4] 2540 	xor	a, a
+    000007EF                       2541 00103$:
+                         000007EF  2542 	C$input_manager.c$319$1_0$558	= .
+                                   2543 	.globl	C$input_manager.c$319$1_0$558
+                                   2544 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:319: }
+    000007EF DD F9            [10] 2545 	ld	sp, ix
+    000007F1 DD E1            [14] 2546 	pop	ix
+    000007F3 E1               [10] 2547 	pop	hl
+    000007F4 C1               [10] 2548 	pop	bc
+    000007F5 33               [ 6] 2549 	inc	sp
+    000007F6 E9               [ 4] 2550 	jp	(hl)
+                         000007F7  2551 	G$IPM_GetStickDirection$0$0	= .
+                                   2552 	.globl	G$IPM_GetStickDirection$0$0
+                         000007F7  2553 	C$input_manager.c$323$1_0$561	= .
+                                   2554 	.globl	C$input_manager.c$323$1_0$561
+                                   2555 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:323: u8 IPM_GetStickDirection(u8 dev)
+                                   2556 ;	---------------------------------
+                                   2557 ; Function IPM_GetStickDirection
+                                   2558 ; ---------------------------------
+    000007F7                       2559 _IPM_GetStickDirection::
+    000007F7 5F               [ 4] 2560 	ld	e, a
+                         000007F8  2561 	C$input_manager.c$325$1_0$561	= .
+                                   2562 	.globl	C$input_manager.c$325$1_0$561
+                                   2563 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:325: u8 in = g_IPM.Process[dev].CurrentStatus;
+    000007F8 01r00r00         [10] 2564 	ld	bc, #_g_IPM+0
+    000007FB 7B               [ 4] 2565 	ld	a, e
+    000007FC 87               [ 4] 2566 	add	a, a
+    000007FD 87               [ 4] 2567 	add	a, a
+    000007FE 87               [ 4] 2568 	add	a, a
+    000007FF 6F               [ 4] 2569 	ld	l, a
+    00000800 26 00            [ 7] 2570 	ld	h, #0x00
+    00000802 09               [11] 2571 	add	hl, bc
+    00000803 7E               [ 7] 2572 	ld	a, (hl)
+                         00000804  2573 	C$input_manager.c$326$1_0$561	= .
+                                   2574 	.globl	C$input_manager.c$326$1_0$561
+                                   2575 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:326: in = ~in;
+    00000804 2F               [ 4] 2576 	cpl
+                         00000805  2577 	C$input_manager.c$327$1_0$561	= .
+                                   2578 	.globl	C$input_manager.c$327$1_0$561
+                                   2579 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:327: in &= JOY_INPUT_DIR_MASK;
+    00000805 E6 0F            [ 7] 2580 	and	a, #0x0f
+    00000807 4F               [ 4] 2581 	ld	c, a
+                         00000808  2582 	C$input_manager.c$328$1_0$561	= .
+                                   2583 	.globl	C$input_manager.c$328$1_0$561
+                                   2584 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:328: switch(in)
+    00000808 3E 0A            [ 7] 2585 	ld	a, #0x0a
+    0000080A 91               [ 4] 2586 	sub	a, c
+    0000080B 38 41            [12] 2587 	jr	C, 00110$
+    0000080D 06 00            [ 7] 2588 	ld	b, #0x00
+    0000080F 21r16r08         [10] 2589 	ld	hl, #00118$
+    00000812 09               [11] 2590 	add	hl, bc
+    00000813 09               [11] 2591 	add	hl, bc
+    00000814 09               [11] 2592 	add	hl, bc
+    00000815 E9               [ 4] 2593 	jp	(hl)
+    00000816                       2594 00118$:
+    00000816 C3r4Er08         [10] 2595 	jp	00110$
+    00000819 C3r37r08         [10] 2596 	jp	00101$
+    0000081C C3r42r08         [10] 2597 	jp	00105$
+    0000081F C3r4Er08         [10] 2598 	jp	00110$
+    00000822 C3r48r08         [10] 2599 	jp	00107$
+    00000825 C3r4Br08         [10] 2600 	jp	00108$
+    00000828 C3r45r08         [10] 2601 	jp	00106$
+    0000082B C3r4Er08         [10] 2602 	jp	00110$
+    0000082E C3r3Cr08         [10] 2603 	jp	00103$
+    00000831 C3r39r08         [10] 2604 	jp	00102$
+    00000834 C3r3Fr08         [10] 2605 	jp	00104$
+                         00000837  2606 	C$input_manager.c$330$2_0$562	= .
+                                   2607 	.globl	C$input_manager.c$330$2_0$562
+                                   2608 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:330: case JOY_INPUT_DIR_UP:			return 0;
+    00000837                       2609 00101$:
+    00000837 AF               [ 4] 2610 	xor	a, a
+    00000838 C9               [10] 2611 	ret
+                         00000839  2612 	C$input_manager.c$331$2_0$562	= .
+                                   2613 	.globl	C$input_manager.c$331$2_0$562
+                                   2614 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:331: case JOY_INPUT_DIR_UP_RIGHT:	return 1;
+    00000839                       2615 00102$:
+    00000839 3E 01            [ 7] 2616 	ld	a, #0x01
+    0000083B C9               [10] 2617 	ret
+                         0000083C  2618 	C$input_manager.c$332$2_0$562	= .
+                                   2619 	.globl	C$input_manager.c$332$2_0$562
+                                   2620 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:332: case JOY_INPUT_DIR_RIGHT:		return 2;
+    0000083C                       2621 00103$:
+    0000083C 3E 02            [ 7] 2622 	ld	a, #0x02
+    0000083E C9               [10] 2623 	ret
+                         0000083F  2624 	C$input_manager.c$333$2_0$562	= .
+                                   2625 	.globl	C$input_manager.c$333$2_0$562
+                                   2626 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:333: case JOY_INPUT_DIR_DOWN_RIGHT:	return 3;
+    0000083F                       2627 00104$:
+    0000083F 3E 03            [ 7] 2628 	ld	a, #0x03
+    00000841 C9               [10] 2629 	ret
+                         00000842  2630 	C$input_manager.c$334$2_0$562	= .
+                                   2631 	.globl	C$input_manager.c$334$2_0$562
+                                   2632 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:334: case JOY_INPUT_DIR_DOWN:		return 4;
+    00000842                       2633 00105$:
+    00000842 3E 04            [ 7] 2634 	ld	a, #0x04
+    00000844 C9               [10] 2635 	ret
+                         00000845  2636 	C$input_manager.c$335$2_0$562	= .
+                                   2637 	.globl	C$input_manager.c$335$2_0$562
+                                   2638 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:335: case JOY_INPUT_DIR_DOWN_LEFT:	return 5;
+    00000845                       2639 00106$:
+    00000845 3E 05            [ 7] 2640 	ld	a, #0x05
+    00000847 C9               [10] 2641 	ret
+                         00000848  2642 	C$input_manager.c$336$2_0$562	= .
+                                   2643 	.globl	C$input_manager.c$336$2_0$562
+                                   2644 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:336: case JOY_INPUT_DIR_LEFT:		return 6;
+    00000848                       2645 00107$:
+    00000848 3E 06            [ 7] 2646 	ld	a, #0x06
+    0000084A C9               [10] 2647 	ret
+                         0000084B  2648 	C$input_manager.c$337$2_0$562	= .
+                                   2649 	.globl	C$input_manager.c$337$2_0$562
+                                   2650 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:337: case JOY_INPUT_DIR_UP_LEFT:		return 7;
+    0000084B                       2651 00108$:
+    0000084B 3E 07            [ 7] 2652 	ld	a, #0x07
+    0000084D C9               [10] 2653 	ret
+                         0000084E  2654 	C$input_manager.c$339$1_0$561	= .
+                                   2655 	.globl	C$input_manager.c$339$1_0$561
+                                   2656 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:339: }
+    0000084E                       2657 00110$:
+                         0000084E  2658 	C$input_manager.c$341$1_0$561	= .
+                                   2659 	.globl	C$input_manager.c$341$1_0$561
+                                   2660 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:341: return 0xFF;
+    0000084E 3E FF            [ 7] 2661 	ld	a, #0xff
+                         00000850  2662 	C$input_manager.c$342$1_0$561	= .
+                                   2663 	.globl	C$input_manager.c$342$1_0$561
+                                   2664 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:342: }
+                         00000850  2665 	C$input_manager.c$342$1_0$561	= .
+                                   2666 	.globl	C$input_manager.c$342$1_0$561
+                         00000850  2667 	XG$IPM_GetStickDirection$0$0	= .
+                                   2668 	.globl	XG$IPM_GetStickDirection$0$0
+    00000850 C9               [10] 2669 	ret
+                         00000851  2670 	G$IPM_GetEventName$0$0	= .
+                                   2671 	.globl	G$IPM_GetEventName$0$0
+                         00000851  2672 	C$input_manager.c$346$1_0$564	= .
+                                   2673 	.globl	C$input_manager.c$346$1_0$564
+                                   2674 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:346: const c8* IPM_GetEventName(u8 ev)
+                                   2675 ;	---------------------------------
+                                   2676 ; Function IPM_GetEventName
+                                   2677 ; ---------------------------------
+    00000851                       2678 _IPM_GetEventName::
+    00000851 4F               [ 4] 2679 	ld	c, a
+                         00000852  2680 	C$input_manager.c$348$1_0$564	= .
+                                   2681 	.globl	C$input_manager.c$348$1_0$564
+                                   2682 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:348: switch(ev)
+    00000852 3E 04            [ 7] 2683 	ld	a, #0x04
+    00000854 91               [ 4] 2684 	sub	a, c
+    00000855 38 2C            [12] 2685 	jr	C, 00107$
+    00000857 06 00            [ 7] 2686 	ld	b, #0x00
+    00000859 21r60r08         [10] 2687 	ld	hl, #00115$
+    0000085C 09               [11] 2688 	add	hl, bc
+    0000085D 09               [11] 2689 	add	hl, bc
+    0000085E 09               [11] 2690 	add	hl, bc
+    0000085F E9               [ 4] 2691 	jp	(hl)
+    00000860                       2692 00115$:
+    00000860 C3r6Fr08         [10] 2693 	jp	00101$
+    00000863 C3r77r08         [10] 2694 	jp	00103$
+    00000866 C3r7Br08         [10] 2695 	jp	00104$
+    00000869 C3r7Fr08         [10] 2696 	jp	00105$
+    0000086C C3r73r08         [10] 2697 	jp	00102$
+                         0000086F  2698 	C$input_manager.c$350$2_0$565	= .
+                                   2699 	.globl	C$input_manager.c$350$2_0$565
+                                   2700 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:350: case IPM_EVENT_CLICK:
+    0000086F                       2701 00101$:
+                         0000086F  2702 	C$input_manager.c$351$2_0$565	= .
+                                   2703 	.globl	C$input_manager.c$351$2_0$565
+                                   2704 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:351: return "Clck";
+    0000086F 11r87r08         [10] 2705 	ld	de, #___str_0
+    00000872 C9               [10] 2706 	ret
+                         00000873  2707 	C$input_manager.c$352$2_0$565	= .
+                                   2708 	.globl	C$input_manager.c$352$2_0$565
+                                   2709 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:352: case IPM_EVENT_RELEASE:
+    00000873                       2710 00102$:
+                         00000873  2711 	C$input_manager.c$353$2_0$565	= .
+                                   2712 	.globl	C$input_manager.c$353$2_0$565
+                                   2713 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:353: return "Rel.";
+    00000873 11r8Cr08         [10] 2714 	ld	de, #___str_1
+    00000876 C9               [10] 2715 	ret
+                         00000877  2716 	C$input_manager.c$354$2_0$565	= .
+                                   2717 	.globl	C$input_manager.c$354$2_0$565
+                                   2718 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:354: case IPM_EVENT_HOLD:
+    00000877                       2719 00103$:
+                         00000877  2720 	C$input_manager.c$355$2_0$565	= .
+                                   2721 	.globl	C$input_manager.c$355$2_0$565
+                                   2722 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:355: return "Hold";
+    00000877 11r91r08         [10] 2723 	ld	de, #___str_2
+    0000087A C9               [10] 2724 	ret
+                         0000087B  2725 	C$input_manager.c$356$2_0$565	= .
+                                   2726 	.globl	C$input_manager.c$356$2_0$565
+                                   2727 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:356: case IPM_EVENT_DOUBLE_CLICK:
+    0000087B                       2728 00104$:
+                         0000087B  2729 	C$input_manager.c$357$2_0$565	= .
+                                   2730 	.globl	C$input_manager.c$357$2_0$565
+                                   2731 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:357: return "DClk";
+    0000087B 11r96r08         [10] 2732 	ld	de, #___str_3
+    0000087E C9               [10] 2733 	ret
+                         0000087F  2734 	C$input_manager.c$358$2_0$565	= .
+                                   2735 	.globl	C$input_manager.c$358$2_0$565
+                                   2736 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:358: case IPM_EVENT_DOUBLE_CLICK_HOLD:
+    0000087F                       2737 00105$:
+                         0000087F  2738 	C$input_manager.c$359$2_0$565	= .
+                                   2739 	.globl	C$input_manager.c$359$2_0$565
+                                   2740 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:359: return "DCHo";
+    0000087F 11r9Br08         [10] 2741 	ld	de, #___str_4
+    00000882 C9               [10] 2742 	ret
+                         00000883  2743 	C$input_manager.c$362$1_0$564	= .
+                                   2744 	.globl	C$input_manager.c$362$1_0$564
+                                   2745 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:362: }
+    00000883                       2746 00107$:
+                         00000883  2747 	C$input_manager.c$363$1_0$564	= .
+                                   2748 	.globl	C$input_manager.c$363$1_0$564
+                                   2749 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:363: return "???";
+    00000883 11rA0r08         [10] 2750 	ld	de, #___str_5
+                         00000886  2751 	C$input_manager.c$364$1_0$564	= .
+                                   2752 	.globl	C$input_manager.c$364$1_0$564
+                                   2753 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/input_manager.c:364: }
+                         00000886  2754 	C$input_manager.c$364$1_0$564	= .
+                                   2755 	.globl	C$input_manager.c$364$1_0$564
+                         00000886  2756 	XG$IPM_GetEventName$0$0	= .
+                                   2757 	.globl	XG$IPM_GetEventName$0$0
+    00000886 C9               [10] 2758 	ret
+                         00000887  2759 Finput_manager$__str_0$0_0$0 == .
+    00000887                       2760 ___str_0:
+    00000887 43 6C 63 6B           2761 	.ascii "Clck"
+    0000088B 00                    2762 	.db 0x00
+                         0000088C  2763 Finput_manager$__str_1$0_0$0 == .
+    0000088C                       2764 ___str_1:
+    0000088C 52 65 6C 2E           2765 	.ascii "Rel."
+    00000890 00                    2766 	.db 0x00
+                         00000891  2767 Finput_manager$__str_2$0_0$0 == .
+    00000891                       2768 ___str_2:
+    00000891 48 6F 6C 64           2769 	.ascii "Hold"
+    00000895 00                    2770 	.db 0x00
+                         00000896  2771 Finput_manager$__str_3$0_0$0 == .
+    00000896                       2772 ___str_3:
+    00000896 44 43 6C 6B           2773 	.ascii "DClk"
+    0000089A 00                    2774 	.db 0x00
+                         0000089B  2775 Finput_manager$__str_4$0_0$0 == .
+    0000089B                       2776 ___str_4:
+    0000089B 44 43 48 6F           2777 	.ascii "DCHo"
+    0000089F 00                    2778 	.db 0x00
+                         000008A0  2779 Finput_manager$__str_5$0_0$0 == .
+    000008A0                       2780 ___str_5:
+    000008A0 3F 3F 3F              2781 	.ascii "???"
+    000008A3 00                    2782 	.db 0x00
+                                   2783 	.area _CODE
+                                   2784 	.area _INITIALIZER
+                                   2785 	.area _CABS (ABS)

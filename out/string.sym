@@ -1,0 +1,1202 @@
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 1
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    .__.$$$.                                                    =   00002710 L
+    .__.ABS.                                                    =   00000000 G
+    .__.CPU.                                                    =   00000000 L
+    .__.H$L.                                                    =   00000000 L
+  0 A$string$1000                                                   000005D6 GR
+  0 A$string$1001                                                   000005D9 GR
+  0 A$string$1002                                                   000005DC GR
+  0 A$string$1003                                                   000005DF GR
+  0 A$string$1004                                                   000005E2 GR
+  0 A$string$1005                                                   000005E5 GR
+  0 A$string$1006                                                   000005E9 GR
+  0 A$string$1008                                                   000005EB GR
+  0 A$string$1009                                                   000005EF GR
+  0 A$string$101                                                    00000016 GR
+  0 A$string$1010                                                   000005F3 GR
+  0 A$string$1011                                                   000005F7 GR
+  0 A$string$1012                                                   000005F9 GR
+  0 A$string$1013                                                   000005FC GR
+  0 A$string$1014                                                   000005FF GR
+  0 A$string$1015                                                   00000602 GR
+  0 A$string$1016                                                   00000605 GR
+  0 A$string$1017                                                   00000608 GR
+  0 A$string$1018                                                   0000060A GR
+  0 A$string$1019                                                   0000060D GR
+  0 A$string$102                                                    00000018 GR
+  0 A$string$1020                                                   00000611 GR
+  0 A$string$1021                                                   00000613 GR
+  0 A$string$1022                                                   00000616 GR
+  0 A$string$1023                                                   00000619 GR
+  0 A$string$1024                                                   0000061B GR
+  0 A$string$1025                                                   0000061E GR
+  0 A$string$1026                                                   00000621 GR
+  0 A$string$1027                                                   00000624 GR
+  0 A$string$1028                                                   00000627 GR
+  0 A$string$1029                                                   00000628 GR
+  0 A$string$103                                                    0000001B GR
+  0 A$string$1030                                                   0000062B GR
+  0 A$string$1031                                                   0000062E GR
+  0 A$string$1032                                                   0000062F GR
+  0 A$string$1033                                                   00000632 GR
+  0 A$string$1034                                                   00000634 GR
+  0 A$string$1035                                                   00000637 GR
+  0 A$string$1036                                                   0000063A GR
+  0 A$string$1037                                                   0000063C GR
+  0 A$string$104                                                    0000001D GR
+  0 A$string$1042                                                   0000063F GR
+  0 A$string$1043                                                   00000641 GR
+  0 A$string$1044                                                   00000644 GR
+  0 A$string$1048                                                   00000646 GR
+  0 A$string$1049                                                   00000649 GR
+  0 A$string$105                                                    00000020 GR
+  0 A$string$1050                                                   0000064C GR
+  0 A$string$1051                                                   0000064F GR
+  0 A$string$1052                                                   00000652 GR
+  0 A$string$1053                                                   00000655 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 2
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$string$1054                                                   00000658 GR
+  0 A$string$1055                                                   0000065B GR
+  0 A$string$1056                                                   0000065F GR
+  0 A$string$1057                                                   00000662 GR
+  0 A$string$1058                                                   00000664 GR
+  0 A$string$1059                                                   00000667 GR
+  0 A$string$1060                                                   0000066B GR
+  0 A$string$1061                                                   0000066D GR
+  0 A$string$1062                                                   00000670 GR
+  0 A$string$1063                                                   00000673 GR
+  0 A$string$1064                                                   00000675 GR
+  0 A$string$1065                                                   00000678 GR
+  0 A$string$1066                                                   0000067B GR
+  0 A$string$1067                                                   0000067E GR
+  0 A$string$1068                                                   00000681 GR
+  0 A$string$1069                                                   00000682 GR
+  0 A$string$107                                                    00000022 GR
+  0 A$string$1070                                                   00000685 GR
+  0 A$string$1071                                                   00000688 GR
+  0 A$string$1072                                                   00000689 GR
+  0 A$string$1073                                                   0000068C GR
+  0 A$string$1074                                                   0000068E GR
+  0 A$string$1075                                                   00000691 GR
+  0 A$string$1076                                                   00000694 GR
+  0 A$string$1077                                                   00000696 GR
+  0 A$string$1082                                                   00000699 GR
+  0 A$string$1083                                                   0000069B GR
+  0 A$string$1084                                                   0000069E GR
+  0 A$string$1088                                                   000006A1 GR
+  0 A$string$1089                                                   000006A4 GR
+  0 A$string$109                                                    00000024 GR
+  0 A$string$1090                                                   000006A7 GR
+  0 A$string$1091                                                   000006AA GR
+  0 A$string$1092                                                   000006AD GR
+  0 A$string$1093                                                   000006B0 GR
+  0 A$string$1094                                                   000006B3 GR
+  0 A$string$1095                                                   000006B6 GR
+  0 A$string$1096                                                   000006B9 GR
+  0 A$string$1097                                                   000006BC GR
+  0 A$string$1098                                                   000006BF GR
+  0 A$string$1099                                                   000006C2 GR
+  0 A$string$110                                                    00000025 GR
+  0 A$string$1100                                                   000006C5 GR
+  0 A$string$1102                                                   000006C7 GR
+  0 A$string$1103                                                   000006CB GR
+  0 A$string$1104                                                   000006CF GR
+  0 A$string$1105                                                   000006D3 GR
+  0 A$string$1106                                                   000006D7 GR
+  0 A$string$1107                                                   000006D9 GR
+  0 A$string$1108                                                   000006DC GR
+  0 A$string$1109                                                   000006DF GR
+  0 A$string$111                                                    00000026 GR
+  0 A$string$1110                                                   000006E2 GR
+  0 A$string$1111                                                   000006E5 GR
+  0 A$string$1112                                                   000006E8 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 3
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$string$1113                                                   000006EA GR
+  0 A$string$1114                                                   000006ED GR
+  0 A$string$1115                                                   000006F1 GR
+  0 A$string$1116                                                   000006F3 GR
+  0 A$string$1117                                                   000006F6 GR
+  0 A$string$1118                                                   000006F9 GR
+  0 A$string$1119                                                   000006FB GR
+  0 A$string$112                                                    00000028 GR
+  0 A$string$1120                                                   000006FE GR
+  0 A$string$1121                                                   00000701 GR
+  0 A$string$1122                                                   00000704 GR
+  0 A$string$1123                                                   00000707 GR
+  0 A$string$1124                                                   00000708 GR
+  0 A$string$1125                                                   0000070B GR
+  0 A$string$1126                                                   0000070E GR
+  0 A$string$1127                                                   0000070F GR
+  0 A$string$1128                                                   00000712 GR
+  0 A$string$1129                                                   00000714 GR
+  0 A$string$113                                                    00000029 GR
+  0 A$string$1130                                                   00000717 GR
+  0 A$string$1131                                                   0000071A GR
+  0 A$string$1132                                                   0000071C GR
+  0 A$string$1137                                                   0000071F GR
+  0 A$string$1138                                                   00000722 GR
+  0 A$string$1139                                                   00000725 GR
+  0 A$string$114                                                    0000002A GR
+  0 A$string$1140                                                   00000728 GR
+  0 A$string$1141                                                   0000072B GR
+  0 A$string$1142                                                   0000072E GR
+  0 A$string$1143                                                   00000731 GR
+  0 A$string$1144                                                   00000734 GR
+  0 A$string$1145                                                   00000737 GR
+  0 A$string$1146                                                   0000073A GR
+  0 A$string$1147                                                   0000073C GR
+  0 A$string$1148                                                   0000073F GR
+  0 A$string$1149                                                   00000743 GR
+  0 A$string$115                                                    0000002B GR
+  0 A$string$1150                                                   00000746 GR
+  0 A$string$1151                                                   00000748 GR
+  0 A$string$1152                                                   00000749 GR
+  0 A$string$1153                                                   0000074C GR
+  0 A$string$1154                                                   0000074E GR
+  0 A$string$1155                                                   0000074F GR
+  0 A$string$1156                                                   00000750 GR
+  0 A$string$1157                                                   00000753 GR
+  0 A$string$1158                                                   00000756 GR
+  0 A$string$1159                                                   00000757 GR
+  0 A$string$116                                                    0000002C GR
+  0 A$string$1160                                                   0000075A GR
+  0 A$string$1161                                                   0000075C GR
+  0 A$string$1162                                                   0000075F GR
+  0 A$string$1163                                                   00000762 GR
+  0 A$string$1164                                                   00000764 GR
+  0 A$string$1168                                                   00000767 GR
+  0 A$string$117                                                    0000002D GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 4
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$string$1176                                                   0000076A GR
+  0 A$string$1177                                                   0000076D GR
+  0 A$string$1178                                                   0000076E GR
+  0 A$string$118                                                    0000002E GR
+  0 A$string$1182                                                   00000770 GR
+  0 A$string$1187                                                   00000774 GR
+  0 A$string$1188                                                   00000777 GR
+  0 A$string$1189                                                   0000077A GR
+  0 A$string$1190                                                   0000077D GR
+  0 A$string$1191                                                   00000780 GR
+  0 A$string$1192                                                   00000783 GR
+  0 A$string$1193                                                   00000786 GR
+  0 A$string$1194                                                   00000787 GR
+  0 A$string$1195                                                   0000078A GR
+  0 A$string$1196                                                   0000078B GR
+  0 A$string$1197                                                   0000078C GR
+  0 A$string$1201                                                   0000078F GR
+  0 A$string$1202                                                   00000791 GR
+  0 A$string$1203                                                   00000794 GR
+  0 A$string$1207                                                   00000796 GR
+  0 A$string$1208                                                   00000799 GR
+  0 A$string$1209                                                   0000079A GR
+  0 A$string$1210                                                   0000079B GR
+  0 A$string$1211                                                   0000079C GR
+  0 A$string$1212                                                   0000079D GR
+  0 A$string$1213                                                   0000079F GR
+  0 A$string$1214                                                   000007A2 GR
+  0 A$string$1215                                                   000007A6 GR
+  0 A$string$1216                                                   000007A9 GR
+  0 A$string$1217                                                   000007AB GR
+  0 A$string$1218                                                   000007AE GR
+  0 A$string$1219                                                   000007B2 GR
+  0 A$string$1220                                                   000007B4 GR
+  0 A$string$1221                                                   000007B7 GR
+  0 A$string$1222                                                   000007BA GR
+  0 A$string$1223                                                   000007BC GR
+  0 A$string$1224                                                   000007BF GR
+  0 A$string$1225                                                   000007C2 GR
+  0 A$string$1226                                                   000007C5 GR
+  0 A$string$1227                                                   000007C8 GR
+  0 A$string$1228                                                   000007C9 GR
+  0 A$string$1229                                                   000007CC GR
+  0 A$string$1230                                                   000007CF GR
+  0 A$string$1231                                                   000007D0 GR
+  0 A$string$1232                                                   000007D3 GR
+  0 A$string$1233                                                   000007D6 GR
+  0 A$string$1234                                                   000007D9 GR
+  0 A$string$1239                                                   000007DC GR
+  0 A$string$1240                                                   000007DE GR
+  0 A$string$1241                                                   000007E1 GR
+  0 A$string$1245                                                   000007E3 GR
+  0 A$string$1246                                                   000007E6 GR
+  0 A$string$1247                                                   000007E9 GR
+  0 A$string$1248                                                   000007EC GR
+  0 A$string$1249                                                   000007EF GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 5
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$string$1250                                                   000007F2 GR
+  0 A$string$1251                                                   000007F5 GR
+  0 A$string$1252                                                   000007F8 GR
+  0 A$string$1253                                                   000007FC GR
+  0 A$string$1254                                                   000007FF GR
+  0 A$string$1255                                                   00000801 GR
+  0 A$string$1256                                                   00000804 GR
+  0 A$string$1257                                                   00000808 GR
+  0 A$string$1258                                                   0000080A GR
+  0 A$string$1259                                                   0000080D GR
+  0 A$string$126                                                    0000002F GR
+  0 A$string$1260                                                   00000810 GR
+  0 A$string$1261                                                   00000812 GR
+  0 A$string$1262                                                   00000815 GR
+  0 A$string$1263                                                   00000818 GR
+  0 A$string$1264                                                   0000081B GR
+  0 A$string$1265                                                   0000081E GR
+  0 A$string$1266                                                   0000081F GR
+  0 A$string$1267                                                   00000822 GR
+  0 A$string$1268                                                   00000825 GR
+  0 A$string$1269                                                   00000826 GR
+  0 A$string$1270                                                   00000829 GR
+  0 A$string$1271                                                   0000082B GR
+  0 A$string$1272                                                   0000082E GR
+  0 A$string$1273                                                   00000831 GR
+  0 A$string$1274                                                   00000833 GR
+  0 A$string$1279                                                   00000836 GR
+  0 A$string$1280                                                   00000838 GR
+  0 A$string$1281                                                   0000083B GR
+  0 A$string$1285                                                   0000083D GR
+  0 A$string$1286                                                   00000840 GR
+  0 A$string$1287                                                   00000843 GR
+  0 A$string$1288                                                   00000846 GR
+  0 A$string$1289                                                   00000849 GR
+  0 A$string$1290                                                   0000084C GR
+  0 A$string$1291                                                   0000084F GR
+  0 A$string$1292                                                   00000852 GR
+  0 A$string$1293                                                   00000855 GR
+  0 A$string$1294                                                   00000859 GR
+  0 A$string$1295                                                   0000085D GR
+  0 A$string$1296                                                   00000861 GR
+  0 A$string$1297                                                   00000865 GR
+  0 A$string$1298                                                   00000869 GR
+  0 A$string$1299                                                   0000086D GR
+  0 A$string$1300                                                   00000871 GR
+  0 A$string$1301                                                   00000875 GR
+  0 A$string$1302                                                   00000878 GR
+  0 A$string$1303                                                   0000087A GR
+  0 A$string$1304                                                   0000087D GR
+  0 A$string$1305                                                   00000881 GR
+  0 A$string$1306                                                   00000883 GR
+  0 A$string$1307                                                   00000886 GR
+  0 A$string$1308                                                   00000889 GR
+  0 A$string$1309                                                   0000088B GR
+  0 A$string$1310                                                   0000088E GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 6
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$string$1311                                                   00000891 GR
+  0 A$string$1312                                                   00000894 GR
+  0 A$string$1313                                                   00000897 GR
+  0 A$string$1314                                                   00000898 GR
+  0 A$string$1315                                                   0000089B GR
+  0 A$string$1316                                                   0000089E GR
+  0 A$string$1317                                                   0000089F GR
+  0 A$string$1318                                                   000008A2 GR
+  0 A$string$1319                                                   000008A4 GR
+  0 A$string$1320                                                   000008A7 GR
+  0 A$string$1321                                                   000008AA GR
+  0 A$string$1322                                                   000008AC GR
+  0 A$string$1327                                                   000008AF GR
+  0 A$string$1328                                                   000008B2 GR
+  0 A$string$1329                                                   000008B5 GR
+  0 A$string$1330                                                   000008B8 GR
+  0 A$string$1331                                                   000008BA GR
+  0 A$string$1334                                                   000008BB GR
+  0 A$string$1337                                                   000008BD GR
+  0 A$string$1338                                                   000008C0 GR
+  0 A$string$1339                                                   000008C1 GR
+  0 A$string$1340                                                   000008C2 GR
+  0 A$string$1341                                                   000008C3 GR
+  0 A$string$1342                                                   000008C4 GR
+  0 A$string$1343                                                   000008C7 GR
+  0 A$string$1347                                                   000008CA GR
+  0 A$string$1355                                                   000008CD GR
+  0 A$string$1356                                                   000008D0 GR
+  0 A$string$1357                                                   000008D3 GR
+  0 A$string$1358                                                   000008D6 GR
+  0 A$string$1359                                                   000008D9 GR
+  0 A$string$1360                                                   000008DC GR
+  0 A$string$1361                                                   000008DF GR
+  0 A$string$1365                                                   000008E0 GR
+  0 A$string$1366                                                   000008E3 GR
+  0 A$string$1367                                                   000008E6 GR
+  0 A$string$1368                                                   000008E7 GR
+  0 A$string$1369                                                   000008EA GR
+  0 A$string$1370                                                   000008ED GR
+  0 A$string$1371                                                   000008F0 GR
+  0 A$string$1375                                                   000008F3 GR
+  0 A$string$1383                                                   000008F5 GR
+  0 A$string$1384                                                   000008F8 GR
+  0 A$string$1385                                                   000008FB GR
+  0 A$string$1386                                                   000008FE GR
+  0 A$string$1387                                                   00000901 GR
+  0 A$string$139                                                    00000030 GR
+  0 A$string$1390                                                   00000904 GR
+  0 A$string$1393                                                   00000907 GR
+  0 A$string$1394                                                   00000908 GR
+  0 A$string$1395                                                   00000909 GR
+  0 A$string$1399                                                   0000090A GR
+  0 A$string$140                                                    00000033 GR
+  0 A$string$1400                                                   0000090C GR
+  0 A$string$1403                                                   0000090D GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 7
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$string$1407                                                   0000090E GR
+  0 A$string$1408                                                   0000090F GR
+  0 A$string$1409                                                   00000910 GR
+  0 A$string$141                                                    00000034 GR
+  0 A$string$1410                                                   00000911 GR
+  0 A$string$1411                                                   00000913 GR
+  0 A$string$1412                                                   00000914 GR
+  0 A$string$1417                                                   00000916 GR
+  0 A$string$1418                                                   00000917 GR
+  0 A$string$1419                                                   00000919 GR
+  0 A$string$1420                                                   0000091C GR
+  0 A$string$1421                                                   0000091F GR
+  0 A$string$1423                                                   00000921 GR
+  0 A$string$1424                                                   00000922 GR
+  0 A$string$1425                                                   00000923 GR
+  0 A$string$1429                                                   00000925 GR
+  0 A$string$1430                                                   00000928 GR
+  0 A$string$1431                                                   0000092A GR
+  0 A$string$1432                                                   0000092B GR
+  0 A$string$1436                                                   0000092C GR
+  0 A$string$1437                                                   0000092D GR
+  0 A$string$1445                                                   0000092F GR
+  0 A$string$1446                                                   00000932 GR
+  0 A$string$1447                                                   00000935 GR
+  0 A$string$1448                                                   00000938 GR
+  0 A$string$1449                                                   00000939 GR
+  0 A$string$1450                                                   0000093C GR
+  0 A$string$1451                                                   0000093F GR
+  0 A$string$1452                                                   00000942 GR
+  0 A$string$1456                                                   00000945 GR
+  0 A$string$1461                                                   00000947 GR
+  0 A$string$1462                                                   0000094A GR
+  0 A$string$1463                                                   0000094D GR
+  0 A$string$1464                                                   00000950 GR
+  0 A$string$1468                                                   00000953 GR
+  0 A$string$1473                                                   00000955 GR
+  0 A$string$1474                                                   00000958 GR
+  0 A$string$1479                                                   0000095B GR
+  0 A$string$1480                                                   0000095E GR
+  0 A$string$1481                                                   00000961 GR
+  0 A$string$1482                                                   00000964 GR
+  0 A$string$1487                                                   00000967 GR
+  0 A$string$1488                                                   0000096A GR
+  0 A$string$1489                                                   0000096D GR
+  0 A$string$149                                                    00000035 GR
+  0 A$string$1496                                                   0000096F GR
+  0 A$string$1497                                                   00000971 GR
+  0 A$string$1502                                                   00000973 GR
+  0 A$string$163                                                    00000036 GR
+  0 A$string$164                                                    00000039 GR
+  0 A$string$165                                                    0000003C GR
+  0 A$string$166                                                    0000003F GR
+  0 A$string$167                                                    00000042 GR
+  0 A$string$168                                                    00000045 GR
+  0 A$string$169                                                    00000048 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 8
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$string$170                                                    0000004A GR
+  0 A$string$171                                                    0000004D GR
+  0 A$string$173                                                    0000004E GR
+  0 A$string$175                                                    00000050 GR
+  0 A$string$176                                                    00000051 GR
+  0 A$string$177                                                    00000052 GR
+  0 A$string$178                                                    00000054 GR
+  0 A$string$179                                                    00000056 GR
+  0 A$string$180                                                    00000057 GR
+  0 A$string$181                                                    00000058 GR
+  0 A$string$189                                                    00000059 GR
+  0 A$string$199                                                    0000005A GR
+  0 A$string$200                                                    0000005C GR
+  0 A$string$201                                                    00000060 GR
+  0 A$string$202                                                    00000062 GR
+  0 A$string$203                                                    00000065 GR
+  0 A$string$204                                                    00000066 GR
+  0 A$string$208                                                    00000067 GR
+  0 A$string$209                                                    0000006A GR
+  0 A$string$210                                                    0000006B GR
+  0 A$string$211                                                    0000006E GR
+  0 A$string$215                                                    00000071 GR
+  0 A$string$216                                                    00000074 GR
+  0 A$string$217                                                    00000077 GR
+  0 A$string$218                                                    0000007A GR
+  0 A$string$223                                                    0000007D GR
+  0 A$string$224                                                    00000080 GR
+  0 A$string$225                                                    00000083 GR
+  0 A$string$226                                                    00000084 GR
+  0 A$string$230                                                    00000087 GR
+  0 A$string$231                                                    0000008A GR
+  0 A$string$232                                                    0000008D GR
+  0 A$string$233                                                    00000090 GR
+  0 A$string$237                                                    00000093 GR
+  0 A$string$238                                                    00000096 GR
+  0 A$string$239                                                    00000097 GR
+  0 A$string$243                                                    0000009A GR
+  0 A$string$244                                                    0000009D GR
+  0 A$string$245                                                    0000009F GR
+  0 A$string$246                                                    000000A2 GR
+  0 A$string$247                                                    000000A5 GR
+  0 A$string$248                                                    000000A7 GR
+  0 A$string$252                                                    000000AA GR
+  0 A$string$253                                                    000000AD GR
+  0 A$string$254                                                    000000AF GR
+  0 A$string$258                                                    000000B2 GR
+  0 A$string$259                                                    000000B5 GR
+  0 A$string$260                                                    000000B7 GR
+  0 A$string$261                                                    000000BA GR
+  0 A$string$262                                                    000000BD GR
+  0 A$string$263                                                    000000BF GR
+  0 A$string$267                                                    000000C2 GR
+  0 A$string$271                                                    000000C6 GR
+  0 A$string$275                                                    000000CA GR
+  0 A$string$276                                                    000000CD GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 9
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$string$277                                                    000000D0 GR
+  0 A$string$278                                                    000000D1 GR
+  0 A$string$282                                                    000000D4 GR
+  0 A$string$283                                                    000000D7 GR
+  0 A$string$284                                                    000000D9 GR
+  0 A$string$285                                                    000000DC GR
+  0 A$string$286                                                    000000DF GR
+  0 A$string$287                                                    000000E1 GR
+  0 A$string$291                                                    000000E4 GR
+  0 A$string$292                                                    000000E7 GR
+  0 A$string$293                                                    000000E9 GR
+  0 A$string$297                                                    000000EB GR
+  0 A$string$301                                                    000000EF GR
+  0 A$string$302                                                    000000F2 GR
+  0 A$string$303                                                    000000F5 GR
+  0 A$string$304                                                    000000F8 GR
+  0 A$string$305                                                    000000FB GR
+  0 A$string$310                                                    000000FD GR
+  0 A$string$311                                                    00000100 GR
+  0 A$string$312                                                    00000102 GR
+  0 A$string$313                                                    00000104 GR
+  0 A$string$314                                                    00000106 GR
+  0 A$string$315                                                    00000109 GR
+  0 A$string$319                                                    0000010B GR
+  0 A$string$323                                                    0000010F GR
+  0 A$string$324                                                    00000112 GR
+  0 A$string$325                                                    00000114 GR
+  0 A$string$329                                                    00000117 GR
+  0 A$string$330                                                    0000011A GR
+  0 A$string$331                                                    0000011D GR
+  0 A$string$332                                                    00000120 GR
+  0 A$string$337                                                    00000123 GR
+  0 A$string$338                                                    00000126 GR
+  0 A$string$339                                                    00000129 GR
+  0 A$string$340                                                    0000012C GR
+  0 A$string$342                                                    0000012F GR
+  0 A$string$343                                                    00000132 GR
+  0 A$string$344                                                    00000135 GR
+  0 A$string$345                                                    00000136 GR
+  0 A$string$346                                                    00000139 GR
+  0 A$string$347                                                    0000013B GR
+  0 A$string$348                                                    0000013D GR
+  0 A$string$349                                                    0000013F GR
+  0 A$string$350                                                    00000142 GR
+  0 A$string$354                                                    00000144 GR
+  0 A$string$355                                                    00000147 GR
+  0 A$string$356                                                    00000148 GR
+  0 A$string$357                                                    00000149 GR
+  0 A$string$358                                                    0000014A GR
+  0 A$string$359                                                    0000014B GR
+  0 A$string$360                                                    0000014C GR
+  0 A$string$364                                                    0000014F GR
+  0 A$string$365                                                    00000152 GR
+  0 A$string$366                                                    00000155 GR
+  0 A$string$367                                                    00000157 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 10
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$string$368                                                    0000015A GR
+  0 A$string$369                                                    0000015D GR
+  0 A$string$370                                                    00000160 GR
+  0 A$string$374                                                    00000163 GR
+  0 A$string$375                                                    00000166 GR
+  0 A$string$376                                                    00000168 GR
+  0 A$string$377                                                    0000016B GR
+  0 A$string$382                                                    0000016D GR
+  0 A$string$383                                                    00000170 GR
+  0 A$string$384                                                    00000172 GR
+  0 A$string$388                                                    00000175 GR
+  0 A$string$389                                                    00000178 GR
+  0 A$string$390                                                    0000017A GR
+  0 A$string$391                                                    0000017D GR
+  0 A$string$392                                                    00000180 GR
+  0 A$string$393                                                    00000182 GR
+  0 A$string$397                                                    00000185 GR
+  0 A$string$398                                                    00000188 GR
+  0 A$string$399                                                    0000018A GR
+  0 A$string$400                                                    0000018D GR
+  0 A$string$401                                                    00000190 GR
+  0 A$string$402                                                    00000192 GR
+  0 A$string$406                                                    00000195 GR
+  0 A$string$407                                                    00000198 GR
+  0 A$string$408                                                    0000019A GR
+  0 A$string$409                                                    0000019D GR
+  0 A$string$410                                                    000001A0 GR
+  0 A$string$411                                                    000001A2 GR
+  0 A$string$415                                                    000001A5 GR
+  0 A$string$416                                                    000001A8 GR
+  0 A$string$417                                                    000001AA GR
+  0 A$string$418                                                    000001AD GR
+  0 A$string$419                                                    000001B0 GR
+  0 A$string$420                                                    000001B2 GR
+  0 A$string$424                                                    000001B5 GR
+  0 A$string$425                                                    000001B8 GR
+  0 A$string$426                                                    000001BA GR
+  0 A$string$427                                                    000001BC GR
+  0 A$string$428                                                    000001BF GR
+  0 A$string$429                                                    000001C1 GR
+  0 A$string$430                                                    000001C3 GR
+  0 A$string$431                                                    000001C6 GR
+  0 A$string$432                                                    000001C8 GR
+  0 A$string$433                                                    000001CB GR
+  0 A$string$434                                                    000001CE GR
+  0 A$string$435                                                    000001D0 GR
+  0 A$string$439                                                    000001D3 GR
+  0 A$string$440                                                    000001D6 GR
+  0 A$string$441                                                    000001D9 GR
+  0 A$string$442                                                    000001DC GR
+  0 A$string$446                                                    000001DF GR
+  0 A$string$447                                                    000001E2 GR
+  0 A$string$448                                                    000001E4 GR
+  0 A$string$449                                                    000001E7 GR
+  0 A$string$450                                                    000001EA GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 11
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$string$451                                                    000001EC GR
+  0 A$string$452                                                    000001EE GR
+  0 A$string$453                                                    000001F1 GR
+  0 A$string$454                                                    000001F3 GR
+  0 A$string$455                                                    000001F5 GR
+  0 A$string$456                                                    000001F8 GR
+  0 A$string$457                                                    000001FA GR
+  0 A$string$458                                                    000001FD GR
+  0 A$string$459                                                    00000200 GR
+  0 A$string$460                                                    00000202 GR
+  0 A$string$461                                                    00000205 GR
+  0 A$string$462                                                    00000208 GR
+  0 A$string$463                                                    0000020A GR
+  0 A$string$464                                                    0000020D GR
+  0 A$string$472                                                    00000210 GR
+  0 A$string$473                                                    00000213 GR
+  0 A$string$474                                                    00000216 GR
+  0 A$string$475                                                    00000218 GR
+  0 A$string$476                                                    0000021B GR
+  0 A$string$477                                                    0000021E GR
+  0 A$string$478                                                    00000221 GR
+  0 A$string$482                                                    00000224 GR
+  0 A$string$490                                                    00000227 GR
+  0 A$string$491                                                    0000022A GR
+  0 A$string$492                                                    0000022D GR
+  0 A$string$493                                                    0000022E GR
+  0 A$string$494                                                    00000231 GR
+  0 A$string$495                                                    00000233 GR
+  0 A$string$496                                                    00000235 GR
+  0 A$string$497                                                    00000238 GR
+  0 A$string$498                                                    0000023A GR
+  0 A$string$503                                                    0000023C GR
+  0 A$string$504                                                    0000023F GR
+  0 A$string$505                                                    00000242 GR
+  0 A$string$506                                                    00000245 GR
+  0 A$string$507                                                    00000248 GR
+  0 A$string$508                                                    0000024B GR
+  0 A$string$509                                                    0000024E GR
+  0 A$string$510                                                    00000251 GR
+  0 A$string$511                                                    00000254 GR
+  0 A$string$512                                                    00000257 GR
+  0 A$string$513                                                    0000025A GR
+  0 A$string$514                                                    0000025D GR
+  0 A$string$515                                                    0000025E GR
+  0 A$string$516                                                    0000025F GR
+  0 A$string$517                                                    00000262 GR
+  0 A$string$518                                                    00000264 GR
+  0 A$string$523                                                    00000266 GR
+  0 A$string$524                                                    00000269 GR
+  0 A$string$525                                                    0000026C GR
+  0 A$string$526                                                    0000026F GR
+  0 A$string$527                                                    00000272 GR
+  0 A$string$528                                                    00000275 GR
+  0 A$string$529                                                    00000278 GR
+  0 A$string$530                                                    0000027B GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 12
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$string$531                                                    0000027E GR
+  0 A$string$532                                                    00000281 GR
+  0 A$string$533                                                    00000284 GR
+  0 A$string$534                                                    00000285 GR
+  0 A$string$535                                                    00000288 GR
+  0 A$string$536                                                    00000289 GR
+  0 A$string$537                                                    0000028A GR
+  0 A$string$538                                                    0000028D GR
+  0 A$string$539                                                    00000290 GR
+  0 A$string$540                                                    00000293 GR
+  0 A$string$541                                                    00000296 GR
+  0 A$string$542                                                    00000299 GR
+  0 A$string$543                                                    0000029A GR
+  0 A$string$544                                                    0000029B GR
+  0 A$string$545                                                    0000029E GR
+  0 A$string$550                                                    000002A1 GR
+  0 A$string$551                                                    000002A5 GR
+  0 A$string$555                                                    000002A7 GR
+  0 A$string$556                                                    000002AA GR
+  0 A$string$557                                                    000002AD GR
+  0 A$string$558                                                    000002AF GR
+  0 A$string$559                                                    000002B2 GR
+  0 A$string$560                                                    000002B5 GR
+  0 A$string$561                                                    000002B8 GR
+  0 A$string$565                                                    000002BB GR
+  0 A$string$566                                                    000002BC GR
+  0 A$string$567                                                    000002BF GR
+  0 A$string$568                                                    000002C2 GR
+  0 A$string$569                                                    000002C4 GR
+  0 A$string$570                                                    000002C7 GR
+  0 A$string$571                                                    000002CA GR
+  0 A$string$572                                                    000002CC GR
+  0 A$string$573                                                    000002CF GR
+  0 A$string$574                                                    000002D2 GR
+  0 A$string$575                                                    000002D3 GR
+  0 A$string$576                                                    000002D6 GR
+  0 A$string$584                                                    000002D9 GR
+  0 A$string$588                                                    000002DD GR
+  0 A$string$589                                                    000002DE GR
+  0 A$string$59                                                     00000000 GR
+  0 A$string$590                                                    000002DF GR
+  0 A$string$591                                                    000002E2 GR
+  0 A$string$592                                                    000002E3 GR
+  0 A$string$593                                                    000002E6 GR
+  0 A$string$594                                                    000002E9 GR
+  0 A$string$595                                                    000002EA GR
+  0 A$string$596                                                    000002EB GR
+  0 A$string$597                                                    000002EE GR
+  0 A$string$598                                                    000002EF GR
+  0 A$string$60                                                     00000003 GR
+  0 A$string$603                                                    000002F3 GR
+  0 A$string$604                                                    000002F6 GR
+  0 A$string$605                                                    000002F8 GR
+  0 A$string$606                                                    000002FB GR
+  0 A$string$607                                                    000002FE GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 13
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$string$608                                                    00000300 GR
+  0 A$string$61                                                     00000004 GR
+  0 A$string$612                                                    00000303 GR
+  0 A$string$613                                                    00000306 GR
+  0 A$string$614                                                    00000308 GR
+  0 A$string$615                                                    0000030B GR
+  0 A$string$616                                                    0000030D GR
+  0 A$string$617                                                    00000310 GR
+  0 A$string$618                                                    00000312 GR
+  0 A$string$619                                                    00000315 GR
+  0 A$string$620                                                    00000316 GR
+  0 A$string$621                                                    00000317 GR
+  0 A$string$622                                                    00000318 GR
+  0 A$string$623                                                    0000031A GR
+  0 A$string$627                                                    0000031C GR
+  0 A$string$628                                                    0000031F GR
+  0 A$string$629                                                    00000322 GR
+  0 A$string$630                                                    00000325 GR
+  0 A$string$631                                                    00000328 GR
+  0 A$string$632                                                    0000032B GR
+  0 A$string$633                                                    0000032C GR
+  0 A$string$634                                                    0000032E GR
+  0 A$string$635                                                    0000032F GR
+  0 A$string$636                                                    00000332 GR
+  0 A$string$637                                                    00000335 GR
+  0 A$string$640                                                    00000338 GR
+  0 A$string$643                                                    0000033B GR
+  0 A$string$644                                                    0000033E GR
+  0 A$string$645                                                    0000033F GR
+  0 A$string$646                                                    00000340 GR
+  0 A$string$647                                                    00000343 GR
+  0 A$string$648                                                    00000346 GR
+  0 A$string$649                                                    00000349 GR
+  0 A$string$650                                                    0000034C GR
+  0 A$string$651                                                    0000034F GR
+  0 A$string$652                                                    00000352 GR
+  0 A$string$653                                                    00000354 GR
+  0 A$string$654                                                    00000357 GR
+  0 A$string$655                                                    0000035A GR
+  0 A$string$659                                                    0000035B GR
+  0 A$string$660                                                    0000035E GR
+  0 A$string$661                                                    0000035F GR
+  0 A$string$662                                                    00000361 GR
+  0 A$string$663                                                    00000362 GR
+  0 A$string$664                                                    00000365 GR
+  0 A$string$665                                                    00000368 GR
+  0 A$string$668                                                    0000036B GR
+  0 A$string$671                                                    0000036E GR
+  0 A$string$672                                                    00000371 GR
+  0 A$string$673                                                    00000372 GR
+  0 A$string$674                                                    00000373 GR
+  0 A$string$675                                                    00000376 GR
+  0 A$string$676                                                    00000379 GR
+  0 A$string$677                                                    0000037C GR
+  0 A$string$681                                                    0000037F GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 14
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$string$682                                                    00000382 GR
+  0 A$string$684                                                    00000385 GR
+  0 A$string$685                                                    00000388 GR
+  0 A$string$689                                                    0000038B GR
+  0 A$string$69                                                     00000005 GR
+  0 A$string$690                                                    0000038E GR
+  0 A$string$691                                                    00000391 GR
+  0 A$string$692                                                    00000394 GR
+  0 A$string$693                                                    00000397 GR
+  0 A$string$694                                                    0000039A GR
+  0 A$string$695                                                    0000039D GR
+  0 A$string$696                                                    0000039F GR
+  0 A$string$697                                                    000003A2 GR
+  0 A$string$698                                                    000003A5 GR
+  0 A$string$702                                                    000003A6 GR
+  0 A$string$703                                                    000003A9 GR
+  0 A$string$704                                                    000003AC GR
+  0 A$string$708                                                    000003AE GR
+  0 A$string$709                                                    000003B1 GR
+  0 A$string$710                                                    000003B2 GR
+  0 A$string$711                                                    000003B4 GR
+  0 A$string$712                                                    000003B7 GR
+  0 A$string$714                                                    000003B9 GR
+  0 A$string$716                                                    000003BC GR
+  0 A$string$720                                                    000003BF GR
+  0 A$string$721                                                    000003C2 GR
+  0 A$string$722                                                    000003C5 GR
+  0 A$string$723                                                    000003C8 GR
+  0 A$string$724                                                    000003CB GR
+  0 A$string$726                                                    000003CD GR
+  0 A$string$729                                                    000003D0 GR
+  0 A$string$732                                                    000003D2 GR
+  0 A$string$733                                                    000003D5 GR
+  0 A$string$734                                                    000003D7 GR
+  0 A$string$735                                                    000003D8 GR
+  0 A$string$736                                                    000003DA GR
+  0 A$string$737                                                    000003DB GR
+  0 A$string$738                                                    000003DD GR
+  0 A$string$739                                                    000003DE GR
+  0 A$string$740                                                    000003DF GR
+  0 A$string$741                                                    000003E0 GR
+  0 A$string$742                                                    000003E3 GR
+  0 A$string$744                                                    000003E5 GR
+  0 A$string$748                                                    000003E8 GR
+  0 A$string$749                                                    000003EB GR
+  0 A$string$750                                                    000003EE GR
+  0 A$string$751                                                    000003F1 GR
+  0 A$string$752                                                    000003F2 GR
+  0 A$string$753                                                    000003F5 GR
+  0 A$string$754                                                    000003F7 GR
+  0 A$string$759                                                    000003FA GR
+  0 A$string$760                                                    000003FB GR
+  0 A$string$765                                                    000003FD GR
+  0 A$string$766                                                    00000400 GR
+  0 A$string$767                                                    00000403 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 15
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$string$768                                                    00000406 GR
+  0 A$string$770                                                    00000409 GR
+  0 A$string$771                                                    0000040C GR
+  0 A$string$772                                                    0000040F GR
+  0 A$string$773                                                    00000412 GR
+  0 A$string$774                                                    00000415 GR
+  0 A$string$775                                                    00000418 GR
+  0 A$string$777                                                    0000041B GR
+  0 A$string$778                                                    0000041C GR
+  0 A$string$779                                                    0000041D GR
+  0 A$string$783                                                    00000420 GR
+  0 A$string$784                                                    00000421 GR
+  0 A$string$785                                                    00000424 GR
+  0 A$string$786                                                    00000427 GR
+  0 A$string$787                                                    00000428 GR
+  0 A$string$788                                                    0000042B GR
+  0 A$string$789                                                    0000042D GR
+  0 A$string$790                                                    00000430 GR
+  0 A$string$798                                                    00000432 GR
+  0 A$string$799                                                    00000435 GR
+  0 A$string$800                                                    00000436 GR
+  0 A$string$804                                                    00000438 GR
+  0 A$string$809                                                    0000043C GR
+  0 A$string$810                                                    0000043F GR
+  0 A$string$811                                                    00000442 GR
+  0 A$string$812                                                    00000445 GR
+  0 A$string$813                                                    00000448 GR
+  0 A$string$814                                                    0000044B GR
+  0 A$string$815                                                    0000044E GR
+  0 A$string$816                                                    00000451 GR
+  0 A$string$817                                                    00000454 GR
+  0 A$string$818                                                    00000457 GR
+  0 A$string$819                                                    0000045A GR
+  0 A$string$820                                                    0000045D GR
+  0 A$string$821                                                    0000045E GR
+  0 A$string$822                                                    0000045F GR
+  0 A$string$823                                                    00000462 GR
+  0 A$string$827                                                    00000464 GR
+  0 A$string$828                                                    00000466 GR
+  0 A$string$829                                                    00000469 GR
+  0 A$string$833                                                    0000046B GR
+  0 A$string$834                                                    0000046E GR
+  0 A$string$835                                                    00000470 GR
+  0 A$string$837                                                    00000472 GR
+  0 A$string$838                                                    00000474 GR
+  0 A$string$839                                                    00000476 GR
+  0 A$string$840                                                    00000477 GR
+  0 A$string$841                                                    00000479 GR
+  0 A$string$842                                                    0000047A GR
+  0 A$string$843                                                    0000047C GR
+  0 A$string$844                                                    0000047F GR
+  0 A$string$845                                                    00000480 GR
+  0 A$string$846                                                    00000481 GR
+  0 A$string$847                                                    00000484 GR
+  0 A$string$848                                                    00000487 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 16
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$string$849                                                    00000488 GR
+  0 A$string$850                                                    0000048B GR
+  0 A$string$851                                                    0000048E GR
+  0 A$string$852                                                    00000491 GR
+  0 A$string$857                                                    00000494 GR
+  0 A$string$858                                                    00000496 GR
+  0 A$string$859                                                    00000499 GR
+  0 A$string$863                                                    0000049B GR
+  0 A$string$864                                                    0000049E GR
+  0 A$string$865                                                    000004A1 GR
+  0 A$string$866                                                    000004A4 GR
+  0 A$string$867                                                    000004A7 GR
+  0 A$string$868                                                    000004AA GR
+  0 A$string$869                                                    000004AD GR
+  0 A$string$870                                                    000004B0 GR
+  0 A$string$871                                                    000004B4 GR
+  0 A$string$872                                                    000004B7 GR
+  0 A$string$873                                                    000004B9 GR
+  0 A$string$874                                                    000004BC GR
+  0 A$string$875                                                    000004C0 GR
+  0 A$string$876                                                    000004C2 GR
+  0 A$string$877                                                    000004C5 GR
+  0 A$string$878                                                    000004C8 GR
+  0 A$string$879                                                    000004CA GR
+  0 A$string$880                                                    000004CD GR
+  0 A$string$881                                                    000004D0 GR
+  0 A$string$882                                                    000004D3 GR
+  0 A$string$883                                                    000004D6 GR
+  0 A$string$884                                                    000004D7 GR
+  0 A$string$885                                                    000004DA GR
+  0 A$string$886                                                    000004DD GR
+  0 A$string$887                                                    000004DE GR
+  0 A$string$888                                                    000004E1 GR
+  0 A$string$889                                                    000004E3 GR
+  0 A$string$890                                                    000004E6 GR
+  0 A$string$891                                                    000004E9 GR
+  0 A$string$892                                                    000004EB GR
+  0 A$string$897                                                    000004EE GR
+  0 A$string$898                                                    000004F0 GR
+  0 A$string$899                                                    000004F3 GR
+  0 A$string$903                                                    000004F5 GR
+  0 A$string$904                                                    000004F8 GR
+  0 A$string$905                                                    000004FB GR
+  0 A$string$906                                                    000004FE GR
+  0 A$string$907                                                    00000501 GR
+  0 A$string$908                                                    00000504 GR
+  0 A$string$909                                                    00000507 GR
+  0 A$string$910                                                    0000050A GR
+  0 A$string$911                                                    0000050D GR
+  0 A$string$912                                                    0000050E GR
+  0 A$string$913                                                    00000511 GR
+  0 A$string$914                                                    00000514 GR
+  0 A$string$916                                                    00000516 GR
+  0 A$string$917                                                    0000051A GR
+  0 A$string$918                                                    0000051E GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 17
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$string$919                                                    00000520 GR
+  0 A$string$920                                                    00000523 GR
+  0 A$string$921                                                    00000526 GR
+  0 A$string$922                                                    00000529 GR
+  0 A$string$923                                                    0000052C GR
+  0 A$string$924                                                    0000052F GR
+  0 A$string$925                                                    00000531 GR
+  0 A$string$926                                                    00000534 GR
+  0 A$string$927                                                    00000538 GR
+  0 A$string$928                                                    0000053A GR
+  0 A$string$929                                                    0000053D GR
+  0 A$string$930                                                    00000540 GR
+  0 A$string$931                                                    00000542 GR
+  0 A$string$932                                                    00000545 GR
+  0 A$string$933                                                    00000548 GR
+  0 A$string$934                                                    0000054B GR
+  0 A$string$935                                                    0000054E GR
+  0 A$string$936                                                    0000054F GR
+  0 A$string$937                                                    00000552 GR
+  0 A$string$938                                                    00000555 GR
+  0 A$string$939                                                    00000556 GR
+  0 A$string$940                                                    00000559 GR
+  0 A$string$941                                                    0000055B GR
+  0 A$string$942                                                    0000055E GR
+  0 A$string$943                                                    00000561 GR
+  0 A$string$944                                                    00000563 GR
+  0 A$string$949                                                    00000566 GR
+  0 A$string$950                                                    00000568 GR
+  0 A$string$951                                                    0000056B GR
+  0 A$string$955                                                    0000056D GR
+  0 A$string$956                                                    00000570 GR
+  0 A$string$957                                                    00000573 GR
+  0 A$string$958                                                    00000576 GR
+  0 A$string$959                                                    00000579 GR
+  0 A$string$960                                                    0000057C GR
+  0 A$string$961                                                    0000057F GR
+  0 A$string$962                                                    00000582 GR
+  0 A$string$963                                                    00000586 GR
+  0 A$string$964                                                    00000589 GR
+  0 A$string$965                                                    0000058B GR
+  0 A$string$966                                                    0000058E GR
+  0 A$string$967                                                    00000592 GR
+  0 A$string$968                                                    00000594 GR
+  0 A$string$969                                                    00000597 GR
+  0 A$string$970                                                    0000059A GR
+  0 A$string$971                                                    0000059C GR
+  0 A$string$972                                                    0000059F GR
+  0 A$string$973                                                    000005A2 GR
+  0 A$string$974                                                    000005A5 GR
+  0 A$string$975                                                    000005A8 GR
+  0 A$string$976                                                    000005A9 GR
+  0 A$string$977                                                    000005AC GR
+  0 A$string$978                                                    000005AF GR
+  0 A$string$979                                                    000005B0 GR
+  0 A$string$980                                                    000005B3 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 18
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$string$981                                                    000005B5 GR
+  0 A$string$982                                                    000005B8 GR
+  0 A$string$983                                                    000005BB GR
+  0 A$string$984                                                    000005BD GR
+  0 A$string$989                                                    000005C0 GR
+  0 A$string$990                                                    000005C2 GR
+  0 A$string$991                                                    000005C5 GR
+  0 A$string$995                                                    000005C7 GR
+  0 A$string$996                                                    000005CA GR
+  0 A$string$997                                                    000005CD GR
+  0 A$string$998                                                    000005D0 GR
+  0 A$string$999                                                    000005D3 GR
+  0 C$string.c$116$1_0$30                                       =   00000036 GR
+  0 C$string.c$117$1_0$30                                       =   00000059 GR
+  0 C$string.c$129$1_0$32                                       =   0000005A GR
+  0 C$string.c$132$2_0$33                                       =   00000067 GR
+  0 C$string.c$135$2_0$34                                       =   00000071 GR
+  0 C$string.c$136$1_1$34                                       =   00000093 GR
+  0 C$string.c$136$6_2$44                                       =   0000007D GR
+  0 C$string.c$138$2_1$35                                       =   000000AA GR
+  0 C$string.c$140$2_1$32                                       =   000000D4 GR
+  0 C$string.c$140$3_1$36                                       =   000000B2 GR
+  0 C$string.c$143$4_1$37                                       =   000000C2 GR
+  0 C$string.c$144$4_1$37                                       =   000000C6 GR
+  0 C$string.c$145$3_2$37                                       =   000000E4 GR
+  0 C$string.c$147$4_2$38                                       =   000000EB GR
+  0 C$string.c$148$4_2$38                                       =   000000EF GR
+  0 C$string.c$150$3_2$37                                       =   000000FD GR
+  0 C$string.c$152$4_2$39                                       =   0000010B GR
+  0 C$string.c$153$4_2$39                                       =   0000010F GR
+  0 C$string.c$154$4_2$39                                       =   00000117 GR
+  0 C$string.c$156$2_1$32                                       =   00000123 GR
+  0 C$string.c$158$4_2$40                                       =   00000144 GR
+  0 C$string.c$159$4_2$40                                       =   0000014F GR
+  0 C$string.c$160$4_2$40                                       =   00000163 GR
+  0 C$string.c$164$3_2$37                                       =   000001DF GR
+  0 C$string.c$166$4_2$41                                       =   00000210 GR
+  0 C$string.c$167$2_1$32                                       =   0000009A GR
+  0 C$string.c$167$4_2$41                                       =   00000210 GR
+  0 C$string.c$168$4_2$41                                       =   00000224 GR
+  0 C$string.c$176$4_2$41                                       =   00000227 GR
+  0 C$string.c$180$5_2$42                                       =   00000227 GR
+  0 C$string.c$181$2_1$32                                       =   00000195 GR
+  0 C$string.c$181$5_2$42                                       =   0000023C GR
+  0 C$string.c$183$2_1$32                                       =   000001A5 GR
+  0 C$string.c$183$5_2$42                                       =   00000266 GR
+  0 C$string.c$188$5_2$42                                       =   000002A1 GR
+  0 C$string.c$190$6_2$43                                       =   000002A7 GR
+  0 C$string.c$191$6_2$43                                       =   000002BB GR
+  0 C$string.c$194$6_2$44                                       =   000002D9 GR
+  0 C$string.c$195$5_3$44                                       =   000002D9 GR
+  0 C$string.c$197$2_1$32                                       =   000002DD GR
+  0 C$string.c$197$5_4$45                                       =   00000303 GR
+  0 C$string.c$199$2_1$32                                       =   000002F3 GR
+  0 C$string.c$199$6_4$46                                       =   0000031C GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 19
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 C$string.c$200$2_1$32                                       =   0000035B GR
+  0 C$string.c$201$6_4$46                                       =   0000037F GR
+  0 C$string.c$203$5_4$45                                       =   0000038B GR
+  0 C$string.c$205$5_4$45                                       =   000003A6 GR
+  0 C$string.c$207$6_4$47                                       =   000003AE GR
+  0 C$string.c$208$2_1$32                                       =   000003BF GR
+  0 C$string.c$208$7_4$48                                       =   000003FA GR
+  0 C$string.c$209$7_4$48                                       =   000003E8 GR
+  0 C$string.c$212$2_1$32                                       =   000003FD GR
+  0 C$string.c$213$5_4$45                                       =   00000420 GR
+  0 C$string.c$226$4_2$41                                       =   00000432 GR
+  0 C$string.c$228$5_2$49                                       =   00000432 GR
+  0 C$string.c$229$5_2$49                                       =   00000438 GR
+  0 C$string.c$230$5_3$50                                       =   0000043C GR
+  0 C$string.c$232$5_3$50                                       =   00000464 GR
+  0 C$string.c$233$5_3$50                                       =   0000046B GR
+  0 C$string.c$234$5_3$50                                       =   00000494 GR
+  0 C$string.c$235$5_3$50                                       =   0000049B GR
+  0 C$string.c$236$5_3$50                                       =   000004EE GR
+  0 C$string.c$237$5_3$50                                       =   000004F5 GR
+  0 C$string.c$238$5_3$50                                       =   00000566 GR
+  0 C$string.c$239$5_3$50                                       =   0000056D GR
+  0 C$string.c$240$5_3$50                                       =   000005C0 GR
+  0 C$string.c$241$5_3$50                                       =   000005C7 GR
+  0 C$string.c$242$5_3$50                                       =   0000063F GR
+  0 C$string.c$243$5_3$50                                       =   00000646 GR
+  0 C$string.c$244$5_3$50                                       =   00000699 GR
+  0 C$string.c$245$5_3$50                                       =   000006A1 GR
+  0 C$string.c$246$5_3$50                                       =   0000071F GR
+  0 C$string.c$247$5_3$50                                       =   00000767 GR
+  0 C$string.c$252$4_2$41                                       =   0000076A GR
+  0 C$string.c$254$5_2$51                                       =   0000076A GR
+  0 C$string.c$255$5_2$51                                       =   00000770 GR
+  0 C$string.c$256$2_1$32                                       =   000001D3 GR
+  0 C$string.c$256$5_3$52                                       =   00000774 GR
+  0 C$string.c$257$5_3$52                                       =   0000078F GR
+  0 C$string.c$258$5_3$52                                       =   00000796 GR
+  0 C$string.c$259$5_3$52                                       =   000007DC GR
+  0 C$string.c$260$5_3$52                                       =   000007E3 GR
+  0 C$string.c$261$5_3$52                                       =   00000836 GR
+  0 C$string.c$262$5_3$52                                       =   0000083D GR
+  0 C$string.c$263$5_3$52                                       =   000008AF GR
+  0 C$string.c$264$5_3$52                                       =   000008CA GR
+  0 C$string.c$268$4_2$41                                       =   000008CD GR
+  0 C$string.c$270$5_2$53                                       =   000008CD GR
+  0 C$string.c$271$5_2$53                                       =   000008E0 GR
+  0 C$string.c$272$5_2$53                                       =   000008F3 GR
+  0 C$string.c$276$4_2$41                                       =   000008F5 GR
+  0 C$string.c$278$5_2$54                                       =   000008F5 GR
+  0 C$string.c$279$2_1$32                                       =   0000090A GR
+  0 C$string.c$280$2_1$32                                       =   00000916 GR
+  0 C$string.c$280$6_2$55                                       =   0000092C GR
+  0 C$string.c$281$6_2$55                                       =   00000925 GR
+  0 C$string.c$284$2_1$35                                       =   0000092F GR
+  0 C$string.c$287$2_1$32                                       =   00000955 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 20
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 C$string.c$287$2_1$35                                       =   0000092F GR
+  0 C$string.c$289$2_1$35                                       =   0000095B GR
+  0 C$string.c$29$0_0$24                                        =   00000000 GR
+  0 C$string.c$291$1_1$34                                       =   00000967 GR
+  0 C$string.c$293$2_1$32                                       =   0000096F GR
+  0 C$string.c$294$2_1$32                                       =   00000973 GR
+  0 C$string.c$37$1_0$24                                        =   00000000 GR
+  0 C$string.c$38$1_0$24                                        =   00000005 GR
+  0 C$string.c$42$1_0$26                                        =   00000016 GR
+  0 C$string.c$67$1_0$26                                        =   00000016 GR
+  0 C$string.c$69$1_0$26                                        =   0000002F GR
+  0 C$string.c$76$1_0$28                                        =   00000030 GR
+  0 C$string.c$84$1_0$28                                        =   00000030 GR
+  0 C$string.c$85$1_0$28                                        =   00000035 GR
+  0 C$string.c$89$1_0$30                                        =   00000036 GR
+  0 DispA                                                           00000016 R
+  0 Fstring$g_HexChar$0_0$0                                     =   00000006 GR
+  0 G$String_Format$0$0                                         =   0000005A GR
+  0 G$String_FromUInt16$0$0                                     =   00000036 GR
+  0 G$String_FromUInt16ZT$0$0                                   =   00000030 GR
+  0 G$String_FromUInt8$0$0                                      =   00000016 GR
+  0 G$String_FromUInt8ZT$0$0                                    =   00000000 GR
+  0 Na1                                                             00000022 R
+  0 Na2                                                             00000024 R
+  0 Num1                                                            0000004E R
+  0 Num2                                                            00000050 R
+  0 Num2Dec                                                         00000036 R
+  0 XG$String_Format$0$0                                        =   00000973 GR
+  0 XG$String_FromUInt16$0$0                                    =   00000059 GR
+  0 XG$String_FromUInt16ZT$0$0                                  =   00000035 GR
+  0 XG$String_FromUInt8$0$0                                     =   0000002F GR
+  0 XG$String_FromUInt8ZT$0$0                                   =   00000005 GR
+  0 _String_Format                                                  0000005A GR
+  0 _String_FromUInt16                                              00000036 GR
+  0 _String_FromUInt16ZT                                            00000030 GR
+  0 _String_FromUInt8                                               00000016 GR
+  0 _String_FromUInt8ZT                                             00000000 GR
+    __divslong                                                      ******** GX
+    __modslong                                                      ******** GX
+  0 _g_HexChar                                                      00000006 R
+
+
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 21
+Hexadecimal [32-Bits]
+
+Area Table
+
+   0 _CODE                                      size      974   flags    0
+   1 _DATA                                      size        0   flags    0
+   2 _INITIALIZED                               size        0   flags    0
+   3 _DABS                                      size        0   flags    8
+   4 _HOME                                      size        0   flags    0
+   5 _GSINIT                                    size        0   flags    0
+   6 _GSFINAL                                   size        0   flags    0
+   7 _INITIALIZER                               size        0   flags    0
+   8 _CABS                                      size        0   flags    8
+

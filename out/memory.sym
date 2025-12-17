@@ -1,0 +1,508 @@
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 1
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    .__.$$$.                                                    =   00002710 L
+    .__.ABS.                                                    =   00000000 G
+    .__.CPU.                                                    =   00000000 L
+    .__.H$L.                                                    =   00000000 L
+  0 A$memory$102                                                    0000000F GR
+  0 A$memory$103                                                    00000012 GR
+  0 A$memory$104                                                    00000013 GR
+  0 A$memory$105                                                    00000014 GR
+  0 A$memory$106                                                    00000015 GR
+  0 A$memory$107                                                    00000016 GR
+  0 A$memory$108                                                    00000017 GR
+  0 A$memory$109                                                    00000018 GR
+  0 A$memory$120                                                    00000019 GR
+  0 A$memory$130                                                    0000001A GR
+  0 A$memory$134                                                    0000001B GR
+  0 A$memory$135                                                    0000001E GR
+  0 A$memory$136                                                    0000001F GR
+  0 A$memory$137                                                    00000020 GR
+  0 A$memory$138                                                    00000021 GR
+  0 A$memory$139                                                    00000022 GR
+  0 A$memory$140                                                    00000023 GR
+  0 A$memory$141                                                    00000024 GR
+  0 A$memory$149                                                    00000025 GR
+  0 A$memory$162                                                    00000026 GR
+  0 A$memory$163                                                    00000028 GR
+  0 A$memory$164                                                    00000029 GR
+  0 A$memory$166                                                    0000002B GR
+  0 A$memory$182                                                    0000002D GR
+  0 A$memory$183                                                    0000002F GR
+  0 A$memory$185                                                    00000030 GR
+  0 A$memory$186                                                    00000031 GR
+  0 A$memory$187                                                    00000032 GR
+  0 A$memory$188                                                    00000034 GR
+  0 A$memory$189                                                    00000037 GR
+  0 A$memory$190                                                    00000038 GR
+  0 A$memory$191                                                    00000039 GR
+  0 A$memory$192                                                    0000003B GR
+  0 A$memory$193                                                    0000003C GR
+  0 A$memory$194                                                    0000003E GR
+  0 A$memory$195                                                    00000040 GR
+  0 A$memory$196                                                    00000041 GR
+  0 A$memory$197                                                    00000042 GR
+  0 A$memory$198                                                    00000043 GR
+  0 A$memory$203                                                    00000064 GR
+  0 A$memory$205                                                    00000067 GR
+  0 A$memory$221                                                    00000069 GR
+  0 A$memory$222                                                    0000006A GR
+  0 A$memory$223                                                    0000006B GR
+  0 A$memory$224                                                    0000006C GR
+  0 A$memory$225                                                    0000006D GR
+  0 A$memory$226                                                    0000006F GR
+  0 A$memory$227                                                    00000070 GR
+  0 A$memory$228                                                    00000071 GR
+  0 A$memory$230                                                    00000073 GR
+  0 A$memory$246                                                    00000075 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 2
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$memory$247                                                    00000076 GR
+  0 A$memory$248                                                    00000077 GR
+  0 A$memory$249                                                    00000078 GR
+  0 A$memory$250                                                    00000079 GR
+  0 A$memory$251                                                    0000007A GR
+  0 A$memory$252                                                    0000007B GR
+  0 A$memory$253                                                    0000007C GR
+  0 A$memory$254                                                    0000007D GR
+  0 A$memory$255                                                    0000007F GR
+  0 A$memory$256                                                    00000080 GR
+  0 A$memory$257                                                    00000081 GR
+  0 A$memory$258                                                    00000082 GR
+  0 A$memory$260                                                    00000084 GR
+  0 A$memory$264                                                    00000086 GR
+  0 A$memory$265                                                    00000087 GR
+  0 A$memory$266                                                    00000088 GR
+  0 A$memory$279                                                    00000089 GR
+  0 A$memory$280                                                    0000008A GR
+  0 A$memory$281                                                    0000008B GR
+  0 A$memory$282                                                    0000008C GR
+  0 A$memory$283                                                    0000008D GR
+  0 A$memory$284                                                    0000008F GR
+  0 A$memory$285                                                    00000090 GR
+  0 A$memory$287                                                    00000091 GR
+  0 A$memory$288                                                    00000092 GR
+  0 A$memory$289                                                    00000093 GR
+  0 A$memory$290                                                    00000095 GR
+  0 A$memory$291                                                    00000098 GR
+  0 A$memory$292                                                    00000099 GR
+  0 A$memory$293                                                    0000009A GR
+  0 A$memory$294                                                    0000009C GR
+  0 A$memory$295                                                    0000009D GR
+  0 A$memory$296                                                    0000009F GR
+  0 A$memory$297                                                    000000A1 GR
+  0 A$memory$298                                                    000000A2 GR
+  0 A$memory$299                                                    000000A3 GR
+  0 A$memory$300                                                    000000A4 GR
+  0 A$memory$305                                                    000000C5 GR
+  0 A$memory$307                                                    000000C8 GR
+  0 A$memory$326                                                    000000CA GR
+  0 A$memory$327                                                    000000CD GR
+  0 A$memory$328                                                    000000CE GR
+  0 A$memory$329                                                    000000D0 GR
+  0 A$memory$330                                                    000000D1 GR
+  0 A$memory$331                                                    000000D2 GR
+  0 A$memory$332                                                    000000D4 GR
+  0 A$memory$333                                                    000000D5 GR
+  0 A$memory$334                                                    000000D7 GR
+  0 A$memory$335                                                    000000D8 GR
+  0 A$memory$336                                                    000000D9 GR
+  0 A$memory$340                                                    000000DA GR
+  0 A$memory$341                                                    000000DD GR
+  0 A$memory$342                                                    000000DE GR
+  0 A$memory$343                                                    000000DF GR
+  0 A$memory$344                                                    000000E0 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 3
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$memory$345                                                    000000E1 GR
+  0 A$memory$346                                                    000000E2 GR
+  0 A$memory$354                                                    000000E3 GR
+  0 A$memory$364                                                    000000E4 GR
+  0 A$memory$365                                                    000000E6 GR
+  0 A$memory$366                                                    000000EA GR
+  0 A$memory$367                                                    000000EC GR
+  0 A$memory$368                                                    000000F0 GR
+  0 A$memory$369                                                    000000F2 GR
+  0 A$memory$370                                                    000000F4 GR
+  0 A$memory$371                                                    000000F7 GR
+  0 A$memory$375                                                    000000FA GR
+  0 A$memory$380                                                    000000FE GR
+  0 A$memory$381                                                    000000FF GR
+  0 A$memory$382                                                    00000100 GR
+  0 A$memory$386                                                    00000103 GR
+  0 A$memory$387                                                    00000104 GR
+  0 A$memory$388                                                    00000105 GR
+  0 A$memory$389                                                    00000106 GR
+  0 A$memory$390                                                    00000107 GR
+  0 A$memory$391                                                    00000108 GR
+  0 A$memory$394                                                    00000109 GR
+  0 A$memory$400                                                    0000010A GR
+  0 A$memory$401                                                    0000010B GR
+  0 A$memory$402                                                    0000010D GR
+  0 A$memory$403                                                    00000110 GR
+  0 A$memory$404                                                    00000111 GR
+  0 A$memory$405                                                    00000113 GR
+  0 A$memory$409                                                    00000116 GR
+  0 A$memory$410                                                    00000118 GR
+  0 A$memory$414                                                    0000011B GR
+  0 A$memory$415                                                    0000011D GR
+  0 A$memory$416                                                    00000120 GR
+  0 A$memory$420                                                    00000123 GR
+  0 A$memory$421                                                    00000124 GR
+  0 A$memory$422                                                    00000126 GR
+  0 A$memory$423                                                    00000128 GR
+  0 A$memory$424                                                    00000129 GR
+  0 A$memory$425                                                    0000012A GR
+  0 A$memory$426                                                    0000012B GR
+  0 A$memory$427                                                    0000012C GR
+  0 A$memory$428                                                    0000012D GR
+  0 A$memory$429                                                    00000130 GR
+  0 A$memory$433                                                    00000133 GR
+  0 A$memory$434                                                    00000136 GR
+  0 A$memory$435                                                    00000139 GR
+  0 A$memory$436                                                    0000013B GR
+  0 A$memory$437                                                    0000013E GR
+  0 A$memory$438                                                    00000141 GR
+  0 A$memory$442                                                    00000143 GR
+  0 A$memory$443                                                    00000145 GR
+  0 A$memory$444                                                    00000146 GR
+  0 A$memory$445                                                    00000147 GR
+  0 A$memory$446                                                    00000148 GR
+  0 A$memory$447                                                    00000149 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 4
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$memory$451                                                    0000014A GR
+  0 A$memory$452                                                    0000014B GR
+  0 A$memory$453                                                    0000014C GR
+  0 A$memory$454                                                    0000014D GR
+  0 A$memory$455                                                    0000014E GR
+  0 A$memory$460                                                    00000150 GR
+  0 A$memory$461                                                    00000153 GR
+  0 A$memory$462                                                    00000156 GR
+  0 A$memory$463                                                    00000157 GR
+  0 A$memory$464                                                    00000158 GR
+  0 A$memory$465                                                    00000159 GR
+  0 A$memory$469                                                    0000015A GR
+  0 A$memory$470                                                    0000015B GR
+  0 A$memory$471                                                    0000015E GR
+  0 A$memory$472                                                    0000015F GR
+  0 A$memory$473                                                    00000162 GR
+  0 A$memory$477                                                    00000164 GR
+  0 A$memory$478                                                    00000166 GR
+  0 A$memory$479                                                    00000167 GR
+  0 A$memory$480                                                    00000168 GR
+  0 A$memory$481                                                    0000016B GR
+  0 A$memory$485                                                    0000016E GR
+  0 A$memory$486                                                    00000171 GR
+  0 A$memory$487                                                    00000172 GR
+  0 A$memory$488                                                    00000173 GR
+  0 A$memory$489                                                    00000176 GR
+  0 A$memory$490                                                    00000177 GR
+  0 A$memory$491                                                    00000178 GR
+  0 A$memory$492                                                    0000017A GR
+  0 A$memory$493                                                    0000017D GR
+  0 A$memory$494                                                    00000180 GR
+  0 A$memory$495                                                    00000181 GR
+  0 A$memory$496                                                    00000182 GR
+  0 A$memory$500                                                    00000183 GR
+  0 A$memory$501                                                    00000186 GR
+  0 A$memory$502                                                    00000189 GR
+  0 A$memory$503                                                    0000018A GR
+  0 A$memory$504                                                    0000018B GR
+  0 A$memory$505                                                    0000018C GR
+  0 A$memory$506                                                    0000018D GR
+  0 A$memory$507                                                    0000018E GR
+  0 A$memory$508                                                    00000191 GR
+  0 A$memory$509                                                    00000192 GR
+  0 A$memory$510                                                    00000193 GR
+  0 A$memory$511                                                    00000196 GR
+  0 A$memory$512                                                    00000199 GR
+  0 A$memory$513                                                    0000019A GR
+  0 A$memory$514                                                    0000019B GR
+  0 A$memory$515                                                    0000019E GR
+  0 A$memory$519                                                    0000019F GR
+  0 A$memory$520                                                    000001A2 GR
+  0 A$memory$521                                                    000001A3 GR
+  0 A$memory$522                                                    000001A4 GR
+  0 A$memory$523                                                    000001A7 GR
+  0 A$memory$527                                                    000001A8 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 5
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$memory$528                                                    000001A9 GR
+  0 A$memory$529                                                    000001AA GR
+  0 A$memory$530                                                    000001AD GR
+  0 A$memory$531                                                    000001AE GR
+  0 A$memory$532                                                    000001AF GR
+  0 A$memory$533                                                    000001B2 GR
+  0 A$memory$537                                                    000001B3 GR
+  0 A$memory$538                                                    000001B4 GR
+  0 A$memory$539                                                    000001B5 GR
+  0 A$memory$540                                                    000001B6 GR
+  0 A$memory$541                                                    000001B7 GR
+  0 A$memory$546                                                    000001B9 GR
+  0 A$memory$547                                                    000001BA GR
+  0 A$memory$548                                                    000001BB GR
+  0 A$memory$549                                                    000001BC GR
+  0 A$memory$550                                                    000001BD GR
+  0 A$memory$551                                                    000001BE GR
+  0 A$memory$556                                                    000001C1 GR
+  0 A$memory$561                                                    000001C4 GR
+  0 A$memory$562                                                    000001C6 GR
+  0 A$memory$567                                                    000001C8 GR
+  0 A$memory$577                                                    000001C9 GR
+  0 A$memory$578                                                    000001CB GR
+  0 A$memory$579                                                    000001CF GR
+  0 A$memory$580                                                    000001D1 GR
+  0 A$memory$581                                                    000001D2 GR
+  0 A$memory$585                                                    000001D3 GR
+  0 A$memory$590                                                    000001D7 GR
+  0 A$memory$591                                                    000001D8 GR
+  0 A$memory$592                                                    000001D9 GR
+  0 A$memory$596                                                    000001DB GR
+  0 A$memory$597                                                    000001DE GR
+  0 A$memory$598                                                    000001DF GR
+  0 A$memory$599                                                    000001E0 GR
+  0 A$memory$600                                                    000001E1 GR
+  0 A$memory$601                                                    000001E2 GR
+  0 A$memory$602                                                    000001E3 GR
+  0 A$memory$603                                                    000001E6 GR
+  0 A$memory$604                                                    000001E7 GR
+  0 A$memory$608                                                    000001E8 GR
+  0 A$memory$609                                                    000001EB GR
+  0 A$memory$610                                                    000001EE GR
+  0 A$memory$611                                                    000001F0 GR
+  0 A$memory$612                                                    000001F1 GR
+  0 A$memory$613                                                    000001F2 GR
+  0 A$memory$614                                                    000001F3 GR
+  0 A$memory$615                                                    000001F4 GR
+  0 A$memory$616                                                    000001F5 GR
+  0 A$memory$617                                                    000001F7 GR
+  0 A$memory$618                                                    000001F9 GR
+  0 A$memory$619                                                    000001FC GR
+  0 A$memory$620                                                    000001FF GR
+  0 A$memory$621                                                    00000200 GR
+  0 A$memory$622                                                    00000201 GR
+  0 A$memory$624                                                    00000202 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 6
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$memory$627                                                    00000203 GR
+  0 A$memory$628                                                    00000205 GR
+  0 A$memory$632                                                    00000207 GR
+  0 A$memory$633                                                    00000208 GR
+  0 A$memory$634                                                    00000209 GR
+  0 A$memory$635                                                    0000020A GR
+  0 A$memory$636                                                    0000020B GR
+  0 A$memory$637                                                    0000020C GR
+  0 A$memory$638                                                    0000020D GR
+  0 A$memory$639                                                    0000020E GR
+  0 A$memory$640                                                    0000020F GR
+  0 A$memory$641                                                    00000210 GR
+  0 A$memory$642                                                    00000211 GR
+  0 A$memory$646                                                    00000212 GR
+  0 A$memory$647                                                    00000213 GR
+  0 A$memory$648                                                    00000214 GR
+  0 A$memory$649                                                    00000215 GR
+  0 A$memory$650                                                    00000216 GR
+  0 A$memory$651                                                    00000217 GR
+  0 A$memory$652                                                    00000218 GR
+  0 A$memory$653                                                    00000219 GR
+  0 A$memory$654                                                    0000021A GR
+  0 A$memory$655                                                    0000021B GR
+  0 A$memory$656                                                    0000021C GR
+  0 A$memory$657                                                    0000021D GR
+  0 A$memory$658                                                    0000021E GR
+  0 A$memory$659                                                    0000021F GR
+  0 A$memory$664                                                    00000220 GR
+  0 A$memory$665                                                    00000221 GR
+  0 A$memory$666                                                    00000222 GR
+  0 A$memory$667                                                    00000223 GR
+  0 A$memory$668                                                    00000224 GR
+  0 A$memory$669                                                    00000225 GR
+  0 A$memory$674                                                    00000227 GR
+  0 A$memory$675                                                    00000229 GR
+  0 A$memory$680                                                    0000022B GR
+  0 A$memory$693                                                    0000022C GR
+  0 A$memory$694                                                    0000022D GR
+  0 A$memory$695                                                    0000022F GR
+  0 A$memory$698                                                    00000230 GR
+  0 A$memory$699                                                    00000231 GR
+  0 A$memory$700                                                    00000233 GR
+  0 A$memory$706                                                    00000234 GR
+  0 A$memory$707                                                    00000235 GR
+  0 A$memory$708                                                    00000236 GR
+  0 A$memory$709                                                    00000237 GR
+  0 A$memory$710                                                    00000238 GR
+  0 A$memory$711                                                    0000023A GR
+  0 A$memory$712                                                    0000023B GR
+  0 A$memory$713                                                    0000023C GR
+  0 A$memory$724                                                    0000023D GR
+  0 A$memory$74                                                     00000000 GR
+  0 A$memory$75                                                     00000004 GR
+  0 A$memory$83                                                     00000008 GR
+  0 A$memory$93                                                     00000009 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 7
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$memory$94                                                     0000000A GR
+  0 A$memory$98                                                     0000000B GR
+  0 C$memory.c$117$1_0$33                                       =   0000002D GR
+  0 C$memory.c$118$1_0$33                                       =   00000069 GR
+  0 C$memory.c$124$1_0$35                                       =   00000069 GR
+  0 C$memory.c$151$1_0$35                                       =   00000069 GR
+  0 C$memory.c$152$1_0$35                                       =   00000075 GR
+  0 C$memory.c$157$1_0$37                                       =   00000075 GR
+  0 C$memory.c$191$1_0$37                                       =   00000075 GR
+  0 C$memory.c$192$1_0$37                                       =   00000086 GR
+  0 C$memory.c$197$1_0$39                                       =   00000089 GR
+  0 C$memory.c$24$0_0$25                                        =   00000000 GR
+  0 C$memory.c$245$1_0$39                                       =   00000089 GR
+  0 C$memory.c$246$1_0$39                                       =   000000CA GR
+  0 C$memory.c$263$1_0$41                                       =   000000CA GR
+  0 C$memory.c$265$1_0$41                                       =   000000CA GR
+  0 C$memory.c$266$1_0$41                                       =   000000CA GR
+  0 C$memory.c$267$1_0$41                                       =   000000DA GR
+  0 C$memory.c$268$1_0$41                                       =   000000E3 GR
+  0 C$memory.c$272$1_0$43                                       =   000000E4 GR
+  0 C$memory.c$279$2_0$43                                       =   000000FA GR
+  0 C$memory.c$280$1_0$43                                       =   000000FE GR
+  0 C$memory.c$282$2_0$44                                       =   00000103 GR
+  0 C$memory.c$283$2_0$44                                       =   00000116 GR
+  0 C$memory.c$285$3_0$45                                       =   0000011B GR
+  0 C$memory.c$286$3_0$45                                       =   00000133 GR
+  0 C$memory.c$288$4_0$46                                       =   00000143 GR
+  0 C$memory.c$289$1_0$43                                       =   00000123 GR
+  0 C$memory.c$289$4_0$46                                       =   0000014A GR
+  0 C$memory.c$29$1_0$25                                        =   00000000 GR
+  0 C$memory.c$291$3_1$47                                       =   00000150 GR
+  0 C$memory.c$292$3_1$47                                       =   0000015A GR
+  0 C$memory.c$294$4_1$48                                       =   00000164 GR
+  0 C$memory.c$295$4_1$48                                       =   0000016E GR
+  0 C$memory.c$296$1_0$43                                       =   0000010A GR
+  0 C$memory.c$296$4_1$48                                       =   00000183 GR
+  0 C$memory.c$298$4_1$48                                       =   0000019F GR
+  0 C$memory.c$299$4_1$48                                       =   000001A8 GR
+  0 C$memory.c$30$1_0$25                                        =   00000008 GR
+  0 C$memory.c$301$4_1$48                                       =   000001B3 GR
+  0 C$memory.c$304$2_0$44                                       =   000001B9 GR
+  0 C$memory.c$306$1_0$43                                       =   000001C1 GR
+  0 C$memory.c$307$1_0$43                                       =   000001C8 GR
+  0 C$memory.c$311$1_0$49                                       =   000001C9 GR
+  0 C$memory.c$313$2_0$49                                       =   000001D3 GR
+  0 C$memory.c$314$1_0$49                                       =   000001D7 GR
+  0 C$memory.c$316$1_0$49                                       =   000001DB GR
+  0 C$memory.c$317$2_0$50                                       =   000001E8 GR
+  0 C$memory.c$319$3_0$51                                       =   00000207 GR
+  0 C$memory.c$320$3_0$51                                       =   00000212 GR
+  0 C$memory.c$322$2_0$50                                       =   00000220 GR
+  0 C$memory.c$324$1_0$49                                       =   0000022B GR
+  0 C$memory.c$328$1_0$53                                       =   0000022C GR
+  0 C$memory.c$330$1_0$53                                       =   0000022C GR
+  0 C$memory.c$331$1_0$53                                       =   00000234 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 8
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 C$memory.c$332$1_0$53                                       =   0000023D GR
+  0 C$memory.c$333$1_0$53                                       =   0000023D GR
+  0 C$memory.c$34$1_0$27                                        =   00000009 GR
+  0 C$memory.c$36$2_0$27                                        =   0000000B GR
+  0 C$memory.c$37$1_0$27                                        =   0000000F GR
+  0 C$memory.c$38$1_0$27                                        =   00000019 GR
+  0 C$memory.c$39$1_0$27                                        =   00000019 GR
+  0 C$memory.c$43$1_0$29                                        =   0000001A GR
+  0 C$memory.c$45$1_0$29                                        =   0000001B GR
+  0 C$memory.c$46$1_0$29                                        =   00000025 GR
+  0 C$memory.c$51$1_0$31                                        =   00000026 GR
+  0 C$memory.c$70$1_0$31                                        =   00000026 GR
+  0 C$memory.c$71$1_0$31                                        =   0000002D GR
+  0 C$memory.c$78$1_0$33                                        =   0000002D GR
+  7 Fmemory$__xinit_g_MemChunkRoot$0_0$0                        =   00000000 GR
+  0 G$Mem_Copy$0$0                                              =   00000026 GR
+  0 G$Mem_DynamicAlloc$0$0                                      =   000000E4 GR
+  0 G$Mem_DynamicFree$0$0                                       =   0000022C GR
+  0 G$Mem_DynamicInitialize$0$0                                 =   000000CA GR
+  0 G$Mem_DynamicMerge$0$0                                      =   000001C9 GR
+  0 G$Mem_FastCopy$0$0                                          =   0000002D GR
+  0 G$Mem_FastSet$0$0                                           =   00000089 GR
+  0 G$Mem_GetStackAddress$0$0                                   =   00000000 GR
+  0 G$Mem_HeapAlloc$0$0                                         =   00000009 GR
+  0 G$Mem_HeapFree$0$0                                          =   0000001A GR
+  0 G$Mem_Set$0$0                                               =   00000069 GR
+  0 G$Mem_Set_16b$0$0                                           =   00000075 GR
+  2 G$g_MemChunkRoot$0_0$0                                      =   00000000 GR
+  1 G$g_StackAddress$0_0$0                                      =   00000000 GR
+  0 XG$Mem_DynamicAlloc$0$0                                     =   000001C8 GR
+  0 XG$Mem_DynamicFree$0$0                                      =   0000023D GR
+  0 XG$Mem_DynamicInitialize$0$0                                =   000000E3 GR
+  0 XG$Mem_DynamicMerge$0$0                                     =   0000022B GR
+  0 XG$Mem_GetStackAddress$0$0                                  =   00000008 GR
+  0 XG$Mem_HeapAlloc$0$0                                        =   00000019 GR
+  0 XG$Mem_HeapFree$0$0                                         =   00000025 GR
+  0 _Mem_Copy                                                       00000026 GR
+  0 _Mem_DynamicAlloc                                               000000E4 GR
+  0 _Mem_DynamicFree                                                0000022C GR
+  0 _Mem_DynamicInitialize                                          000000CA GR
+  0 _Mem_DynamicMerge                                               000001C9 GR
+  0 _Mem_FastCopy                                                   0000002D GR
+  0 _Mem_FastSet                                                    00000089 GR
+  0 _Mem_GetStackAddress                                            00000000 GR
+  0 _Mem_HeapAlloc                                                  00000009 GR
+  0 _Mem_HeapFree                                                   0000001A GR
+  0 _Mem_Set                                                        00000069 GR
+  0 _Mem_Set_16b                                                    00000075 GR
+  7 __xinit__g_MemChunkRoot                                         00000000 R
+    _g_HeapStartAddress                                             ******** GX
+  2 _g_MemChunkRoot                                                 00000000 GR
+  1 _g_StackAddress                                                 00000000 GR
+  0 mem_copy_end                                                    0000002B R
+  0 mem_fastcopy_end                                                00000067 R
+  0 mem_fastcopy_loop                                               00000044 R
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 9
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 mem_fastcopy_setup                                              00000030 R
+  0 mem_fastfill_end                                                000000C8 R
+  0 mem_fastfill_loop                                               000000A5 R
+  0 mem_fastfill_setup                                              00000091 R
+  0 mem_fill16_end                                                  00000084 R
+  0 mem_fill_end                                                    00000073 R
+
+
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 10
+Hexadecimal [32-Bits]
+
+Area Table
+
+   0 _CODE                                      size      240   flags    0
+   1 _DATA                                      size        2   flags    0
+   2 _INITIALIZED                               size        2   flags    0
+   3 _DABS                                      size        0   flags    8
+   4 _HOME                                      size        0   flags    0
+   5 _GSINIT                                    size        0   flags    0
+   6 _GSFINAL                                   size        0   flags    0
+   7 _INITIALIZER                               size        2   flags    0
+   8 _CABS                                      size        0   flags    8
+

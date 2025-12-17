@@ -1,0 +1,2019 @@
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 1
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    .__.$$$.                                                    =   00002710 L
+    .__.ABS.                                                    =   00000000 G
+    .__.CPU.                                                    =   00000000 L
+    .__.H$L.                                                    =   00000000 L
+  0 A$input_manager$1002                                            000000D8 GR
+  0 A$input_manager$1003                                            000000DA GR
+  0 A$input_manager$1004                                            000000DD GR
+  0 A$input_manager$1005                                            000000DF GR
+  0 A$input_manager$1006                                            000000E0 GR
+  0 A$input_manager$1009                                            000000E1 GR
+  0 A$input_manager$1010                                            000000E3 GR
+  0 A$input_manager$1011                                            000000E6 GR
+  0 A$input_manager$1012                                            000000E8 GR
+  0 A$input_manager$1013                                            000000EA GR
+  0 A$input_manager$1014                                            000000EB GR
+  0 A$input_manager$1018                                            000000ED GR
+  0 A$input_manager$1019                                            000000F0 GR
+  0 A$input_manager$1020                                            000000F1 GR
+  0 A$input_manager$1023                                            000000F2 GR
+  0 A$input_manager$1024                                            000000F5 GR
+  0 A$input_manager$1025                                            000000F7 GR
+  0 A$input_manager$1026                                            000000F8 GR
+  0 A$input_manager$1030                                            000000FA GR
+  0 A$input_manager$1031                                            000000FB GR
+  0 A$input_manager$1036                                            000000FD GR
+  0 A$input_manager$1037                                            000000FE GR
+  0 A$input_manager$1042                                            00000100 GR
+  0 A$input_manager$1043                                            00000103 GR
+  0 A$input_manager$1047                                            00000105 GR
+  0 A$input_manager$1048                                            00000108 GR
+  0 A$input_manager$1052                                            0000010B GR
+  0 A$input_manager$1053                                            0000010E GR
+  0 A$input_manager$1057                                            00000111 GR
+  0 A$input_manager$1058                                            00000114 GR
+  0 A$input_manager$1062                                            00000117 GR
+  0 A$input_manager$1063                                            0000011A GR
+  0 A$input_manager$1067                                            0000011D GR
+  0 A$input_manager$1068                                            00000120 GR
+  0 A$input_manager$1072                                            00000123 GR
+  0 A$input_manager$1073                                            00000124 GR
+  0 A$input_manager$1074                                            00000125 GR
+  0 A$input_manager$1078                                            00000127 GR
+  0 A$input_manager$1083                                            0000012A GR
+  0 A$input_manager$1084                                            0000012B GR
+  0 A$input_manager$1085                                            0000012E GR
+  0 A$input_manager$1086                                            0000012F GR
+  0 A$input_manager$1087                                            00000132 GR
+  0 A$input_manager$1091                                            00000135 GR
+  0 A$input_manager$1092                                            00000137 GR
+  0 A$input_manager$1097                                            00000139 GR
+  0 A$input_manager$1107                                            0000013A GR
+  0 A$input_manager$1108                                            0000013C GR
+  0 A$input_manager$1109                                            00000140 GR
+  0 A$input_manager$1110                                            00000142 GR
+  0 A$input_manager$1111                                            00000145 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 2
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$input_manager$1112                                            00000146 GR
+  0 A$input_manager$1116                                            00000147 GR
+  0 A$input_manager$1118                                            0000014B GR
+  0 A$input_manager$1119                                            0000014E GR
+  0 A$input_manager$1120                                            00000150 GR
+  0 A$input_manager$1124                                            00000153 GR
+  0 A$input_manager$1125                                            00000156 GR
+  0 A$input_manager$1126                                            00000157 GR
+  0 A$input_manager$1127                                            00000158 GR
+  0 A$input_manager$1128                                            00000159 GR
+  0 A$input_manager$1129                                            0000015B GR
+  0 A$input_manager$1130                                            0000015C GR
+  0 A$input_manager$1131                                            0000015E GR
+  0 A$input_manager$1132                                            00000160 GR
+  0 A$input_manager$1133                                            00000163 GR
+  0 A$input_manager$1137                                            00000166 GR
+  0 A$input_manager$1138                                            00000167 GR
+  0 A$input_manager$1139                                            00000168 GR
+  0 A$input_manager$1140                                            00000169 GR
+  0 A$input_manager$1141                                            0000016A GR
+  0 A$input_manager$1142                                            0000016B GR
+  0 A$input_manager$1143                                            0000016C GR
+  0 A$input_manager$1147                                            0000016D GR
+  0 A$input_manager$1148                                            0000016F GR
+  0 A$input_manager$1149                                            00000172 GR
+  0 A$input_manager$1153                                            00000174 GR
+  0 A$input_manager$1154                                            00000175 GR
+  0 A$input_manager$1155                                            00000176 GR
+  0 A$input_manager$1156                                            00000179 GR
+  0 A$input_manager$1157                                            0000017A GR
+  0 A$input_manager$1158                                            0000017C GR
+  0 A$input_manager$1159                                            0000017F GR
+  0 A$input_manager$1161                                            00000181 GR
+  0 A$input_manager$1163                                            00000184 GR
+  0 A$input_manager$1164                                            00000185 GR
+  0 A$input_manager$1167                                            00000186 GR
+  0 A$input_manager$1168                                            00000189 GR
+  0 A$input_manager$1169                                            0000018A GR
+  0 A$input_manager$1170                                            0000018B GR
+  0 A$input_manager$1171                                            0000018C GR
+  0 A$input_manager$1176                                            0000018F GR
+  0 A$input_manager$1177                                            00000192 GR
+  0 A$input_manager$1178                                            00000193 GR
+  0 A$input_manager$1182                                            00000194 GR
+  0 A$input_manager$1183                                            00000195 GR
+  0 A$input_manager$1184                                            00000196 GR
+  0 A$input_manager$1185                                            00000197 GR
+  0 A$input_manager$1186                                            00000198 GR
+  0 A$input_manager$1187                                            0000019A GR
+  0 A$input_manager$1188                                            0000019B GR
+  0 A$input_manager$1189                                            0000019D GR
+  0 A$input_manager$1190                                            0000019F GR
+  0 A$input_manager$1194                                            000001A0 GR
+  0 A$input_manager$1198                                            000001A4 GR
+  0 A$input_manager$1199                                            000001A5 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 3
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$input_manager$1202                                            000001A6 GR
+  0 A$input_manager$1203                                            000001A7 GR
+  0 A$input_manager$1204                                            000001A8 GR
+  0 A$input_manager$1205                                            000001A9 GR
+  0 A$input_manager$1206                                            000001AC GR
+  0 A$input_manager$1207                                            000001AD GR
+  0 A$input_manager$1208                                            000001AE GR
+  0 A$input_manager$1209                                            000001AF GR
+  0 A$input_manager$1213                                            000001B1 GR
+  0 A$input_manager$1218                                            000001B5 GR
+  0 A$input_manager$1221                                            000001B6 GR
+  0 A$input_manager$1224                                            000001B7 GR
+  0 A$input_manager$1225                                            000001B8 GR
+  0 A$input_manager$1227                                            000001B9 GR
+  0 A$input_manager$1228                                            000001BA GR
+  0 A$input_manager$1229                                            000001BB GR
+  0 A$input_manager$1230                                            000001BC GR
+  0 A$input_manager$1231                                            000001BF GR
+  0 A$input_manager$1232                                            000001C0 GR
+  0 A$input_manager$1233                                            000001C1 GR
+  0 A$input_manager$1234                                            000001C2 GR
+  0 A$input_manager$1238                                            000001C4 GR
+  0 A$input_manager$1239                                            000001C7 GR
+  0 A$input_manager$1240                                            000001C9 GR
+  0 A$input_manager$1245                                            000001CC GR
+  0 A$input_manager$1248                                            000001CD GR
+  0 A$input_manager$1251                                            000001CE GR
+  0 A$input_manager$1252                                            000001CF GR
+  0 A$input_manager$1253                                            000001D0 GR
+  0 A$input_manager$1255                                            000001D1 GR
+  0 A$input_manager$1256                                            000001D2 GR
+  0 A$input_manager$1257                                            000001D3 GR
+  0 A$input_manager$1258                                            000001D4 GR
+  0 A$input_manager$1259                                            000001D7 GR
+  0 A$input_manager$1260                                            000001D8 GR
+  0 A$input_manager$1261                                            000001D9 GR
+  0 A$input_manager$1262                                            000001DA GR
+  0 A$input_manager$1266                                            000001DC GR
+  0 A$input_manager$1267                                            000001DF GR
+  0 A$input_manager$1268                                            000001E1 GR
+  0 A$input_manager$1273                                            000001E4 GR
+  0 A$input_manager$1276                                            000001E5 GR
+  0 A$input_manager$1279                                            000001E6 GR
+  0 A$input_manager$1280                                            000001E7 GR
+  0 A$input_manager$1281                                            000001E8 GR
+  0 A$input_manager$1282                                            000001E9 GR
+  0 A$input_manager$1284                                            000001EA GR
+  0 A$input_manager$1285                                            000001EB GR
+  0 A$input_manager$1286                                            000001EC GR
+  0 A$input_manager$1287                                            000001ED GR
+  0 A$input_manager$1288                                            000001F0 GR
+  0 A$input_manager$1289                                            000001F1 GR
+  0 A$input_manager$1290                                            000001F2 GR
+  0 A$input_manager$1291                                            000001F3 GR
+  0 A$input_manager$1295                                            000001F5 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 4
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$input_manager$1296                                            000001F8 GR
+  0 A$input_manager$1297                                            000001FA GR
+  0 A$input_manager$1302                                            000001FD GR
+  0 A$input_manager$1303                                            000001FE GR
+  0 A$input_manager$1304                                            00000200 GR
+  0 A$input_manager$1306                                            00000203 GR
+  0 A$input_manager$1307                                            00000204 GR
+  0 A$input_manager$1308                                            00000205 GR
+  0 A$input_manager$1309                                            00000206 GR
+  0 A$input_manager$1310                                            00000209 GR
+  0 A$input_manager$1311                                            0000020A GR
+  0 A$input_manager$1312                                            0000020B GR
+  0 A$input_manager$1313                                            0000020C GR
+  0 A$input_manager$1317                                            0000020E GR
+  0 A$input_manager$1318                                            00000211 GR
+  0 A$input_manager$1319                                            00000213 GR
+  0 A$input_manager$1324                                            00000216 GR
+  0 A$input_manager$1325                                            00000219 GR
+  0 A$input_manager$1326                                            0000021A GR
+  0 A$input_manager$1327                                            0000021B GR
+  0 A$input_manager$1328                                            0000021C GR
+  0 A$input_manager$1329                                            0000021D GR
+  0 A$input_manager$1330                                            00000220 GR
+  0 A$input_manager$1331                                            00000221 GR
+  0 A$input_manager$1332                                            00000222 GR
+  0 A$input_manager$1336                                            00000224 GR
+  0 A$input_manager$1337                                            00000227 GR
+  0 A$input_manager$1338                                            00000229 GR
+  0 A$input_manager$1343                                            0000022C GR
+  0 A$input_manager$1344                                            0000022D GR
+  0 A$input_manager$1345                                            0000022E GR
+  0 A$input_manager$1346                                            00000231 GR
+  0 A$input_manager$1351                                            00000232 GR
+  0 A$input_manager$1352                                            00000235 GR
+  0 A$input_manager$1353                                            00000237 GR
+  0 A$input_manager$1354                                            0000023A GR
+  0 A$input_manager$1355                                            0000023D GR
+  0 A$input_manager$1356                                            0000023F GR
+  0 A$input_manager$1357                                            00000242 GR
+  0 A$input_manager$1358                                            00000245 GR
+  0 A$input_manager$1359                                            00000248 GR
+  0 A$input_manager$1360                                            0000024B GR
+  0 A$input_manager$1361                                            0000024E GR
+  0 A$input_manager$1362                                            00000251 GR
+  0 A$input_manager$1363                                            00000253 GR
+  0 A$input_manager$1364                                            00000256 GR
+  0 A$input_manager$1365                                            00000259 GR
+  0 A$input_manager$1366                                            0000025B GR
+  0 A$input_manager$1367                                            0000025E GR
+  0 A$input_manager$1372                                            00000260 GR
+  0 A$input_manager$1373                                            00000261 GR
+  0 A$input_manager$1374                                            00000264 GR
+  0 A$input_manager$1375                                            00000267 GR
+  0 A$input_manager$1376                                            00000269 GR
+  0 A$input_manager$1377                                            0000026C GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 5
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$input_manager$1378                                            0000026F GR
+  0 A$input_manager$1379                                            00000272 GR
+  0 A$input_manager$1380                                            00000275 GR
+  0 A$input_manager$1381                                            00000276 GR
+  0 A$input_manager$1382                                            00000278 GR
+  0 A$input_manager$1386                                            0000027A GR
+  0 A$input_manager$1387                                            0000027B GR
+  0 A$input_manager$1388                                            0000027E GR
+  0 A$input_manager$1389                                            00000281 GR
+  0 A$input_manager$1394                                            00000282 GR
+  0 A$input_manager$1395                                            00000283 GR
+  0 A$input_manager$1396                                            00000286 GR
+  0 A$input_manager$1397                                            00000289 GR
+  0 A$input_manager$1398                                            0000028B GR
+  0 A$input_manager$1399                                            0000028E GR
+  0 A$input_manager$1403                                            00000291 GR
+  0 A$input_manager$1404                                            00000294 GR
+  0 A$input_manager$1405                                            00000297 GR
+  0 A$input_manager$1409                                            00000298 GR
+  0 A$input_manager$1410                                            0000029B GR
+  0 A$input_manager$1411                                            0000029F GR
+  0 A$input_manager$1412                                            000002A2 GR
+  0 A$input_manager$1413                                            000002A4 GR
+  0 A$input_manager$1414                                            000002A5 GR
+  0 A$input_manager$1418                                            000002A7 GR
+  0 A$input_manager$1419                                            000002A8 GR
+  0 A$input_manager$1420                                            000002AA GR
+  0 A$input_manager$1424                                            000002AD GR
+  0 A$input_manager$1425                                            000002AE GR
+  0 A$input_manager$1426                                            000002AF GR
+  0 A$input_manager$1427                                            000002B0 GR
+  0 A$input_manager$1431                                            000002B2 GR
+  0 A$input_manager$1432                                            000002B5 GR
+  0 A$input_manager$1433                                            000002B8 GR
+  0 A$input_manager$1434                                            000002BB GR
+  0 A$input_manager$1438                                            000002BC GR
+  0 A$input_manager$1439                                            000002BF GR
+  0 A$input_manager$1440                                            000002C1 GR
+  0 A$input_manager$1441                                            000002C4 GR
+  0 A$input_manager$1442                                            000002C7 GR
+  0 A$input_manager$1443                                            000002C8 GR
+  0 A$input_manager$1448                                            000002CB GR
+  0 A$input_manager$1449                                            000002CC GR
+  0 A$input_manager$1450                                            000002CE GR
+  0 A$input_manager$1451                                            000002CF GR
+  0 A$input_manager$1455                                            000002D1 GR
+  0 A$input_manager$1456                                            000002D4 GR
+  0 A$input_manager$1457                                            000002D7 GR
+  0 A$input_manager$1458                                            000002DA GR
+  0 A$input_manager$1462                                            000002DB GR
+  0 A$input_manager$1463                                            000002DE GR
+  0 A$input_manager$1464                                            000002E0 GR
+  0 A$input_manager$1465                                            000002E3 GR
+  0 A$input_manager$1466                                            000002E6 GR
+  0 A$input_manager$1470                                            000002E7 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 6
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$input_manager$1471                                            000002EA GR
+  0 A$input_manager$1472                                            000002ED GR
+  0 A$input_manager$1473                                            000002EE GR
+  0 A$input_manager$1478                                            000002F0 GR
+  0 A$input_manager$1479                                            000002F1 GR
+  0 A$input_manager$1480                                            000002F3 GR
+  0 A$input_manager$1481                                            000002F5 GR
+  0 A$input_manager$1482                                            000002F6 GR
+  0 A$input_manager$1483                                            000002F8 GR
+  0 A$input_manager$1484                                            000002F9 GR
+  0 A$input_manager$1485                                            000002FB GR
+  0 A$input_manager$1486                                            000002FE GR
+  0 A$input_manager$1487                                            000002FF GR
+  0 A$input_manager$1488                                            00000302 GR
+  0 A$input_manager$1489                                            00000305 GR
+  0 A$input_manager$1490                                            00000306 GR
+  0 A$input_manager$1491                                            00000307 GR
+  0 A$input_manager$1492                                            00000308 GR
+  0 A$input_manager$1496                                            0000030A GR
+  0 A$input_manager$1497                                            0000030C GR
+  0 A$input_manager$1498                                            0000030F GR
+  0 A$input_manager$1499                                            00000312 GR
+  0 A$input_manager$1500                                            00000313 GR
+  0 A$input_manager$1505                                            00000315 GR
+  0 A$input_manager$1506                                            00000318 GR
+  0 A$input_manager$1507                                            0000031A GR
+  0 A$input_manager$1508                                            0000031B GR
+  0 A$input_manager$1509                                            0000031D GR
+  0 A$input_manager$1510                                            0000031E GR
+  0 A$input_manager$1511                                            00000320 GR
+  0 A$input_manager$1512                                            00000321 GR
+  0 A$input_manager$1516                                            00000323 GR
+  0 A$input_manager$1517                                            00000324 GR
+  0 A$input_manager$1518                                            00000326 GR
+  0 A$input_manager$1519                                            00000329 GR
+  0 A$input_manager$1520                                            0000032C GR
+  0 A$input_manager$1524                                            0000032D GR
+  0 A$input_manager$1525                                            0000032F GR
+  0 A$input_manager$1526                                            00000332 GR
+  0 A$input_manager$1527                                            00000335 GR
+  0 A$input_manager$1528                                            00000336 GR
+  0 A$input_manager$1533                                            00000338 GR
+  0 A$input_manager$1534                                            00000339 GR
+  0 A$input_manager$1535                                            0000033B GR
+  0 A$input_manager$1536                                            0000033D GR
+  0 A$input_manager$1537                                            00000340 GR
+  0 A$input_manager$1538                                            00000341 GR
+  0 A$input_manager$1539                                            00000344 GR
+  0 A$input_manager$1540                                            00000347 GR
+  0 A$input_manager$1541                                            00000348 GR
+  0 A$input_manager$1542                                            00000349 GR
+  0 A$input_manager$1543                                            0000034A GR
+  0 A$input_manager$1547                                            0000034C GR
+  0 A$input_manager$1548                                            0000034E GR
+  0 A$input_manager$1549                                            00000351 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 7
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$input_manager$1550                                            00000354 GR
+  0 A$input_manager$1555                                            00000355 GR
+  0 A$input_manager$1556                                            00000356 GR
+  0 A$input_manager$1557                                            00000357 GR
+  0 A$input_manager$1558                                            00000358 GR
+  0 A$input_manager$1562                                            0000035B GR
+  0 A$input_manager$1563                                            0000035C GR
+  0 A$input_manager$1564                                            0000035D GR
+  0 A$input_manager$1568                                            0000035F GR
+  0 A$input_manager$1569                                            00000362 GR
+  0 A$input_manager$1570                                            00000364 GR
+  0 A$input_manager$1571                                            00000365 GR
+  0 A$input_manager$1572                                            00000367 GR
+  0 A$input_manager$1573                                            00000368 GR
+  0 A$input_manager$1574                                            0000036A GR
+  0 A$input_manager$1575                                            0000036B GR
+  0 A$input_manager$1576                                            0000036D GR
+  0 A$input_manager$1577                                            0000036F GR
+  0 A$input_manager$1579                                            00000370 GR
+  0 A$input_manager$1580                                            00000372 GR
+  0 A$input_manager$1584                                            00000373 GR
+  0 A$input_manager$1585                                            00000376 GR
+  0 A$input_manager$1586                                            00000379 GR
+  0 A$input_manager$1587                                            0000037A GR
+  0 A$input_manager$1588                                            0000037C GR
+  0 A$input_manager$1589                                            0000037E GR
+  0 A$input_manager$1590                                            00000380 GR
+  0 A$input_manager$1591                                            00000381 GR
+  0 A$input_manager$1592                                            00000383 GR
+  0 A$input_manager$1593                                            00000385 GR
+  0 A$input_manager$1595                                            00000386 GR
+  0 A$input_manager$1596                                            00000388 GR
+  0 A$input_manager$1597                                            0000038B GR
+  0 A$input_manager$1602                                            0000038D GR
+  0 A$input_manager$1603                                            0000038E GR
+  0 A$input_manager$1604                                            0000038F GR
+  0 A$input_manager$1605                                            00000391 GR
+  0 A$input_manager$1606                                            00000393 GR
+  0 A$input_manager$1608                                            00000395 GR
+  0 A$input_manager$1613                                            00000397 GR
+  0 A$input_manager$1614                                            0000039A GR
+  0 A$input_manager$1615                                            0000039B GR
+  0 A$input_manager$1616                                            0000039D GR
+  0 A$input_manager$1617                                            0000039F GR
+  0 A$input_manager$1619                                            000003A0 GR
+  0 A$input_manager$1623                                            000003A1 GR
+  0 A$input_manager$1624                                            000003A4 GR
+  0 A$input_manager$1625                                            000003A7 GR
+  0 A$input_manager$1626                                            000003A8 GR
+  0 A$input_manager$1627                                            000003A9 GR
+  0 A$input_manager$1628                                            000003AB GR
+  0 A$input_manager$1629                                            000003AD GR
+  0 A$input_manager$1631                                            000003AE GR
+  0 A$input_manager$1636                                            000003B1 GR
+  0 A$input_manager$1637                                            000003B2 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 8
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$input_manager$1638                                            000003B3 GR
+  0 A$input_manager$1639                                            000003B5 GR
+  0 A$input_manager$1640                                            000003B8 GR
+  0 A$input_manager$1641                                            000003B9 GR
+  0 A$input_manager$1645                                            000003BB GR
+  0 A$input_manager$1646                                            000003BE GR
+  0 A$input_manager$1647                                            000003C1 GR
+  0 A$input_manager$1648                                            000003C2 GR
+  0 A$input_manager$1649                                            000003C4 GR
+  0 A$input_manager$1650                                            000003C7 GR
+  0 A$input_manager$1651                                            000003CA GR
+  0 A$input_manager$1655                                            000003CB GR
+  0 A$input_manager$1656                                            000003CD GR
+  0 A$input_manager$1657                                            000003D0 GR
+  0 A$input_manager$1658                                            000003D3 GR
+  0 A$input_manager$1662                                            000003D4 GR
+  0 A$input_manager$1663                                            000003D7 GR
+  0 A$input_manager$1664                                            000003D8 GR
+  0 A$input_manager$1665                                            000003DB GR
+  0 A$input_manager$1666                                            000003DE GR
+  0 A$input_manager$1667                                            000003DF GR
+  0 A$input_manager$1668                                            000003E0 GR
+  0 A$input_manager$1669                                            000003E1 GR
+  0 A$input_manager$1673                                            000003E3 GR
+  0 A$input_manager$1674                                            000003E6 GR
+  0 A$input_manager$1675                                            000003E9 GR
+  0 A$input_manager$1676                                            000003EA GR
+  0 A$input_manager$1677                                            000003EC GR
+  0 A$input_manager$1678                                            000003EF GR
+  0 A$input_manager$1679                                            000003F2 GR
+  0 A$input_manager$1684                                            000003F3 GR
+  0 A$input_manager$1685                                            000003F6 GR
+  0 A$input_manager$1686                                            000003F9 GR
+  0 A$input_manager$1687                                            000003FB GR
+  0 A$input_manager$1692                                            000003FD GR
+  0 A$input_manager$1693                                            000003FE GR
+  0 A$input_manager$1694                                            000003FF GR
+  0 A$input_manager$1695                                            00000401 GR
+  0 A$input_manager$1696                                            00000404 GR
+  0 A$input_manager$1697                                            00000405 GR
+  0 A$input_manager$1701                                            00000407 GR
+  0 A$input_manager$1702                                            0000040A GR
+  0 A$input_manager$1703                                            0000040D GR
+  0 A$input_manager$1707                                            0000040F GR
+  0 A$input_manager$1708                                            00000412 GR
+  0 A$input_manager$1709                                            00000415 GR
+  0 A$input_manager$1714                                            00000417 GR
+  0 A$input_manager$1715                                            00000418 GR
+  0 A$input_manager$1716                                            00000419 GR
+  0 A$input_manager$1717                                            0000041B GR
+  0 A$input_manager$1721                                            0000041E GR
+  0 A$input_manager$1722                                            00000421 GR
+  0 A$input_manager$1727                                            00000424 GR
+  0 A$input_manager$1729                                            00000428 GR
+  0 A$input_manager$1730                                            0000042B GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 9
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$input_manager$1731                                            0000042E GR
+  0 A$input_manager$1732                                            0000042F GR
+  0 A$input_manager$1736                                            00000432 GR
+  0 A$input_manager$1737                                            00000435 GR
+  0 A$input_manager$1740                                            00000438 GR
+  0 A$input_manager$1741                                            00000439 GR
+  0 A$input_manager$1742                                            0000043A GR
+  0 A$input_manager$1743                                            0000043B GR
+  0 A$input_manager$1744                                            0000043C GR
+  0 A$input_manager$1745                                            0000043E GR
+  0 A$input_manager$1751                                            0000043F GR
+  0 A$input_manager$1752                                            00000442 GR
+  0 A$input_manager$1755                                            00000445 GR
+  0 A$input_manager$1756                                            00000446 GR
+  0 A$input_manager$1757                                            00000447 GR
+  0 A$input_manager$1758                                            00000448 GR
+  0 A$input_manager$1759                                            00000449 GR
+  0 A$input_manager$1760                                            0000044C GR
+  0 A$input_manager$1761                                            0000044D GR
+  0 A$input_manager$1765                                            0000044E GR
+  0 A$input_manager$1766                                            00000451 GR
+  0 A$input_manager$1767                                            00000454 GR
+  0 A$input_manager$1771                                            00000457 GR
+  0 A$input_manager$1772                                            0000045A GR
+  0 A$input_manager$1773                                            0000045D GR
+  0 A$input_manager$1777                                            0000045E GR
+  0 A$input_manager$1778                                            00000461 GR
+  0 A$input_manager$1779                                            00000463 GR
+  0 A$input_manager$1780                                            00000466 GR
+  0 A$input_manager$1781                                            00000469 GR
+  0 A$input_manager$1782                                            0000046B GR
+  0 A$input_manager$1786                                            0000046E GR
+  0 A$input_manager$1787                                            00000471 GR
+  0 A$input_manager$1788                                            00000473 GR
+  0 A$input_manager$1789                                            00000476 GR
+  0 A$input_manager$1790                                            00000479 GR
+  0 A$input_manager$1791                                            0000047B GR
+  0 A$input_manager$1798                                            0000047E GR
+  0 A$input_manager$1799                                            0000047F GR
+  0 A$input_manager$1800                                            00000481 GR
+  0 A$input_manager$1804                                            00000484 GR
+  0 A$input_manager$1808                                            00000487 GR
+  0 A$input_manager$1809                                            0000048A GR
+  0 A$input_manager$1810                                            0000048D GR
+  0 A$input_manager$1811                                            0000048E GR
+  0 A$input_manager$1812                                            00000490 GR
+  0 A$input_manager$1816                                            00000493 GR
+  0 A$input_manager$1820                                            00000494 GR
+  0 A$input_manager$1821                                            00000497 GR
+  0 A$input_manager$1822                                            0000049A GR
+  0 A$input_manager$1826                                            0000049B GR
+  0 A$input_manager$1827                                            0000049C GR
+  0 A$input_manager$1828                                            0000049D GR
+  0 A$input_manager$1829                                            0000049E GR
+  0 A$input_manager$1830                                            000004A1 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 10
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$input_manager$1831                                            000004A3 GR
+  0 A$input_manager$1835                                            000004A4 GR
+  0 A$input_manager$1836                                            000004A5 GR
+  0 A$input_manager$1837                                            000004A7 GR
+  0 A$input_manager$1844                                            000004A9 GR
+  0 A$input_manager$1845                                            000004AA GR
+  0 A$input_manager$1846                                            000004AB GR
+  0 A$input_manager$1847                                            000004AC GR
+  0 A$input_manager$1848                                            000004AD GR
+  0 A$input_manager$1851                                            000004AE GR
+  0 A$input_manager$1852                                            000004B1 GR
+  0 A$input_manager$1853                                            000004B2 GR
+  0 A$input_manager$1854                                            000004B4 GR
+  0 A$input_manager$1855                                            000004B7 GR
+  0 A$input_manager$1856                                            000004B8 GR
+  0 A$input_manager$1857                                            000004B9 GR
+  0 A$input_manager$1861                                            000004BC GR
+  0 A$input_manager$1862                                            000004BD GR
+  0 A$input_manager$1863                                            000004BE GR
+  0 A$input_manager$1866                                            000004BF GR
+  0 A$input_manager$1867                                            000004C2 GR
+  0 A$input_manager$1868                                            000004C4 GR
+  0 A$input_manager$1869                                            000004C5 GR
+  0 A$input_manager$1872                                            000004C8 GR
+  0 A$input_manager$1873                                            000004C9 GR
+  0 A$input_manager$1874                                            000004CA GR
+  0 A$input_manager$1877                                            000004CD GR
+  0 A$input_manager$1878                                            000004CE GR
+  0 A$input_manager$1879                                            000004D0 GR
+  0 A$input_manager$1880                                            000004D3 GR
+  0 A$input_manager$1885                                            000004D6 GR
+  0 A$input_manager$1886                                            000004D9 GR
+  0 A$input_manager$1887                                            000004DC GR
+  0 A$input_manager$1889                                            000004DE GR
+  0 A$input_manager$1890                                            000004DF GR
+  0 A$input_manager$1891                                            000004E1 GR
+  0 A$input_manager$1895                                            000004E4 GR
+  0 A$input_manager$1896                                            000004E7 GR
+  0 A$input_manager$1897                                            000004EA GR
+  0 A$input_manager$1898                                            000004EB GR
+  0 A$input_manager$1899                                            000004EC GR
+  0 A$input_manager$1900                                            000004ED GR
+  0 A$input_manager$1901                                            000004EE GR
+  0 A$input_manager$1904                                            000004EF GR
+  0 A$input_manager$1905                                            000004F2 GR
+  0 A$input_manager$1906                                            000004F3 GR
+  0 A$input_manager$1907                                            000004F5 GR
+  0 A$input_manager$1908                                            000004F8 GR
+  0 A$input_manager$1909                                            000004F9 GR
+  0 A$input_manager$1910                                            000004FA GR
+  0 A$input_manager$1914                                            000004FC GR
+  0 A$input_manager$1915                                            000004FD GR
+  0 A$input_manager$1916                                            000004FE GR
+  0 A$input_manager$1917                                            000004FF GR
+  0 A$input_manager$1920                                            00000500 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 11
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$input_manager$1921                                            00000503 GR
+  0 A$input_manager$1922                                            00000505 GR
+  0 A$input_manager$1923                                            00000506 GR
+  0 A$input_manager$1926                                            00000509 GR
+  0 A$input_manager$1927                                            0000050A GR
+  0 A$input_manager$1928                                            0000050B GR
+  0 A$input_manager$1931                                            0000050E GR
+  0 A$input_manager$1932                                            0000050F GR
+  0 A$input_manager$1933                                            00000511 GR
+  0 A$input_manager$1934                                            00000514 GR
+  0 A$input_manager$1939                                            00000515 GR
+  0 A$input_manager$1940                                            00000516 GR
+  0 A$input_manager$1945                                            00000518 GR
+  0 A$input_manager$1946                                            0000051B GR
+  0 A$input_manager$1947                                            0000051E GR
+  0 A$input_manager$1948                                            00000521 GR
+  0 A$input_manager$1949                                            00000524 GR
+  0 A$input_manager$1951                                            00000528 GR
+  0 A$input_manager$1952                                            0000052B GR
+  0 A$input_manager$1953                                            0000052D GR
+  0 A$input_manager$1957                                            00000530 GR
+  0 A$input_manager$1958                                            00000533 GR
+  0 A$input_manager$1959                                            00000536 GR
+  0 A$input_manager$1960                                            00000537 GR
+  0 A$input_manager$1964                                            0000053A GR
+  0 A$input_manager$1965                                            0000053D GR
+  0 A$input_manager$1966                                            0000053E GR
+  0 A$input_manager$1970                                            00000541 GR
+  0 A$input_manager$1971                                            00000544 GR
+  0 A$input_manager$1972                                            00000546 GR
+  0 A$input_manager$1976                                            00000548 GR
+  0 A$input_manager$1977                                            0000054B GR
+  0 A$input_manager$1981                                            0000054E GR
+  0 A$input_manager$1982                                            00000550 GR
+  0 A$input_manager$1983                                            00000553 GR
+  0 A$input_manager$1984                                            00000556 GR
+  0 A$input_manager$1985                                            00000558 GR
+  0 A$input_manager$1986                                            0000055A GR
+  0 A$input_manager$1987                                            0000055D GR
+  0 A$input_manager$1988                                            00000560 GR
+  0 A$input_manager$1989                                            00000563 GR
+  0 A$input_manager$1990                                            00000564 GR
+  0 A$input_manager$1991                                            00000567 GR
+  0 A$input_manager$1992                                            00000568 GR
+  0 A$input_manager$1993                                            00000569 GR
+  0 A$input_manager$1994                                            0000056C GR
+  0 A$input_manager$1997                                            0000056F GR
+  0 A$input_manager$1998                                            00000572 GR
+  0 A$input_manager$1999                                            00000574 GR
+  0 A$input_manager$2000                                            00000575 GR
+  0 A$input_manager$2003                                            00000578 GR
+  0 A$input_manager$2004                                            00000579 GR
+  0 A$input_manager$2005                                            0000057A GR
+  0 A$input_manager$2008                                            0000057D GR
+  0 A$input_manager$2009                                            0000057E GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 12
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$input_manager$2010                                            00000580 GR
+  0 A$input_manager$2011                                            00000583 GR
+  0 A$input_manager$2012                                            00000584 GR
+  0 A$input_manager$2016                                            00000587 GR
+  0 A$input_manager$2017                                            0000058A GR
+  0 A$input_manager$2018                                            0000058B GR
+  0 A$input_manager$2019                                            0000058C GR
+  0 A$input_manager$2022                                            0000058F GR
+  0 A$input_manager$2023                                            00000592 GR
+  0 A$input_manager$2024                                            00000594 GR
+  0 A$input_manager$2025                                            00000595 GR
+  0 A$input_manager$2028                                            00000598 GR
+  0 A$input_manager$2029                                            00000599 GR
+  0 A$input_manager$2030                                            0000059A GR
+  0 A$input_manager$2033                                            0000059D GR
+  0 A$input_manager$2034                                            0000059E GR
+  0 A$input_manager$2035                                            000005A0 GR
+  0 A$input_manager$2036                                            000005A3 GR
+  0 A$input_manager$2041                                            000005A5 GR
+  0 A$input_manager$2042                                            000005A8 GR
+  0 A$input_manager$2043                                            000005AA GR
+  0 A$input_manager$2044                                            000005AD GR
+  0 A$input_manager$2045                                            000005AF GR
+  0 A$input_manager$2046                                            000005B1 GR
+  0 A$input_manager$2047                                            000005B4 GR
+  0 A$input_manager$2049                                            000005B8 GR
+  0 A$input_manager$2050                                            000005BB GR
+  0 A$input_manager$2051                                            000005BD GR
+  0 A$input_manager$2055                                            000005BF GR
+  0 A$input_manager$2056                                            000005C2 GR
+  0 A$input_manager$2057                                            000005C5 GR
+  0 A$input_manager$2058                                            000005C6 GR
+  0 A$input_manager$2059                                            000005C9 GR
+  0 A$input_manager$2060                                            000005CA GR
+  0 A$input_manager$2061                                            000005CB GR
+  0 A$input_manager$2062                                            000005CE GR
+  0 A$input_manager$2065                                            000005D1 GR
+  0 A$input_manager$2066                                            000005D4 GR
+  0 A$input_manager$2067                                            000005D6 GR
+  0 A$input_manager$2068                                            000005D7 GR
+  0 A$input_manager$2071                                            000005DA GR
+  0 A$input_manager$2072                                            000005DB GR
+  0 A$input_manager$2073                                            000005DC GR
+  0 A$input_manager$2076                                            000005DF GR
+  0 A$input_manager$2077                                            000005E0 GR
+  0 A$input_manager$2078                                            000005E2 GR
+  0 A$input_manager$2079                                            000005E5 GR
+  0 A$input_manager$2080                                            000005E8 GR
+  0 A$input_manager$2081                                            000005E9 GR
+  0 A$input_manager$2085                                            000005EB GR
+  0 A$input_manager$2086                                            000005EE GR
+  0 A$input_manager$2087                                            000005EF GR
+  0 A$input_manager$2088                                            000005F0 GR
+  0 A$input_manager$2091                                            000005F3 GR
+  0 A$input_manager$2092                                            000005F6 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 13
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$input_manager$2093                                            000005F8 GR
+  0 A$input_manager$2094                                            000005F9 GR
+  0 A$input_manager$2097                                            000005FC GR
+  0 A$input_manager$2098                                            000005FD GR
+  0 A$input_manager$2099                                            000005FE GR
+  0 A$input_manager$2102                                            00000601 GR
+  0 A$input_manager$2103                                            00000602 GR
+  0 A$input_manager$2104                                            00000604 GR
+  0 A$input_manager$2109                                            00000607 GR
+  0 A$input_manager$2110                                            0000060A GR
+  0 A$input_manager$2115                                            0000060C GR
+  0 A$input_manager$2116                                            0000060F GR
+  0 A$input_manager$2121                                            00000612 GR
+  0 A$input_manager$2122                                            00000615 GR
+  0 A$input_manager$2123                                            00000618 GR
+  0 A$input_manager$2124                                            0000061B GR
+  0 A$input_manager$2125                                            0000061E GR
+  0 A$input_manager$2126                                            00000621 GR
+  0 A$input_manager$2127                                            00000624 GR
+  0 A$input_manager$2128                                            00000627 GR
+  0 A$input_manager$2129                                            0000062A GR
+  0 A$input_manager$2130                                            0000062D GR
+  0 A$input_manager$2131                                            00000630 GR
+  0 A$input_manager$2132                                            00000633 GR
+  0 A$input_manager$2133                                            00000636 GR
+  0 A$input_manager$2135                                            0000063A GR
+  0 A$input_manager$2136                                            0000063D GR
+  0 A$input_manager$2137                                            0000063F GR
+  0 A$input_manager$2141                                            00000642 GR
+  0 A$input_manager$2142                                            00000645 GR
+  0 A$input_manager$2143                                            00000648 GR
+  0 A$input_manager$2144                                            00000649 GR
+  0 A$input_manager$2145                                            0000064C GR
+  0 A$input_manager$2146                                            0000064E GR
+  0 A$input_manager$2150                                            00000651 GR
+  0 A$input_manager$2154                                            00000654 GR
+  0 A$input_manager$2155                                            00000657 GR
+  0 A$input_manager$2156                                            0000065A GR
+  0 A$input_manager$2160                                            0000065B GR
+  0 A$input_manager$2161                                            0000065C GR
+  0 A$input_manager$2162                                            0000065D GR
+  0 A$input_manager$2166                                            0000065E GR
+  0 A$input_manager$2167                                            0000065F GR
+  0 A$input_manager$2168                                            00000661 GR
+  0 A$input_manager$2175                                            00000663 GR
+  0 A$input_manager$2176                                            00000666 GR
+  0 A$input_manager$2177                                            00000668 GR
+  0 A$input_manager$2178                                            00000669 GR
+  0 A$input_manager$2179                                            0000066A GR
+  0 A$input_manager$2180                                            0000066B GR
+  0 A$input_manager$2181                                            0000066C GR
+  0 A$input_manager$2182                                            0000066D GR
+  0 A$input_manager$2185                                            0000066E GR
+  0 A$input_manager$2186                                            00000671 GR
+  0 A$input_manager$2187                                            00000672 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 14
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$input_manager$2188                                            00000674 GR
+  0 A$input_manager$2189                                            00000677 GR
+  0 A$input_manager$2190                                            00000678 GR
+  0 A$input_manager$2191                                            00000679 GR
+  0 A$input_manager$2195                                            0000067C GR
+  0 A$input_manager$2196                                            0000067D GR
+  0 A$input_manager$2197                                            0000067E GR
+  0 A$input_manager$2200                                            0000067F GR
+  0 A$input_manager$2201                                            00000682 GR
+  0 A$input_manager$2202                                            00000684 GR
+  0 A$input_manager$2203                                            00000685 GR
+  0 A$input_manager$2206                                            00000688 GR
+  0 A$input_manager$2207                                            00000689 GR
+  0 A$input_manager$2208                                            0000068A GR
+  0 A$input_manager$2211                                            0000068D GR
+  0 A$input_manager$2212                                            0000068E GR
+  0 A$input_manager$2213                                            00000690 GR
+  0 A$input_manager$2214                                            00000693 GR
+  0 A$input_manager$2219                                            00000696 GR
+  0 A$input_manager$2220                                            00000698 GR
+  0 A$input_manager$2221                                            00000699 GR
+  0 A$input_manager$2222                                            0000069C GR
+  0 A$input_manager$2223                                            0000069E GR
+  0 A$input_manager$2224                                            000006A0 GR
+  0 A$input_manager$2225                                            000006A3 GR
+  0 A$input_manager$2227                                            000006A5 GR
+  0 A$input_manager$2228                                            000006A6 GR
+  0 A$input_manager$2229                                            000006A8 GR
+  0 A$input_manager$2233                                            000006AB GR
+  0 A$input_manager$2234                                            000006AE GR
+  0 A$input_manager$2235                                            000006B1 GR
+  0 A$input_manager$2236                                            000006B2 GR
+  0 A$input_manager$2237                                            000006B3 GR
+  0 A$input_manager$2238                                            000006B4 GR
+  0 A$input_manager$2239                                            000006B5 GR
+  0 A$input_manager$2242                                            000006B6 GR
+  0 A$input_manager$2243                                            000006B9 GR
+  0 A$input_manager$2244                                            000006BA GR
+  0 A$input_manager$2245                                            000006BC GR
+  0 A$input_manager$2246                                            000006BF GR
+  0 A$input_manager$2247                                            000006C0 GR
+  0 A$input_manager$2248                                            000006C1 GR
+  0 A$input_manager$2252                                            000006C3 GR
+  0 A$input_manager$2253                                            000006C4 GR
+  0 A$input_manager$2254                                            000006C5 GR
+  0 A$input_manager$2255                                            000006C6 GR
+  0 A$input_manager$2258                                            000006C7 GR
+  0 A$input_manager$2259                                            000006CA GR
+  0 A$input_manager$2260                                            000006CC GR
+  0 A$input_manager$2261                                            000006CD GR
+  0 A$input_manager$2264                                            000006D0 GR
+  0 A$input_manager$2265                                            000006D1 GR
+  0 A$input_manager$2266                                            000006D2 GR
+  0 A$input_manager$2269                                            000006D5 GR
+  0 A$input_manager$2270                                            000006D6 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 15
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$input_manager$2271                                            000006D8 GR
+  0 A$input_manager$2272                                            000006DB GR
+  0 A$input_manager$2277                                            000006DC GR
+  0 A$input_manager$2278                                            000006DD GR
+  0 A$input_manager$2283                                            000006DF GR
+  0 A$input_manager$2285                                            000006E3 GR
+  0 A$input_manager$2286                                            000006E6 GR
+  0 A$input_manager$2287                                            000006E8 GR
+  0 A$input_manager$2291                                            000006EB GR
+  0 A$input_manager$2292                                            000006EE GR
+  0 A$input_manager$2293                                            000006F1 GR
+  0 A$input_manager$2297                                            000006F2 GR
+  0 A$input_manager$2298                                            000006F5 GR
+  0 A$input_manager$2299                                            000006F6 GR
+  0 A$input_manager$2303                                            000006F9 GR
+  0 A$input_manager$2304                                            000006FA GR
+  0 A$input_manager$2305                                            000006FC GR
+  0 A$input_manager$2312                                            000006FE GR
+  0 A$input_manager$2313                                            00000700 GR
+  0 A$input_manager$2314                                            00000703 GR
+  0 A$input_manager$2317                                            00000704 GR
+  0 A$input_manager$2318                                            00000706 GR
+  0 A$input_manager$2319                                            00000708 GR
+  0 A$input_manager$2322                                            00000709 GR
+  0 A$input_manager$2323                                            0000070A GR
+  0 A$input_manager$2324                                            0000070B GR
+  0 A$input_manager$2325                                            0000070C GR
+  0 A$input_manager$2326                                            0000070D GR
+  0 A$input_manager$2329                                            0000070E GR
+  0 A$input_manager$2330                                            00000711 GR
+  0 A$input_manager$2331                                            00000712 GR
+  0 A$input_manager$2332                                            00000714 GR
+  0 A$input_manager$2333                                            00000717 GR
+  0 A$input_manager$2334                                            00000718 GR
+  0 A$input_manager$2335                                            00000719 GR
+  0 A$input_manager$2339                                            0000071B GR
+  0 A$input_manager$2340                                            0000071E GR
+  0 A$input_manager$2341                                            0000071F GR
+  0 A$input_manager$2342                                            00000720 GR
+  0 A$input_manager$2345                                            00000721 GR
+  0 A$input_manager$2346                                            00000724 GR
+  0 A$input_manager$2347                                            00000726 GR
+  0 A$input_manager$2348                                            00000727 GR
+  0 A$input_manager$2351                                            0000072A GR
+  0 A$input_manager$2352                                            0000072B GR
+  0 A$input_manager$2353                                            0000072C GR
+  0 A$input_manager$2356                                            0000072F GR
+  0 A$input_manager$2357                                            00000730 GR
+  0 A$input_manager$2358                                            00000732 GR
+  0 A$input_manager$2359                                            00000735 GR
+  0 A$input_manager$2364                                            00000737 GR
+  0 A$input_manager$2365                                            0000073A GR
+  0 A$input_manager$2366                                            0000073C GR
+  0 A$input_manager$2367                                            0000073F GR
+  0 A$input_manager$2368                                            00000741 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 16
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$input_manager$2369                                            00000743 GR
+  0 A$input_manager$2370                                            00000746 GR
+  0 A$input_manager$2372                                            00000748 GR
+  0 A$input_manager$2373                                            00000749 GR
+  0 A$input_manager$2374                                            0000074B GR
+  0 A$input_manager$2378                                            0000074D GR
+  0 A$input_manager$2379                                            00000750 GR
+  0 A$input_manager$2380                                            00000753 GR
+  0 A$input_manager$2381                                            00000754 GR
+  0 A$input_manager$2382                                            00000755 GR
+  0 A$input_manager$2383                                            00000756 GR
+  0 A$input_manager$2384                                            00000757 GR
+  0 A$input_manager$2387                                            00000758 GR
+  0 A$input_manager$2388                                            0000075B GR
+  0 A$input_manager$2389                                            0000075C GR
+  0 A$input_manager$2390                                            0000075E GR
+  0 A$input_manager$2391                                            00000761 GR
+  0 A$input_manager$2392                                            00000762 GR
+  0 A$input_manager$2393                                            00000763 GR
+  0 A$input_manager$2397                                            00000765 GR
+  0 A$input_manager$2398                                            00000766 GR
+  0 A$input_manager$2399                                            00000769 GR
+  0 A$input_manager$2400                                            0000076A GR
+  0 A$input_manager$2401                                            0000076B GR
+  0 A$input_manager$2404                                            0000076C GR
+  0 A$input_manager$2405                                            0000076F GR
+  0 A$input_manager$2406                                            00000771 GR
+  0 A$input_manager$2407                                            00000772 GR
+  0 A$input_manager$2410                                            00000775 GR
+  0 A$input_manager$2411                                            00000776 GR
+  0 A$input_manager$2412                                            00000777 GR
+  0 A$input_manager$2415                                            0000077A GR
+  0 A$input_manager$2416                                            0000077B GR
+  0 A$input_manager$2417                                            0000077D GR
+  0 A$input_manager$2418                                            00000780 GR
+  0 A$input_manager$2423                                            00000781 GR
+  0 A$input_manager$2424                                            00000782 GR
+  0 A$input_manager$2429                                            00000784 GR
+  0 A$input_manager$2430                                            00000787 GR
+  0 A$input_manager$2435                                            0000078A GR
+  0 A$input_manager$2436                                            0000078D GR
+  0 A$input_manager$2441                                            00000790 GR
+  0 A$input_manager$2442                                            00000793 GR
+  0 A$input_manager$2447                                            00000796 GR
+  0 A$input_manager$2448                                            00000798 GR
+  0 A$input_manager$2453                                            0000079A GR
+  0 A$input_manager$2463                                            0000079B GR
+  0 A$input_manager$2464                                            0000079D GR
+  0 A$input_manager$2465                                            000007A1 GR
+  0 A$input_manager$2466                                            000007A3 GR
+  0 A$input_manager$2467                                            000007A4 GR
+  0 A$input_manager$2468                                            000007A5 GR
+  0 A$input_manager$2469                                            000007A8 GR
+  0 A$input_manager$2473                                            000007AB GR
+  0 A$input_manager$2474                                            000007AE GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 17
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$input_manager$2475                                            000007B1 GR
+  0 A$input_manager$2476                                            000007B3 GR
+  0 A$input_manager$2480                                            000007B5 GR
+  0 A$input_manager$2481                                            000007B8 GR
+  0 A$input_manager$2482                                            000007B9 GR
+  0 A$input_manager$2483                                            000007BC GR
+  0 A$input_manager$2484                                            000007BD GR
+  0 A$input_manager$2488                                            000007C0 GR
+  0 A$input_manager$2489                                            000007C3 GR
+  0 A$input_manager$2492                                            000007C4 GR
+  0 A$input_manager$2493                                            000007C5 GR
+  0 A$input_manager$2494                                            000007C6 GR
+  0 A$input_manager$2495                                            000007C7 GR
+  0 A$input_manager$2496                                            000007C9 GR
+  0 A$input_manager$2497                                            000007CA GR
+  0 A$input_manager$2501                                            000007CB GR
+  0 A$input_manager$2502                                            000007CE GR
+  0 A$input_manager$2506                                            000007CF GR
+  0 A$input_manager$2507                                            000007D0 GR
+  0 A$input_manager$2508                                            000007D1 GR
+  0 A$input_manager$2509                                            000007D2 GR
+  0 A$input_manager$2510                                            000007D5 GR
+  0 A$input_manager$2514                                            000007D6 GR
+  0 A$input_manager$2515                                            000007D7 GR
+  0 A$input_manager$2516                                            000007D8 GR
+  0 A$input_manager$2517                                            000007D9 GR
+  0 A$input_manager$2518                                            000007DA GR
+  0 A$input_manager$2519                                            000007DD GR
+  0 A$input_manager$2523                                            000007DE GR
+  0 A$input_manager$2524                                            000007DF GR
+  0 A$input_manager$2525                                            000007E0 GR
+  0 A$input_manager$2526                                            000007E1 GR
+  0 A$input_manager$2527                                            000007E4 GR
+  0 A$input_manager$2528                                            000007E5 GR
+  0 A$input_manager$2529                                            000007E6 GR
+  0 A$input_manager$2530                                            000007E9 GR
+  0 A$input_manager$2534                                            000007EA GR
+  0 A$input_manager$2535                                            000007EC GR
+  0 A$input_manager$2540                                            000007EE GR
+  0 A$input_manager$2545                                            000007EF GR
+  0 A$input_manager$2546                                            000007F1 GR
+  0 A$input_manager$2547                                            000007F3 GR
+  0 A$input_manager$2548                                            000007F4 GR
+  0 A$input_manager$2549                                            000007F5 GR
+  0 A$input_manager$2550                                            000007F6 GR
+  0 A$input_manager$2560                                            000007F7 GR
+  0 A$input_manager$2564                                            000007F8 GR
+  0 A$input_manager$2565                                            000007FB GR
+  0 A$input_manager$2566                                            000007FC GR
+  0 A$input_manager$2567                                            000007FD GR
+  0 A$input_manager$2568                                            000007FE GR
+  0 A$input_manager$2569                                            000007FF GR
+  0 A$input_manager$2570                                            00000800 GR
+  0 A$input_manager$2571                                            00000802 GR
+  0 A$input_manager$2572                                            00000803 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 18
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$input_manager$2576                                            00000804 GR
+  0 A$input_manager$2580                                            00000805 GR
+  0 A$input_manager$2581                                            00000807 GR
+  0 A$input_manager$2585                                            00000808 GR
+  0 A$input_manager$2586                                            0000080A GR
+  0 A$input_manager$2587                                            0000080B GR
+  0 A$input_manager$2588                                            0000080D GR
+  0 A$input_manager$2589                                            0000080F GR
+  0 A$input_manager$2590                                            00000812 GR
+  0 A$input_manager$2591                                            00000813 GR
+  0 A$input_manager$2592                                            00000814 GR
+  0 A$input_manager$2593                                            00000815 GR
+  0 A$input_manager$2595                                            00000816 GR
+  0 A$input_manager$2596                                            00000819 GR
+  0 A$input_manager$2597                                            0000081C GR
+  0 A$input_manager$2598                                            0000081F GR
+  0 A$input_manager$2599                                            00000822 GR
+  0 A$input_manager$2600                                            00000825 GR
+  0 A$input_manager$2601                                            00000828 GR
+  0 A$input_manager$2602                                            0000082B GR
+  0 A$input_manager$2603                                            0000082E GR
+  0 A$input_manager$2604                                            00000831 GR
+  0 A$input_manager$2605                                            00000834 GR
+  0 A$input_manager$2610                                            00000837 GR
+  0 A$input_manager$2611                                            00000838 GR
+  0 A$input_manager$2616                                            00000839 GR
+  0 A$input_manager$2617                                            0000083B GR
+  0 A$input_manager$2622                                            0000083C GR
+  0 A$input_manager$2623                                            0000083E GR
+  0 A$input_manager$2628                                            0000083F GR
+  0 A$input_manager$2629                                            00000841 GR
+  0 A$input_manager$2634                                            00000842 GR
+  0 A$input_manager$2635                                            00000844 GR
+  0 A$input_manager$2640                                            00000845 GR
+  0 A$input_manager$2641                                            00000847 GR
+  0 A$input_manager$2646                                            00000848 GR
+  0 A$input_manager$2647                                            0000084A GR
+  0 A$input_manager$2652                                            0000084B GR
+  0 A$input_manager$2653                                            0000084D GR
+  0 A$input_manager$2661                                            0000084E GR
+  0 A$input_manager$2669                                            00000850 GR
+  0 A$input_manager$2679                                            00000851 GR
+  0 A$input_manager$2683                                            00000852 GR
+  0 A$input_manager$2684                                            00000854 GR
+  0 A$input_manager$2685                                            00000855 GR
+  0 A$input_manager$2686                                            00000857 GR
+  0 A$input_manager$2687                                            00000859 GR
+  0 A$input_manager$2688                                            0000085C GR
+  0 A$input_manager$2689                                            0000085D GR
+  0 A$input_manager$2690                                            0000085E GR
+  0 A$input_manager$2691                                            0000085F GR
+  0 A$input_manager$2693                                            00000860 GR
+  0 A$input_manager$2694                                            00000863 GR
+  0 A$input_manager$2695                                            00000866 GR
+  0 A$input_manager$2696                                            00000869 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 19
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$input_manager$2697                                            0000086C GR
+  0 A$input_manager$2705                                            0000086F GR
+  0 A$input_manager$2706                                            00000872 GR
+  0 A$input_manager$2714                                            00000873 GR
+  0 A$input_manager$2715                                            00000876 GR
+  0 A$input_manager$2723                                            00000877 GR
+  0 A$input_manager$2724                                            0000087A GR
+  0 A$input_manager$2732                                            0000087B GR
+  0 A$input_manager$2733                                            0000087E GR
+  0 A$input_manager$2741                                            0000087F GR
+  0 A$input_manager$2742                                            00000882 GR
+  0 A$input_manager$2750                                            00000883 GR
+  0 A$input_manager$2758                                            00000886 GR
+  0 A$input_manager$394                                             00000000 GR
+  0 A$input_manager$395                                             00000001 GR
+  0 A$input_manager$399                                             00000002 GR
+  0 A$input_manager$400                                             00000005 GR
+  0 A$input_manager$401                                             00000006 GR
+  0 A$input_manager$402                                             00000007 GR
+  0 A$input_manager$403                                             00000008 GR
+  0 A$input_manager$404                                             00000009 GR
+  0 A$input_manager$405                                             0000000A GR
+  0 A$input_manager$406                                             0000000C GR
+  0 A$input_manager$407                                             0000000D GR
+  0 A$input_manager$408                                             0000000E GR
+  0 A$input_manager$409                                             0000000F GR
+  0 A$input_manager$410                                             00000011 GR
+  0 A$input_manager$411                                             00000012 GR
+  0 A$input_manager$412                                             00000013 GR
+  0 A$input_manager$413                                             00000014 GR
+  0 A$input_manager$414                                             00000016 GR
+  0 A$input_manager$415                                             00000017 GR
+  0 A$input_manager$423                                             00000018 GR
+  0 A$input_manager$781                                             0000002B GR
+  0 A$input_manager$782                                             0000002C GR
+  0 A$input_manager$786                                             0000002D GR
+  0 A$input_manager$787                                             00000030 GR
+  0 A$input_manager$788                                             00000031 GR
+  0 A$input_manager$789                                             00000032 GR
+  0 A$input_manager$790                                             00000033 GR
+  0 A$input_manager$791                                             00000034 GR
+  0 A$input_manager$792                                             00000035 GR
+  0 A$input_manager$793                                             00000037 GR
+  0 A$input_manager$794                                             00000038 GR
+  0 A$input_manager$795                                             00000039 GR
+  0 A$input_manager$796                                             0000003A GR
+  0 A$input_manager$797                                             0000003C GR
+  0 A$input_manager$798                                             0000003D GR
+  0 A$input_manager$799                                             0000003E GR
+  0 A$input_manager$800                                             00000040 GR
+  0 A$input_manager$801                                             00000042 GR
+  0 A$input_manager$802                                             00000043 GR
+  0 A$input_manager$810                                             00000044 GR
+  0 A$input_manager$820                                             00000045 GR
+  0 A$input_manager$821                                             00000046 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 20
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$input_manager$825                                             00000047 GR
+  0 A$input_manager$826                                             0000004A GR
+  0 A$input_manager$827                                             0000004B GR
+  0 A$input_manager$828                                             0000004C GR
+  0 A$input_manager$829                                             0000004D GR
+  0 A$input_manager$830                                             0000004E GR
+  0 A$input_manager$831                                             0000004F GR
+  0 A$input_manager$832                                             00000051 GR
+  0 A$input_manager$833                                             00000052 GR
+  0 A$input_manager$834                                             00000053 GR
+  0 A$input_manager$835                                             00000054 GR
+  0 A$input_manager$836                                             00000056 GR
+  0 A$input_manager$837                                             00000057 GR
+  0 A$input_manager$838                                             00000058 GR
+  0 A$input_manager$839                                             0000005A GR
+  0 A$input_manager$840                                             0000005C GR
+  0 A$input_manager$841                                             0000005D GR
+  0 A$input_manager$849                                             0000005E GR
+  0 A$input_manager$859                                             0000005F GR
+  0 A$input_manager$860                                             00000060 GR
+  0 A$input_manager$864                                             00000061 GR
+  0 A$input_manager$865                                             00000064 GR
+  0 A$input_manager$866                                             00000065 GR
+  0 A$input_manager$867                                             00000066 GR
+  0 A$input_manager$868                                             00000067 GR
+  0 A$input_manager$869                                             00000068 GR
+  0 A$input_manager$870                                             00000069 GR
+  0 A$input_manager$871                                             0000006B GR
+  0 A$input_manager$872                                             0000006C GR
+  0 A$input_manager$873                                             0000006D GR
+  0 A$input_manager$874                                             0000006E GR
+  0 A$input_manager$875                                             00000070 GR
+  0 A$input_manager$876                                             00000071 GR
+  0 A$input_manager$877                                             00000072 GR
+  0 A$input_manager$878                                             00000074 GR
+  0 A$input_manager$879                                             00000076 GR
+  0 A$input_manager$880                                             00000077 GR
+  0 A$input_manager$888                                             00000078 GR
+  0 A$input_manager$898                                             00000079 GR
+  0 A$input_manager$899                                             0000007A GR
+  0 A$input_manager$903                                             0000007B GR
+  0 A$input_manager$904                                             0000007E GR
+  0 A$input_manager$905                                             0000007F GR
+  0 A$input_manager$906                                             00000080 GR
+  0 A$input_manager$907                                             00000081 GR
+  0 A$input_manager$908                                             00000082 GR
+  0 A$input_manager$909                                             00000083 GR
+  0 A$input_manager$910                                             00000085 GR
+  0 A$input_manager$911                                             00000086 GR
+  0 A$input_manager$912                                             00000087 GR
+  0 A$input_manager$913                                             00000088 GR
+  0 A$input_manager$914                                             0000008A GR
+  0 A$input_manager$915                                             0000008B GR
+  0 A$input_manager$916                                             0000008C GR
+  0 A$input_manager$917                                             0000008E GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 21
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$input_manager$918                                             00000090 GR
+  0 A$input_manager$919                                             00000091 GR
+  0 A$input_manager$927                                             00000092 GR
+  0 A$input_manager$937                                             00000093 GR
+  0 A$input_manager$938                                             00000095 GR
+  0 A$input_manager$939                                             00000099 GR
+  0 A$input_manager$940                                             0000009B GR
+  0 A$input_manager$941                                             0000009C GR
+  0 A$input_manager$945                                             0000009D GR
+  0 A$input_manager$950                                             0000009F GR
+  0 A$input_manager$951                                             000000A0 GR
+  0 A$input_manager$952                                             000000A2 GR
+  0 A$input_manager$953                                             000000A4 GR
+  0 A$input_manager$954                                             000000A5 GR
+  0 A$input_manager$955                                             000000A6 GR
+  0 A$input_manager$956                                             000000A7 GR
+  0 A$input_manager$957                                             000000A9 GR
+  0 A$input_manager$960                                             000000AA GR
+  0 A$input_manager$961                                             000000AC GR
+  0 A$input_manager$962                                             000000AE GR
+  0 A$input_manager$966                                             000000AF GR
+  0 A$input_manager$967                                             000000B0 GR
+  0 A$input_manager$968                                             000000B1 GR
+  0 A$input_manager$972                                             000000B3 GR
+  0 A$input_manager$975                                             000000B4 GR
+  0 A$input_manager$978                                             000000B5 GR
+  0 A$input_manager$979                                             000000B6 GR
+  0 A$input_manager$983                                             000000B8 GR
+  0 A$input_manager$984                                             000000BA GR
+  0 A$input_manager$985                                             000000BD GR
+  0 A$input_manager$986                                             000000C0 GR
+  0 A$input_manager$987                                             000000C2 GR
+  0 A$input_manager$988                                             000000C4 GR
+  0 A$input_manager$989                                             000000C6 GR
+  0 A$input_manager$990                                             000000C8 GR
+  0 A$input_manager$991                                             000000CB GR
+  0 A$input_manager$992                                             000000CC GR
+  0 A$input_manager$993                                             000000CE GR
+  0 A$input_manager$994                                             000000D1 GR
+  0 A$input_manager$996                                             000000D3 GR
+  0 A$input_manager$997                                             000000D4 GR
+  0 A$input_manager$998                                             000000D6 GR
+  0 C$input_manager.c$102$1_0$508                               =   00000100 GR
+  0 C$input_manager.c$103$1_0$508                               =   00000105 GR
+  0 C$input_manager.c$104$1_0$508                               =   0000010B GR
+  0 C$input_manager.c$105$1_0$508                               =   00000111 GR
+  0 C$input_manager.c$106$1_0$508                               =   00000117 GR
+  0 C$input_manager.c$107$1_0$508                               =   0000011D GR
+  0 C$input_manager.c$109$1_0$508                               =   00000123 GR
+  0 C$input_manager.c$110$1_0$508                               =   00000127 GR
+  0 C$input_manager.c$112$1_0$508                               =   0000012A GR
+  0 C$input_manager.c$113$1_0$508                               =   00000139 GR
+  0 C$input_manager.c$117$1_0$513                               =   0000013A GR
+  0 C$input_manager.c$120$2_0$514                               =   0000041E GR
+  0 C$input_manager.c$120$3_0$515                               =   00000147 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 22
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 C$input_manager.c$122$3_0$515                               =   00000153 GR
+  0 C$input_manager.c$123$2_0$513                               =   00000355 GR
+  0 C$input_manager.c$125$3_0$515                               =   0000016D GR
+  0 C$input_manager.c$127$4_0$516                               =   00000174 GR
+  0 C$input_manager.c$131$4_0$517                               =   0000018F GR
+  0 C$input_manager.c$132$4_0$517                               =   00000194 GR
+  0 C$input_manager.c$134$4_0$517                               =   000001A0 GR
+  0 C$input_manager.c$135$4_0$517                               =   000001A4 GR
+  0 C$input_manager.c$136$4_0$517                               =   000001B1 GR
+  0 C$input_manager.c$137$4_0$517                               =   000001B5 GR
+  0 C$input_manager.c$138$4_0$517                               =   000001C4 GR
+  0 C$input_manager.c$139$4_0$517                               =   000001CC GR
+  0 C$input_manager.c$140$4_0$517                               =   000001DC GR
+  0 C$input_manager.c$141$4_0$517                               =   000001E4 GR
+  0 C$input_manager.c$142$4_0$517                               =   000001F5 GR
+  0 C$input_manager.c$143$4_0$517                               =   000001FD GR
+  0 C$input_manager.c$144$4_0$517                               =   0000020E GR
+  0 C$input_manager.c$145$4_0$517                               =   00000216 GR
+  0 C$input_manager.c$146$4_0$517                               =   00000224 GR
+  0 C$input_manager.c$148$4_0$517                               =   0000022C GR
+  0 C$input_manager.c$152$2_0$513                               =   00000232 GR
+  0 C$input_manager.c$152$4_1$519                               =   00000417 GR
+  0 C$input_manager.c$155$2_0$513                               =   00000260 GR
+  0 C$input_manager.c$156$5_1$520                               =   0000027A GR
+  0 C$input_manager.c$159$2_0$513                               =   00000298 GR
+  0 C$input_manager.c$159$5_1$520                               =   000002AD GR
+  0 C$input_manager.c$161$2_0$513                               =   000002A7 GR
+  0 C$input_manager.c$161$6_1$521                               =   000002B2 GR
+  0 C$input_manager.c$162$6_1$521                               =   000002BC GR
+  0 C$input_manager.c$164$5_1$520                               =   000002CB GR
+  0 C$input_manager.c$166$6_1$522                               =   000002D1 GR
+  0 C$input_manager.c$167$6_1$522                               =   000002DB GR
+  0 C$input_manager.c$168$6_1$522                               =   000002E7 GR
+  0 C$input_manager.c$170$5_1$520                               =   000002F0 GR
+  0 C$input_manager.c$172$6_1$523                               =   0000030A GR
+  0 C$input_manager.c$174$5_1$520                               =   00000315 GR
+  0 C$input_manager.c$176$6_1$524                               =   00000323 GR
+  0 C$input_manager.c$177$6_1$524                               =   0000032D GR
+  0 C$input_manager.c$179$5_1$520                               =   00000338 GR
+  0 C$input_manager.c$181$6_1$525                               =   0000034C GR
+  0 C$input_manager.c$186$5_2$526                               =   0000035B GR
+  0 C$input_manager.c$188$6_2$527                               =   0000035F GR
+  0 C$input_manager.c$189$6_2$527                               =   00000373 GR
+  0 C$input_manager.c$193$6_2$528                               =   0000038D GR
+  0 C$input_manager.c$194$6_2$528                               =   00000397 GR
+  0 C$input_manager.c$195$6_2$528                               =   000003A1 GR
+  0 C$input_manager.c$198$5_2$526                               =   000003B1 GR
+  0 C$input_manager.c$200$2_0$513                               =   00000291 GR
+  0 C$input_manager.c$200$6_2$529                               =   000003BB GR
+  0 C$input_manager.c$201$6_2$529                               =   000003CB GR
+  0 C$input_manager.c$202$6_2$529                               =   000003D4 GR
+  0 C$input_manager.c$203$6_2$529                               =   000003E3 GR
+  0 C$input_manager.c$204$6_2$529                               =   000003F3 GR
+  0 C$input_manager.c$206$5_2$526                               =   000003FD GR
+  0 C$input_manager.c$208$6_2$530                               =   00000407 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 23
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 C$input_manager.c$209$6_2$530                               =   0000040F GR
+  0 C$input_manager.c$215$2_0$531                               =   00000790 GR
+  0 C$input_manager.c$217$3_0$532                               =   00000432 GR
+  0 C$input_manager.c$219$3_0$532                               =   0000043F GR
+  0 C$input_manager.c$220$3_0$532                               =   0000044E GR
+  0 C$input_manager.c$223$3_0$532                               =   0000047E GR
+  0 C$input_manager.c$225$4_0$533                               =   00000484 GR
+  0 C$input_manager.c$226$2_0$513                               =   0000045E GR
+  0 C$input_manager.c$226$4_0$533                               =   00000487 GR
+  0 C$input_manager.c$228$5_0$534                               =   00000493 GR
+  0 C$input_manager.c$229$2_0$513                               =   0000046E GR
+  0 C$input_manager.c$229$5_0$534                               =   000004A4 GR
+  0 C$input_manager.c$231$6_0$535                               =   000004A9 GR
+  0 C$input_manager.c$232$2_0$513                               =   0000049B GR
+  0 C$input_manager.c$232$6_0$535                               =   000004A9 GR
+  0 C$input_manager.c$233$6_0$535                               =   000004BC GR
+  0 C$input_manager.c$237$2_0$513                               =   000004D6 GR
+  0 C$input_manager.c$237$7_0$537                               =   00000515 GR
+  0 C$input_manager.c$238$7_0$537                               =   000004E4 GR
+  0 C$input_manager.c$239$7_0$537                               =   000004FC GR
+  0 C$input_manager.c$244$2_0$513                               =   00000518 GR
+  0 C$input_manager.c$244$6_0$539                               =   0000060C GR
+  0 C$input_manager.c$246$7_0$540                               =   00000541 GR
+  0 C$input_manager.c$248$8_0$541                               =   00000548 GR
+  0 C$input_manager.c$249$2_0$513                               =   0000053A GR
+  0 C$input_manager.c$249$8_0$541                               =   0000054E GR
+  0 C$input_manager.c$250$8_0$541                               =   00000587 GR
+  0 C$input_manager.c$254$2_0$513                               =   000005A5 GR
+  0 C$input_manager.c$254$9_0$543                               =   00000607 GR
+  0 C$input_manager.c$255$9_0$543                               =   000005BF GR
+  0 C$input_manager.c$256$9_0$543                               =   000005EB GR
+  0 C$input_manager.c$263$2_0$513                               =   00000612 GR
+  0 C$input_manager.c$263$5_0$545                               =   0000078A GR
+  0 C$input_manager.c$265$6_0$546                               =   00000642 GR
+  0 C$input_manager.c$267$7_0$547                               =   00000651 GR
+  0 C$input_manager.c$268$7_0$547                               =   0000065E GR
+  0 C$input_manager.c$270$8_0$548                               =   00000663 GR
+  0 C$input_manager.c$271$2_0$513                               =   0000065B GR
+  0 C$input_manager.c$271$8_0$548                               =   00000663 GR
+  0 C$input_manager.c$272$8_0$548                               =   0000067C GR
+  0 C$input_manager.c$276$2_0$513                               =   00000696 GR
+  0 C$input_manager.c$276$9_0$550                               =   000006DC GR
+  0 C$input_manager.c$277$9_0$550                               =   000006AB GR
+  0 C$input_manager.c$278$9_0$550                               =   000006C3 GR
+  0 C$input_manager.c$283$2_0$513                               =   000006DF GR
+  0 C$input_manager.c$283$8_0$552                               =   00000784 GR
+  0 C$input_manager.c$285$9_0$553                               =   000006F9 GR
+  0 C$input_manager.c$287$10_0$554                              =   000006FE GR
+  0 C$input_manager.c$288$10_0$554                              =   000006FE GR
+  0 C$input_manager.c$288$2_0$513                               =   000006F2 GR
+  0 C$input_manager.c$289$10_0$554                              =   0000071B GR
+  0 C$input_manager.c$293$11_0$556                              =   00000781 GR
+  0 C$input_manager.c$293$2_0$513                               =   00000737 GR
+  0 C$input_manager.c$294$11_0$556                              =   0000074D GR
+  0 C$input_manager.c$295$11_0$556                              =   00000765 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 24
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 C$input_manager.c$302$2_0$513                               =   0000079A GR
+  0 C$input_manager.c$306$2_0$558                               =   0000079B GR
+  0 C$input_manager.c$308$1_0$558                               =   000007AB GR
+  0 C$input_manager.c$310$2_0$559                               =   000007B5 GR
+  0 C$input_manager.c$311$2_0$559                               =   000007C0 GR
+  0 C$input_manager.c$312$2_0$559                               =   000007CB GR
+  0 C$input_manager.c$313$2_0$559                               =   000007CF GR
+  0 C$input_manager.c$314$2_0$559                               =   000007D6 GR
+  0 C$input_manager.c$315$2_0$559                               =   000007DE GR
+  0 C$input_manager.c$316$2_0$559                               =   000007EA GR
+  0 C$input_manager.c$318$1_0$558                               =   000007EE GR
+  0 C$input_manager.c$319$1_0$558                               =   000007EF GR
+  0 C$input_manager.c$323$1_0$561                               =   000007F7 GR
+  0 C$input_manager.c$325$1_0$561                               =   000007F8 GR
+  0 C$input_manager.c$326$1_0$561                               =   00000804 GR
+  0 C$input_manager.c$327$1_0$561                               =   00000805 GR
+  0 C$input_manager.c$328$1_0$561                               =   00000808 GR
+  0 C$input_manager.c$330$2_0$562                               =   00000837 GR
+  0 C$input_manager.c$331$2_0$562                               =   00000839 GR
+  0 C$input_manager.c$332$2_0$562                               =   0000083C GR
+  0 C$input_manager.c$333$2_0$562                               =   0000083F GR
+  0 C$input_manager.c$334$2_0$562                               =   00000842 GR
+  0 C$input_manager.c$335$2_0$562                               =   00000845 GR
+  0 C$input_manager.c$336$2_0$562                               =   00000848 GR
+  0 C$input_manager.c$337$2_0$562                               =   0000084B GR
+  0 C$input_manager.c$339$1_0$561                               =   0000084E GR
+  0 C$input_manager.c$341$1_0$561                               =   0000084E GR
+  0 C$input_manager.c$342$1_0$561                               =   00000850 GR
+  0 C$input_manager.c$346$1_0$564                               =   00000851 GR
+  0 C$input_manager.c$348$1_0$564                               =   00000852 GR
+  0 C$input_manager.c$350$2_0$565                               =   0000086F GR
+  0 C$input_manager.c$351$2_0$565                               =   0000086F GR
+  0 C$input_manager.c$352$2_0$565                               =   00000873 GR
+  0 C$input_manager.c$353$2_0$565                               =   00000873 GR
+  0 C$input_manager.c$354$2_0$565                               =   00000877 GR
+  0 C$input_manager.c$355$2_0$565                               =   00000877 GR
+  0 C$input_manager.c$356$2_0$565                               =   0000087B GR
+  0 C$input_manager.c$357$2_0$565                               =   0000087B GR
+  0 C$input_manager.c$358$2_0$565                               =   0000087F GR
+  0 C$input_manager.c$359$2_0$565                               =   0000087F GR
+  0 C$input_manager.c$362$1_0$564                               =   00000883 GR
+  0 C$input_manager.c$363$1_0$564                               =   00000883 GR
+  0 C$input_manager.c$364$1_0$564                               =   00000886 GR
+  0 C$input_manager.c$51$0_0$498                                =   00000000 GR
+  0 C$input_manager.c$53$1_0$498                                =   00000002 GR
+  0 C$input_manager.c$54$1_0$498                                =   00000018 GR
+  0 C$input_manager.c$58$1_0$500                                =   0000002B GR
+  0 C$input_manager.c$60$1_0$500                                =   0000002D GR
+  0 C$input_manager.c$61$1_0$500                                =   00000044 GR
+  0 C$input_manager.c$65$1_0$502                                =   00000045 GR
+  0 C$input_manager.c$67$1_0$502                                =   00000047 GR
+  0 C$input_manager.c$68$1_0$502                                =   0000005E GR
+  0 C$input_manager.c$72$1_0$504                                =   0000005F GR
+  0 C$input_manager.c$74$1_0$504                                =   00000061 GR
+  0 C$input_manager.c$75$1_0$504                                =   00000078 GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 25
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 C$input_manager.c$79$1_0$506                                =   00000079 GR
+  0 C$input_manager.c$81$1_0$506                                =   0000007B GR
+  0 C$input_manager.c$82$1_0$506                                =   00000092 GR
+  0 C$input_manager.c$87$1_0$508                                =   00000093 GR
+  0 C$input_manager.c$89$2_0$509                                =   000000FD GR
+  0 C$input_manager.c$89$3_0$510                                =   0000009D GR
+  0 C$input_manager.c$91$3_0$510                                =   0000009F GR
+  0 C$input_manager.c$92$3_0$510                                =   000000AF GR
+  0 C$input_manager.c$93$3_0$510                                =   000000B3 GR
+  0 C$input_manager.c$95$4_0$511                                =   000000FA GR
+  0 C$input_manager.c$95$5_0$512                                =   000000B8 GR
+  0 C$input_manager.c$97$5_0$512                                =   000000D8 GR
+  0 C$input_manager.c$98$5_0$512                                =   000000ED GR
+  0 Finput_manager$__str_0$0_0$0                                =   00000887 GR
+  0 Finput_manager$__str_1$0_0$0                                =   0000088C GR
+  0 Finput_manager$__str_2$0_0$0                                =   00000891 GR
+  0 Finput_manager$__str_3$0_0$0                                =   00000896 GR
+  0 Finput_manager$__str_4$0_0$0                                =   0000089B GR
+  0 Finput_manager$__str_5$0_0$0                                =   000008A0 GR
+  0 G$CheckClick$0$0                                            =   00000000 GR
+  0 G$CheckDoubleClick$0$0                                      =   0000005F GR
+  0 G$CheckDoubleClickHold$0$0                                  =   00000079 GR
+  0 G$CheckHold$0$0                                             =   00000045 GR
+  0 G$CheckRelease$0$0                                          =   0000002B GR
+  0 G$IPM_GetEventName$0$0                                      =   00000851 GR
+  0 G$IPM_GetStickDirection$0$0                                 =   000007F7 GR
+  0 G$IPM_Initialize$0$0                                        =   00000093 GR
+  0 G$IPM_RegisterEvent$0$0                                     =   0000079B GR
+  0 G$IPM_Update$0$0                                            =   0000013A GR
+    G$g_ACPAGE$0_0$0                                            =   0000FAF6 G
+    G$g_ASPCT1$0_0$0                                            =   0000F40B G
+    G$g_ASPCT2$0_0$0                                            =   0000F40D G
+    G$g_ATRBYT$0_0$0                                            =   0000F3F2 G
+    G$g_AVCSAV$0_0$0                                            =   0000FAF7 G
+    G$g_BAKCLR$0_0$0                                            =   0000F3EA G
+    G$g_BASROM$0_0$0                                            =   0000FBB1 G
+    G$g_BASRVN$0_0$0                                            =   0000002B G
+    G$g_BDOS$0_0$0                                              =   0000F37D G
+    G$g_BDRCLR$0_0$0                                            =   0000F3EB G
+    G$g_BOTTOM$0_0$0                                            =   0000FC48 G
+    G$g_BRDATR$0_0$0                                            =   0000FCB2 G
+    G$g_BREAKV$0_0$0                                            =   0000F325 G
+    G$g_CAPST$0_0$0                                             =   0000FCAB G
+    G$g_CASPRV$0_0$0                                            =   0000FCB1 G
+    G$g_CGTABL$0_0$0                                            =   00000004 G
+    G$g_CHAR_16$0_0$0                                           =   00000034 G
+    G$g_CHRCNT$0_0$0                                            =   0000FAF9 G
+    G$g_CLIKFL$0_0$0                                            =   0000FBD9 G
+    G$g_CLIKSW$0_0$0                                            =   0000F3DB G
+    G$g_CLMLST$0_0$0                                            =   0000F3B2 G
+    G$g_CLOC$0_0$0                                              =   0000F92A G
+    G$g_CLPRIM$0_0$0                                            =   0000F38C G
+    G$g_CMASK$0_0$0                                             =   0000F92C G
+    G$g_CNSDFG$0_0$0                                            =   0000F3DE G
+    G$g_CODSAV$0_0$0                                            =   0000FBCC G
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 26
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    G$g_COMMSK$0_0$0                                            =   0000FB1D G
+    G$g_CRTCNT$0_0$0                                            =   0000F3B1 G
+    G$g_CS120$0_0$0                                             =   0000F3FC G
+    G$g_CS240$0_0$0                                             =   0000F401 G
+    G$g_CSRSW$0_0$0                                             =   0000FCA9 G
+    G$g_CSRX$0_0$0                                              =   0000F3DD G
+    G$g_CSRY$0_0$0                                              =   0000F3DC G
+    G$g_CSTYLE$0_0$0                                            =   0000FCAA G
+    G$g_DATCNT$0_0$0                                            =   0000FB17 G
+    G$g_DEVNUM$0_0$0                                            =   0000FB16 G
+    G$g_DISKVE$0_0$0                                            =   0000F323 G
+    G$g_DPPAGE$0_0$0                                            =   0000FAF5 G
+    G$g_DRWANG$0_0$0                                            =   0000FCBD G
+    G$g_DRWFLG$0_0$0                                            =   0000FCBB G
+    G$g_DRWSCL$0_0$0                                            =   0000FCBC G
+  0 G$g_DefaultConfig$0_0$0                                     =   00000019 GR
+    G$g_ENSTOP$0_0$0                                            =   0000FBB0 G
+    G$g_ERRORS$0_0$0                                            =   0000FB1A G
+    G$g_ESCCNT$0_0$0                                            =   0000FCA7 G
+    G$g_ESTBLS$0_0$0                                            =   0000FB1C G
+    G$g_EXBRSA$0_0$0                                            =   0000FAF8 G
+    G$g_EXPTBL$0_0$0                                            =   0000FCC1 G
+    G$g_FLAGS$0_0$0                                             =   0000FB1B G
+    G$g_FLBMEM$0_0$0                                            =   0000FCAE G
+    G$g_FNKFLG$0_0$0                                            =   0000FBCE G
+    G$g_FNKSTR$0_0$0                                            =   0000F87F G
+    G$g_FNKSWI$0_0$0                                            =   0000FBCD G
+    G$g_FORCLR$0_0$0                                            =   0000F3E9 G
+    G$g_FRCNEW$0_0$0                                            =   0000F3F5 G
+    G$g_FSTPOS$0_0$0                                            =   0000FBCA G
+    G$g_GETPNT$0_0$0                                            =   0000F3FA G
+    G$g_GRPACX$0_0$0                                            =   0000FCB7 G
+    G$g_GRPACY$0_0$0                                            =   0000FCB9 G
+    G$g_GRPATR$0_0$0                                            =   0000F3CD G
+    G$g_GRPCGP$0_0$0                                            =   0000F3CB G
+    G$g_GRPCOL$0_0$0                                            =   0000F3C9 G
+    G$g_GRPHED$0_0$0                                            =   0000FCA6 G
+    G$g_GRPNAM$0_0$0                                            =   0000F3C7 G
+    G$g_GRPPAT$0_0$0                                            =   0000F3CF G
+    G$g_GXPOS$0_0$0                                             =   0000FCB3 G
+    G$g_GYPOS$0_0$0                                             =   0000FCB5 G
+    G$g_HEADER$0_0$0                                            =   0000F40A G
+    G$g_HIGH$0_0$0                                              =   0000F408 G
+    G$g_HIMEM$0_0$0                                             =   0000FC4A G
+    G$g_INSFLG$0_0$0                                            =   0000FCA8 G
+    G$g_INTCNT$0_0$0                                            =   0000FCA2 G
+    G$g_INTFLG$0_0$0                                            =   0000FC9B G
+    G$g_INTVAL$0_0$0                                            =   0000FCA0 G
+  1 G$g_IPM$0_0$0                                               =   00000000 GR
+    G$g_JIFFY$0_0$0                                             =   0000FC9E G
+    G$g_KANAMD$0_0$0                                            =   0000FCAD G
+    G$g_KANAST$0_0$0                                            =   0000FCAC G
+    G$g_KANJTABLE$0_0$0                                         =   0000F30F G
+    G$g_KEYBUF$0_0$0                                            =   0000FBF0 G
+    G$g_LINL32$0_0$0                                            =   0000F3AF G
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 27
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    G$g_LINL40$0_0$0                                            =   0000F3AE G
+    G$g_LINLEN$0_0$0                                            =   0000F3B0 G
+    G$g_LINTTB$0_0$0                                            =   0000FBB2 G
+    G$g_LINWRK$0_0$0                                            =   0000FC18 G
+    G$g_LOGOPR$0_0$0                                            =   0000FB02 G
+    G$g_LOW$0_0$0                                               =   0000F406 G
+    G$g_LOWLIM$0_0$0                                            =   0000FCA4 G
+    G$g_LSTCOM$0_0$0                                            =   0000FB1E G
+    G$g_LSTMOD$0_0$0                                            =   0000FB1F G
+    G$g_MASTER$0_0$0                                            =   0000F348 G
+    G$g_MAXUPD$0_0$0                                            =   0000F3EC G
+    G$g_MCLLEN$0_0$0                                            =   0000FB3B G
+    G$g_MCLPTR$0_0$0                                            =   0000FB3C G
+    G$g_MEXBIh$0_0$0                                            =   0000FB07 G
+    G$g_MINROM$0_0$0                                            =   0000FFF7 G
+    G$g_MINUPD$0_0$0                                            =   0000F3EF G
+    G$g_MLTATR$0_0$0                                            =   0000F3D7 G
+    G$g_MLTCGP$0_0$0                                            =   0000F3D5 G
+    G$g_MLTCOL$0_0$0                                            =   0000F3D3 G
+    G$g_MLTNAM$0_0$0                                            =   0000F3D1 G
+    G$g_MLTPAT$0_0$0                                            =   0000F3D9 G
+    G$g_MNROM$0_0$0                                             =   0000FCC1 G
+    G$g_MODE$0_0$0                                              =   0000FAFC G
+    G$g_MSXAudio_DataPort$0_0$0                                 =   000000C1 G
+    G$g_MSXAudio_DataPort2$0_0$0                                =   000000C3 G
+    G$g_MSXAudio_IndexPort$0_0$0                                =   000000C0 G
+    G$g_MSXAudio_IndexPort2$0_0$0                               =   000000C2 G
+    G$g_MSXMID$0_0$0                                            =   0000002E G
+    G$g_MSXMusic_DataPort$0_0$0                                 =   0000007D G
+    G$g_MSXMusic_IndexPort$0_0$0                                =   0000007C G
+    G$g_MSXVER$0_0$0                                            =   0000002D G
+    G$g_MUSICF$0_0$0                                            =   0000FB3F G
+    G$g_NEWKEY$0_0$0                                            =   0000FBE5 G
+    G$g_NORUSE$0_0$0                                            =   0000FAFD G
+    G$g_OLDINT$0_0$0                                            =   0000FB0C G
+    G$g_OLDKEY$0_0$0                                            =   0000FBDA G
+    G$g_OLDSCR$0_0$0                                            =   0000FCB0 G
+    G$g_OLDSTT$0_0$0                                            =   0000FB0C G
+    G$g_ONGSBF$0_0$0                                            =   0000FBD8 G
+    G$g_PADX$0_0$0                                              =   0000FC9D G
+    G$g_PADY$0_0$0                                              =   0000FC9C G
+    G$g_PATWRK$0_0$0                                            =   0000FC40 G
+    G$g_PLYCNT$0_0$0                                            =   0000FB40 G
+    G$g_PROCNM$0_0$0                                            =   0000FD89 G
+    G$g_PRSCNT$0_0$0                                            =   0000FB35 G
+    G$g_PSG_DataPort$0_0$0                                      =   000000A1 G
+    G$g_PSG_Ext_DataPort$0_0$0                                  =   00000011 G
+    G$g_PSG_Ext_RegPort$0_0$0                                   =   00000010 G
+    G$g_PSG_Ext_StatPort$0_0$0                                  =   00000012 G
+    G$g_PSG_RegPort$0_0$0                                       =   000000A0 G
+    G$g_PSG_StatPort$0_0$0                                      =   000000A2 G
+    G$g_PUTPNT$0_0$0                                            =   0000F3F8 G
+    G$g_PortAccessKeyboard$0_0$0                                =   000000AA G
+    G$g_PortControl$0_0$0                                       =   000000AB G
+    G$g_PortPrimarySlot$0_0$0                                   =   000000A8 G
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 28
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    G$g_PortReadKeyboard$0_0$0                                  =   000000A9 G
+    G$g_QUEBAK$0_0$0                                            =   0000F971 G
+    G$g_QUETAB$0_0$0                                            =   0000F959 G
+    G$g_QUEUEN$0_0$0                                            =   0000FB3E G
+    G$g_QUEUES$0_0$0                                            =   0000F3F3 G
+    G$g_RAMAD0$0_0$0                                            =   0000F341 G
+    G$g_RAMAD1$0_0$0                                            =   0000F342 G
+    G$g_RAMAD2$0_0$0                                            =   0000F343 G
+    G$g_RAMAD3$0_0$0                                            =   0000F344 G
+    G$g_RDPRIM$0_0$0                                            =   0000F380 G
+    G$g_REPCNT$0_0$0                                            =   0000F3F7 G
+    G$g_RG08SAV$0_0$0                                           =   0000FFE7 G
+    G$g_RG09SAV$0_0$0                                           =   0000FFE8 G
+    G$g_RG0SAV$0_0$0                                            =   0000F3DF G
+    G$g_RG10SAV$0_0$0                                           =   0000FFE9 G
+    G$g_RG11SAV$0_0$0                                           =   0000FFEA G
+    G$g_RG12SAV$0_0$0                                           =   0000FFEB G
+    G$g_RG13SAV$0_0$0                                           =   0000FFEC G
+    G$g_RG14SAV$0_0$0                                           =   0000FFED G
+    G$g_RG15SAV$0_0$0                                           =   0000FFEE G
+    G$g_RG16SAV$0_0$0                                           =   0000FFEF G
+    G$g_RG17SAV$0_0$0                                           =   0000FFF0 G
+    G$g_RG18SAV$0_0$0                                           =   0000FFF1 G
+    G$g_RG19SAV$0_0$0                                           =   0000FFF2 G
+    G$g_RG1SAV$0_0$0                                            =   0000F3E0 G
+    G$g_RG20SAV$0_0$0                                           =   0000FFF3 G
+    G$g_RG21SAV$0_0$0                                           =   0000FFF4 G
+    G$g_RG22SAV$0_0$0                                           =   0000FFF5 G
+    G$g_RG23SAV$0_0$0                                           =   0000FFF6 G
+    G$g_RG25SAV$0_0$0                                           =   0000FFFA G
+    G$g_RG26SAV$0_0$0                                           =   0000FFFB G
+    G$g_RG27SAV$0_0$0                                           =   0000FFFC G
+    G$g_RG2SAV$0_0$0                                            =   0000F3E1 G
+    G$g_RG3SAV$0_0$0                                            =   0000F3E2 G
+    G$g_RG4SAV$0_0$0                                            =   0000F3E3 G
+    G$g_RG5SAV$0_0$0                                            =   0000F3E4 G
+    G$g_RG6SAV$0_0$0                                            =   0000F3E5 G
+    G$g_RG7SAV$0_0$0                                            =   0000F3E6 G
+    G$g_ROMA$0_0$0                                              =   0000FAFA G
+    G$g_ROMVersion$0_0$0                                        =   0000002B G
+    G$g_RS2IQ$0_0$0                                             =   0000FAF5 G
+    G$g_RSFCB$0_0$0                                             =   0000FB04 G
+    G$g_RSIQLN$0_0$0                                            =   0000FB06 G
+    G$g_RSTMP$0_0$0                                             =   0000FB03 G
+    G$g_RTC_AddrPort$0_0$0                                      =   000000B4 G
+    G$g_RTC_DataPort$0_0$0                                      =   000000B5 G
+    G$g_RTYCNT$0_0$0                                            =   0000FC9A G
+    G$g_SAVSP$0_0$0                                             =   0000FB36 G
+    G$g_SAVVOL$0_0$0                                            =   0000FB39 G
+    G$g_SCNCNT$0_0$0                                            =   0000F3F6 G
+    G$g_SCRMOD$0_0$0                                            =   0000FCAF G
+    G$g_SLTATR$0_0$0                                            =   0000FCC9 G
+    G$g_SLTSL$0_0$0                                             =   0000FFFF G
+    G$g_SLTTBL$0_0$0                                            =   0000FCC5 G
+    G$g_SLTWRK$0_0$0                                            =   0000FD09 G
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 29
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    G$g_STATFL$0_0$0                                            =   0000F3E7 G
+    G$g_STRSRC$0_0$0                                            =   00000002 G
+    G$g_SUBRID$0_0$0                                            =   00000000 G
+    G$g_SVFFF8$0_0$0                                            =   0000FFF8 G
+    G$g_SVFFFD$0_0$0                                            =   0000FFFD G
+    G$g_T32ATR$0_0$0                                            =   0000F3C3 G
+    G$g_T32CGP$0_0$0                                            =   0000F3C1 G
+    G$g_T32COL$0_0$0                                            =   0000F3BF G
+    G$g_T32NAM$0_0$0                                            =   0000F3BD G
+    G$g_T32PAT$0_0$0                                            =   0000F3C5 G
+    G$g_TOCNT$0_0$0                                             =   0000FB03 G
+    G$g_TRGFLG$0_0$0                                            =   0000F3E8 G
+    G$g_TRPTBL$0_0$0                                            =   0000FC4C G
+    G$g_TXTATR$0_0$0                                            =   0000F3B9 G
+    G$g_TXTCGP$0_0$0                                            =   0000F3B7 G
+    G$g_TXTCOL$0_0$0                                            =   0000F3B5 G
+    G$g_TXTNAM$0_0$0                                            =   0000F3B3 G
+    G$g_TXTPAT$0_0$0                                            =   0000F3BB G
+    G$g_USRTAB$0_0$0                                            =   0000F39A G
+    G$g_VCBA$0_0$0                                              =   0000FB41 G
+    G$g_VCBB$0_0$0                                              =   0000FB66 G
+    G$g_VCBC$0_0$0                                              =   0000FB8B G
+    G$g_VDP_AddrPort$0_0$0                                      =   00000099 G
+    G$g_VDP_DR$0_0$0                                            =   00000006 G
+    G$g_VDP_DW$0_0$0                                            =   00000007 G
+    G$g_VDP_DataPort$0_0$0                                      =   00000098 G
+    G$g_VDP_RegPort$0_0$0                                       =   00000099 G
+    G$g_VDP_StatPort$0_0$0                                      =   00000099 G
+    G$g_VOICAQ$0_0$0                                            =   0000F975 G
+    G$g_VOICBQ$0_0$0                                            =   0000F9F5 G
+    G$g_VOICCQ$0_0$0                                            =   0000FA75 G
+    G$g_VOICEN$0_0$0                                            =   0000FB38 G
+    G$g_WINWID$0_0$0                                            =   0000FCA5 G
+    G$g_WRPRIM$0_0$0                                            =   0000F385 G
+    G$g_XSAVE$0_0$0                                             =   0000FAFE G
+    G$g_YSAVE$0_0$0                                             =   0000FB00 G
+  0 XG$CheckClick$0$0                                           =   00000018 GR
+  0 XG$CheckDoubleClick$0$0                                     =   00000078 GR
+  0 XG$CheckDoubleClickHold$0$0                                 =   00000092 GR
+  0 XG$CheckHold$0$0                                            =   0000005E GR
+  0 XG$CheckRelease$0$0                                         =   00000044 GR
+  0 XG$IPM_GetEventName$0$0                                     =   00000886 GR
+  0 XG$IPM_GetStickDirection$0$0                                =   00000850 GR
+  0 XG$IPM_Initialize$0$0                                       =   00000139 GR
+  0 XG$IPM_Update$0$0                                           =   0000079A GR
+  0 _CheckClick                                                     00000000 GR
+  0 _CheckDoubleClick                                               0000005F GR
+  0 _CheckDoubleClickHold                                           00000079 GR
+  0 _CheckHold                                                      00000045 GR
+  0 _CheckRelease                                                   0000002B GR
+  0 _IPM_GetEventName                                               00000851 GR
+  0 _IPM_GetStickDirection                                          000007F7 GR
+  0 _IPM_Initialize                                                 00000093 GR
+  0 _IPM_RegisterEvent                                              0000079B GR
+  0 _IPM_Update                                                     0000013A GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 30
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    _Joystick_Read                                                  ******** GX
+    _Keyboard_IsKeyPressed                                          ******** GX
+    _Mem_Copy                                                       ******** GX
+    ___sdcc_call_iy                                                 ******** GX
+  0 ___str_0                                                        00000887 R
+  0 ___str_1                                                        0000088C R
+  0 ___str_2                                                        00000891 R
+  0 ___str_3                                                        00000896 R
+  0 ___str_4                                                        0000089B R
+  0 ___str_5                                                        000008A0 R
+    _g_ACPAGE                                                   =   0000FAF6 G
+    _g_ASPCT1                                                   =   0000F40B G
+    _g_ASPCT2                                                   =   0000F40D G
+    _g_ATRBYT                                                   =   0000F3F2 G
+    _g_AVCSAV                                                   =   0000FAF7 G
+    _g_BAKCLR                                                   =   0000F3EA G
+    _g_BASROM                                                   =   0000FBB1 G
+    _g_BASRVN                                                   =   0000002B G
+    _g_BDOS                                                     =   0000F37D G
+    _g_BDRCLR                                                   =   0000F3EB G
+    _g_BOTTOM                                                   =   0000FC48 G
+    _g_BRDATR                                                   =   0000FCB2 G
+    _g_BREAKV                                                   =   0000F325 G
+    _g_CAPST                                                    =   0000FCAB G
+    _g_CASPRV                                                   =   0000FCB1 G
+    _g_CGTABL                                                   =   00000004 G
+    _g_CHAR_16                                                  =   00000034 G
+    _g_CHRCNT                                                   =   0000FAF9 G
+    _g_CLIKFL                                                   =   0000FBD9 G
+    _g_CLIKSW                                                   =   0000F3DB G
+    _g_CLMLST                                                   =   0000F3B2 G
+    _g_CLOC                                                     =   0000F92A G
+    _g_CLPRIM                                                   =   0000F38C G
+    _g_CMASK                                                    =   0000F92C G
+    _g_CNSDFG                                                   =   0000F3DE G
+    _g_CODSAV                                                   =   0000FBCC G
+    _g_COMMSK                                                   =   0000FB1D G
+    _g_CRTCNT                                                   =   0000F3B1 G
+    _g_CS120                                                    =   0000F3FC G
+    _g_CS240                                                    =   0000F401 G
+    _g_CSRSW                                                    =   0000FCA9 G
+    _g_CSRX                                                     =   0000F3DD G
+    _g_CSRY                                                     =   0000F3DC G
+    _g_CSTYLE                                                   =   0000FCAA G
+    _g_DATCNT                                                   =   0000FB17 G
+    _g_DEVNUM                                                   =   0000FB16 G
+    _g_DISKVE                                                   =   0000F323 G
+    _g_DPPAGE                                                   =   0000FAF5 G
+    _g_DRWANG                                                   =   0000FCBD G
+    _g_DRWFLG                                                   =   0000FCBB G
+    _g_DRWSCL                                                   =   0000FCBC G
+  0 _g_DefaultConfig                                                00000019 GR
+    _g_ENSTOP                                                   =   0000FBB0 G
+    _g_ERRORS                                                   =   0000FB1A G
+    _g_ESCCNT                                                   =   0000FCA7 G
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 31
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    _g_ESTBLS                                                   =   0000FB1C G
+    _g_EXBRSA                                                   =   0000FAF8 G
+    _g_EXPTBL                                                   =   0000FCC1 G
+    _g_FLAGS                                                    =   0000FB1B G
+    _g_FLBMEM                                                   =   0000FCAE G
+    _g_FNKFLG                                                   =   0000FBCE G
+    _g_FNKSTR                                                   =   0000F87F G
+    _g_FNKSWI                                                   =   0000FBCD G
+    _g_FORCLR                                                   =   0000F3E9 G
+    _g_FRCNEW                                                   =   0000F3F5 G
+    _g_FSTPOS                                                   =   0000FBCA G
+    _g_GETPNT                                                   =   0000F3FA G
+    _g_GRPACX                                                   =   0000FCB7 G
+    _g_GRPACY                                                   =   0000FCB9 G
+    _g_GRPATR                                                   =   0000F3CD G
+    _g_GRPCGP                                                   =   0000F3CB G
+    _g_GRPCOL                                                   =   0000F3C9 G
+    _g_GRPHED                                                   =   0000FCA6 G
+    _g_GRPNAM                                                   =   0000F3C7 G
+    _g_GRPPAT                                                   =   0000F3CF G
+    _g_GXPOS                                                    =   0000FCB3 G
+    _g_GYPOS                                                    =   0000FCB5 G
+    _g_HEADER                                                   =   0000F40A G
+    _g_HIGH                                                     =   0000F408 G
+    _g_HIMEM                                                    =   0000FC4A G
+    _g_INSFLG                                                   =   0000FCA8 G
+    _g_INTCNT                                                   =   0000FCA2 G
+    _g_INTFLG                                                   =   0000FC9B G
+    _g_INTVAL                                                   =   0000FCA0 G
+  1 _g_IPM                                                          00000000 GR
+    _g_JIFFY                                                    =   0000FC9E G
+    _g_KANAMD                                                   =   0000FCAD G
+    _g_KANAST                                                   =   0000FCAC G
+    _g_KANJTABLE                                                =   0000F30F G
+    _g_KEYBUF                                                   =   0000FBF0 G
+    _g_LINL32                                                   =   0000F3AF G
+    _g_LINL40                                                   =   0000F3AE G
+    _g_LINLEN                                                   =   0000F3B0 G
+    _g_LINTTB                                                   =   0000FBB2 G
+    _g_LINWRK                                                   =   0000FC18 G
+    _g_LOGOPR                                                   =   0000FB02 G
+    _g_LOW                                                      =   0000F406 G
+    _g_LOWLIM                                                   =   0000FCA4 G
+    _g_LSTCOM                                                   =   0000FB1E G
+    _g_LSTMOD                                                   =   0000FB1F G
+    _g_MASTER                                                   =   0000F348 G
+    _g_MAXUPD                                                   =   0000F3EC G
+    _g_MCLLEN                                                   =   0000FB3B G
+    _g_MCLPTR                                                   =   0000FB3C G
+    _g_MEXBIh                                                   =   0000FB07 G
+    _g_MINROM                                                   =   0000FFF7 G
+    _g_MINUPD                                                   =   0000F3EF G
+    _g_MLTATR                                                   =   0000F3D7 G
+    _g_MLTCGP                                                   =   0000F3D5 G
+    _g_MLTCOL                                                   =   0000F3D3 G
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 32
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    _g_MLTNAM                                                   =   0000F3D1 G
+    _g_MLTPAT                                                   =   0000F3D9 G
+    _g_MNROM                                                    =   0000FCC1 G
+    _g_MODE                                                     =   0000FAFC G
+    _g_MSXAudio_DataPort                                        =   000000C1 
+    _g_MSXAudio_DataPort2                                       =   000000C3 
+    _g_MSXAudio_IndexPort                                       =   000000C0 
+    _g_MSXAudio_IndexPort2                                      =   000000C2 
+    _g_MSXMID                                                   =   0000002E G
+    _g_MSXMusic_DataPort                                        =   0000007D 
+    _g_MSXMusic_IndexPort                                       =   0000007C 
+    _g_MSXVER                                                   =   0000002D G
+    _g_MUSICF                                                   =   0000FB3F G
+    _g_NEWKEY                                                   =   0000FBE5 G
+    _g_NORUSE                                                   =   0000FAFD G
+    _g_OLDINT                                                   =   0000FB0C G
+    _g_OLDKEY                                                   =   0000FBDA G
+    _g_OLDSCR                                                   =   0000FCB0 G
+    _g_OLDSTT                                                   =   0000FB0C G
+    _g_ONGSBF                                                   =   0000FBD8 G
+    _g_PADX                                                     =   0000FC9D G
+    _g_PADY                                                     =   0000FC9C G
+    _g_PATWRK                                                   =   0000FC40 G
+    _g_PLYCNT                                                   =   0000FB40 G
+    _g_PROCNM                                                   =   0000FD89 G
+    _g_PRSCNT                                                   =   0000FB35 G
+    _g_PSG_DataPort                                             =   000000A1 
+    _g_PSG_Ext_DataPort                                         =   00000011 
+    _g_PSG_Ext_RegPort                                          =   00000010 
+    _g_PSG_Ext_StatPort                                         =   00000012 
+    _g_PSG_RegPort                                              =   000000A0 
+    _g_PSG_StatPort                                             =   000000A2 
+    _g_PUTPNT                                                   =   0000F3F8 G
+    _g_PortAccessKeyboard                                       =   000000AA 
+    _g_PortControl                                              =   000000AB 
+    _g_PortPrimarySlot                                          =   000000A8 
+    _g_PortReadKeyboard                                         =   000000A9 
+    _g_QUEBAK                                                   =   0000F971 G
+    _g_QUETAB                                                   =   0000F959 G
+    _g_QUEUEN                                                   =   0000FB3E G
+    _g_QUEUES                                                   =   0000F3F3 G
+    _g_RAMAD0                                                   =   0000F341 G
+    _g_RAMAD1                                                   =   0000F342 G
+    _g_RAMAD2                                                   =   0000F343 G
+    _g_RAMAD3                                                   =   0000F344 G
+    _g_RDPRIM                                                   =   0000F380 G
+    _g_REPCNT                                                   =   0000F3F7 G
+    _g_RG08SAV                                                  =   0000FFE7 G
+    _g_RG09SAV                                                  =   0000FFE8 G
+    _g_RG0SAV                                                   =   0000F3DF G
+    _g_RG10SAV                                                  =   0000FFE9 G
+    _g_RG11SAV                                                  =   0000FFEA G
+    _g_RG12SAV                                                  =   0000FFEB G
+    _g_RG13SAV                                                  =   0000FFEC G
+    _g_RG14SAV                                                  =   0000FFED G
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 33
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    _g_RG15SAV                                                  =   0000FFEE G
+    _g_RG16SAV                                                  =   0000FFEF G
+    _g_RG17SAV                                                  =   0000FFF0 G
+    _g_RG18SAV                                                  =   0000FFF1 G
+    _g_RG19SAV                                                  =   0000FFF2 G
+    _g_RG1SAV                                                   =   0000F3E0 G
+    _g_RG20SAV                                                  =   0000FFF3 G
+    _g_RG21SAV                                                  =   0000FFF4 G
+    _g_RG22SAV                                                  =   0000FFF5 G
+    _g_RG23SAV                                                  =   0000FFF6 G
+    _g_RG25SAV                                                  =   0000FFFA G
+    _g_RG26SAV                                                  =   0000FFFB G
+    _g_RG27SAV                                                  =   0000FFFC G
+    _g_RG2SAV                                                   =   0000F3E1 G
+    _g_RG3SAV                                                   =   0000F3E2 G
+    _g_RG4SAV                                                   =   0000F3E3 G
+    _g_RG5SAV                                                   =   0000F3E4 G
+    _g_RG6SAV                                                   =   0000F3E5 G
+    _g_RG7SAV                                                   =   0000F3E6 G
+    _g_ROMA                                                     =   0000FAFA G
+    _g_ROMVersion                                               =   0000002B G
+    _g_RS2IQ                                                    =   0000FAF5 G
+    _g_RSFCB                                                    =   0000FB04 G
+    _g_RSIQLN                                                   =   0000FB06 G
+    _g_RSTMP                                                    =   0000FB03 G
+    _g_RTC_AddrPort                                             =   000000B4 
+    _g_RTC_DataPort                                             =   000000B5 
+    _g_RTYCNT                                                   =   0000FC9A G
+    _g_SAVSP                                                    =   0000FB36 G
+    _g_SAVVOL                                                   =   0000FB39 G
+    _g_SCNCNT                                                   =   0000F3F6 G
+    _g_SCRMOD                                                   =   0000FCAF G
+    _g_SLTATR                                                   =   0000FCC9 G
+    _g_SLTSL                                                    =   0000FFFF G
+    _g_SLTTBL                                                   =   0000FCC5 G
+    _g_SLTWRK                                                   =   0000FD09 G
+    _g_STATFL                                                   =   0000F3E7 G
+    _g_STRSRC                                                   =   00000002 G
+    _g_SUBRID                                                   =   00000000 G
+    _g_SVFFF8                                                   =   0000FFF8 G
+    _g_SVFFFD                                                   =   0000FFFD G
+    _g_T32ATR                                                   =   0000F3C3 G
+    _g_T32CGP                                                   =   0000F3C1 G
+    _g_T32COL                                                   =   0000F3BF G
+    _g_T32NAM                                                   =   0000F3BD G
+    _g_T32PAT                                                   =   0000F3C5 G
+    _g_TOCNT                                                    =   0000FB03 G
+    _g_TRGFLG                                                   =   0000F3E8 G
+    _g_TRPTBL                                                   =   0000FC4C G
+    _g_TXTATR                                                   =   0000F3B9 G
+    _g_TXTCGP                                                   =   0000F3B7 G
+    _g_TXTCOL                                                   =   0000F3B5 G
+    _g_TXTNAM                                                   =   0000F3B3 G
+    _g_TXTPAT                                                   =   0000F3BB G
+    _g_USRTAB                                                   =   0000F39A G
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 34
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    _g_VCBA                                                     =   0000FB41 G
+    _g_VCBB                                                     =   0000FB66 G
+    _g_VCBC                                                     =   0000FB8B G
+    _g_VDP_AddrPort                                             =   00000099 
+    _g_VDP_DR                                                   =   00000006 G
+    _g_VDP_DW                                                   =   00000007 G
+    _g_VDP_DataPort                                             =   00000098 
+    _g_VDP_RegPort                                              =   00000099 
+    _g_VDP_StatPort                                             =   00000099 
+    _g_VOICAQ                                                   =   0000F975 G
+    _g_VOICBQ                                                   =   0000F9F5 G
+    _g_VOICCQ                                                   =   0000FA75 G
+    _g_VOICEN                                                   =   0000FB38 G
+    _g_WINWID                                                   =   0000FCA5 G
+    _g_WRPRIM                                                   =   0000F385 G
+    _g_XSAVE                                                    =   0000FAFE G
+    _g_YSAVE                                                    =   0000FB00 G
+
+
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 35
+Hexadecimal [32-Bits]
+
+Area Table
+
+   0 _CODE                                      size      8A4   flags    0
+   1 _DATA                                      size       8D   flags    0
+   2 _INITIALIZED                               size        0   flags    0
+   3 _DABS                                      size        0   flags    8
+   4 _HOME                                      size        0   flags    0
+   5 _GSINIT                                    size        0   flags    0
+   6 _GSFINAL                                   size        0   flags    0
+   7 _INITIALIZER                               size        0   flags    0
+   8 _CABS                                      size        0   flags    8
+

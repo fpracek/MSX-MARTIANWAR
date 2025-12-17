@@ -1,0 +1,744 @@
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 1
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    .__.$$$.                                                    =   00002710 L
+    .__.ABS.                                                    =   00000000 G
+    .__.CPU.                                                    =   00000000 L
+    .__.H$L.                                                    =   00000000 L
+  0 A$pletter$362                                                   00000000 GR
+  0 A$pletter$363                                                   00000002 GR
+  0 A$pletter$364                                                   00000005 GR
+  0 A$pletter$365                                                   00000007 GR
+  0 A$pletter$367                                                   00000008 GR
+  0 A$pletter$368                                                   00000009 GR
+  0 A$pletter$369                                                   0000000A GR
+  0 A$pletter$370                                                   0000000B GR
+  0 A$pletter$371                                                   0000000E GR
+  0 A$pletter$372                                                   0000000F GR
+  0 A$pletter$373                                                   00000010 GR
+  0 A$pletter$374                                                   00000012 GR
+  0 A$pletter$375                                                   00000013 GR
+  0 A$pletter$376                                                   00000015 GR
+  0 A$pletter$377                                                   00000016 GR
+  0 A$pletter$378                                                   00000018 GR
+  0 A$pletter$379                                                   0000001A GR
+  0 A$pletter$380                                                   0000001D GR
+  0 A$pletter$381                                                   0000001E GR
+  0 A$pletter$383                                                   00000021 GR
+  0 A$pletter$384                                                   00000022 GR
+  0 A$pletter$386                                                   00000025 GR
+  0 A$pletter$387                                                   00000027 GR
+  0 A$pletter$388                                                   00000028 GR
+  0 A$pletter$390                                                   0000002C GR
+  0 A$pletter$392                                                   0000002E GR
+  0 A$pletter$393                                                   0000002F GR
+  0 A$pletter$394                                                   00000032 GR
+  0 A$pletter$395                                                   00000034 GR
+  0 A$pletter$396                                                   00000035 GR
+  0 A$pletter$397                                                   00000036 GR
+  0 A$pletter$399                                                   00000037 GR
+  0 A$pletter$400                                                   00000038 GR
+  0 A$pletter$401                                                   0000003B GR
+  0 A$pletter$403                                                   0000003D GR
+  0 A$pletter$404                                                   0000003E GR
+  0 A$pletter$405                                                   00000041 GR
+  0 A$pletter$406                                                   00000043 GR
+  0 A$pletter$407                                                   00000044 GR
+  0 A$pletter$408                                                   00000045 GR
+  0 A$pletter$409                                                   00000048 GR
+  0 A$pletter$410                                                   0000004A GR
+  0 A$pletter$411                                                   0000004B GR
+  0 A$pletter$412                                                   0000004E GR
+  0 A$pletter$413                                                   00000050 GR
+  0 A$pletter$414                                                   00000051 GR
+  0 A$pletter$415                                                   00000052 GR
+  0 A$pletter$416                                                   00000055 GR
+  0 A$pletter$418                                                   00000058 GR
+  0 A$pletter$419                                                   00000059 GR
+  0 A$pletter$420                                                   0000005A GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 2
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$pletter$421                                                   0000005B GR
+  0 A$pletter$422                                                   0000005C GR
+  0 A$pletter$423                                                   0000005E GR
+  0 A$pletter$424                                                   00000060 GR
+  0 A$pletter$425                                                   00000063 GR
+  0 A$pletter$427                                                   00000065 GR
+  0 A$pletter$428                                                   00000066 GR
+  0 A$pletter$429                                                   00000069 GR
+  0 A$pletter$431                                                   0000006B GR
+  0 A$pletter$432                                                   0000006C GR
+  0 A$pletter$433                                                   0000006F GR
+  0 A$pletter$435                                                   00000071 GR
+  0 A$pletter$436                                                   00000072 GR
+  0 A$pletter$437                                                   00000075 GR
+  0 A$pletter$439                                                   00000077 GR
+  0 A$pletter$440                                                   00000078 GR
+  0 A$pletter$441                                                   0000007B GR
+  0 A$pletter$443                                                   0000007D GR
+  0 A$pletter$444                                                   0000007E GR
+  0 A$pletter$445                                                   00000081 GR
+  0 A$pletter$446                                                   00000083 GR
+  0 A$pletter$447                                                   00000084 GR
+  0 A$pletter$448                                                   00000087 GR
+  0 A$pletter$449                                                   00000089 GR
+  0 A$pletter$450                                                   0000008A GR
+  0 A$pletter$451                                                   0000008B GR
+  0 A$pletter$453                                                   0000008D GR
+  0 A$pletter$454                                                   0000008E GR
+  0 A$pletter$455                                                   0000008F GR
+  0 A$pletter$456                                                   00000090 GR
+  0 A$pletter$457                                                   00000091 GR
+  0 A$pletter$458                                                   00000092 GR
+  0 A$pletter$459                                                   00000093 GR
+  0 A$pletter$460                                                   00000094 GR
+  0 A$pletter$461                                                   00000096 GR
+  0 A$pletter$462                                                   00000097 GR
+  0 A$pletter$463                                                   00000099 GR
+  0 A$pletter$464                                                   0000009A GR
+  0 A$pletter$466                                                   0000009C GR
+  0 A$pletter$467                                                   0000009D GR
+  0 A$pletter$468                                                   0000009E GR
+  0 A$pletter$469                                                   0000009F GR
+  0 A$pletter$471                                                   000000A0 GR
+  0 A$pletter$472                                                   000000A1 GR
+  0 A$pletter$473                                                   000000A2 GR
+  0 A$pletter$474                                                   000000A3 GR
+  0 A$pletter$475                                                   000000A4 GR
+  0 A$pletter$476                                                   000000A5 GR
+  0 A$pletter$499                                                   000000B2 GR
+  0 A$pletter$500                                                   000000B4 GR
+  0 A$pletter$501                                                   000000B5 GR
+  0 A$pletter$502                                                   000000B7 GR
+  0 A$pletter$503                                                   000000B8 GR
+  0 A$pletter$504                                                   000000BA GR
+  0 A$pletter$505                                                   000000BC GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 3
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$pletter$506                                                   000000BD GR
+  0 A$pletter$507                                                   000000BE GR
+  0 A$pletter$508                                                   000000BF GR
+  0 A$pletter$509                                                   000000C2 GR
+  0 A$pletter$510                                                   000000C3 GR
+  0 A$pletter$511                                                   000000C4 GR
+  0 A$pletter$512                                                   000000C6 GR
+  0 A$pletter$513                                                   000000C7 GR
+  0 A$pletter$514                                                   000000C9 GR
+  0 A$pletter$515                                                   000000CA GR
+  0 A$pletter$516                                                   000000CC GR
+  0 A$pletter$517                                                   000000CE GR
+  0 A$pletter$518                                                   000000D1 GR
+  0 A$pletter$519                                                   000000D2 GR
+  0 A$pletter$521                                                   000000D5 GR
+  0 A$pletter$522                                                   000000D6 GR
+  0 A$pletter$524                                                   000000D9 GR
+  0 A$pletter$525                                                   000000DB GR
+  0 A$pletter$526                                                   000000DC GR
+  0 A$pletter$528                                                   000000E0 GR
+  0 A$pletter$529                                                   000000E2 GR
+  0 A$pletter$530                                                   000000E4 GR
+  0 A$pletter$532                                                   000000E5 GR
+  0 A$pletter$533                                                   000000E6 GR
+  0 A$pletter$534                                                   000000E9 GR
+  0 A$pletter$535                                                   000000EB GR
+  0 A$pletter$536                                                   000000EC GR
+  0 A$pletter$537                                                   000000ED GR
+  0 A$pletter$539                                                   000000EE GR
+  0 A$pletter$540                                                   000000EF GR
+  0 A$pletter$541                                                   000000F2 GR
+  0 A$pletter$543                                                   000000F4 GR
+  0 A$pletter$544                                                   000000F5 GR
+  0 A$pletter$545                                                   000000F8 GR
+  0 A$pletter$546                                                   000000FA GR
+  0 A$pletter$547                                                   000000FB GR
+  0 A$pletter$548                                                   000000FC GR
+  0 A$pletter$549                                                   000000FF GR
+  0 A$pletter$550                                                   00000101 GR
+  0 A$pletter$551                                                   00000102 GR
+  0 A$pletter$552                                                   00000105 GR
+  0 A$pletter$553                                                   00000107 GR
+  0 A$pletter$554                                                   0000010A GR
+  0 A$pletter$555                                                   0000010B GR
+  0 A$pletter$556                                                   0000010E GR
+  0 A$pletter$558                                                   00000111 GR
+  0 A$pletter$559                                                   00000112 GR
+  0 A$pletter$560                                                   00000113 GR
+  0 A$pletter$561                                                   00000114 GR
+  0 A$pletter$562                                                   00000115 GR
+  0 A$pletter$563                                                   00000117 GR
+  0 A$pletter$564                                                   00000119 GR
+  0 A$pletter$565                                                   0000011C GR
+  0 A$pletter$567                                                   0000011E GR
+  0 A$pletter$568                                                   0000011F GR
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 4
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 A$pletter$569                                                   00000122 GR
+  0 A$pletter$571                                                   00000124 GR
+  0 A$pletter$572                                                   00000125 GR
+  0 A$pletter$573                                                   00000128 GR
+  0 A$pletter$575                                                   0000012A GR
+  0 A$pletter$576                                                   0000012B GR
+  0 A$pletter$577                                                   0000012E GR
+  0 A$pletter$579                                                   00000130 GR
+  0 A$pletter$580                                                   00000131 GR
+  0 A$pletter$581                                                   00000134 GR
+  0 A$pletter$583                                                   00000136 GR
+  0 A$pletter$584                                                   00000137 GR
+  0 A$pletter$585                                                   0000013A GR
+  0 A$pletter$587                                                   0000013C GR
+  0 A$pletter$588                                                   0000013D GR
+  0 A$pletter$589                                                   00000140 GR
+  0 A$pletter$590                                                   00000142 GR
+  0 A$pletter$591                                                   00000143 GR
+  0 A$pletter$592                                                   00000146 GR
+  0 A$pletter$593                                                   00000148 GR
+  0 A$pletter$594                                                   00000149 GR
+  0 A$pletter$595                                                   0000014A GR
+  0 A$pletter$597                                                   0000014C GR
+  0 A$pletter$598                                                   0000014D GR
+  0 A$pletter$599                                                   0000014E GR
+  0 A$pletter$600                                                   0000014F GR
+  0 A$pletter$601                                                   00000150 GR
+  0 A$pletter$602                                                   00000151 GR
+  0 A$pletter$603                                                   00000152 GR
+  0 A$pletter$604                                                   00000153 GR
+  0 A$pletter$605                                                   00000155 GR
+  0 A$pletter$606                                                   00000156 GR
+  0 A$pletter$608                                                   00000157 GR
+  0 A$pletter$687                                                   00000158 GR
+  0 A$pletter$688                                                   0000017A GR
+  0 A$pletter$689                                                   0000017B GR
+  0 A$pletter$690                                                   0000017D GR
+  0 A$pletter$691                                                   00000180 GR
+  0 A$pletter$692                                                   00000181 GR
+  0 A$pletter$693                                                   00000182 GR
+  0 A$pletter$695                                                   00000184 GR
+  0 A$pletter$696                                                   00000186 GR
+  0 A$pletter$697                                                   00000187 GR
+  0 A$pletter$713                                                   00000196 GR
+  0 C$pletter.c$101$0_0$90                                      =   00000000 GR
+  0 C$pletter.c$246$1_0$90                                      =   00000000 GR
+  0 C$pletter.c$247$1_0$90                                      =   000000B2 GR
+  0 C$pletter.c$252$1_0$92                                      =   000000B2 GR
+  0 C$pletter.c$514$1_0$92                                      =   000000B2 GR
+  0 C$pletter.c$515$1_0$92                                      =   00000196 GR
+  0 G$Pletter_UnpackToRAM$0$0                                   =   00000000 GR
+  0 G$Pletter_UnpackToVRAM$0$0                                  =   000000B2 GR
+    G$g_ACPAGE$0_0$0                                            =   0000FAF6 G
+    G$g_ASPCT1$0_0$0                                            =   0000F40B G
+    G$g_ASPCT2$0_0$0                                            =   0000F40D G
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 5
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    G$g_ATRBYT$0_0$0                                            =   0000F3F2 G
+    G$g_AVCSAV$0_0$0                                            =   0000FAF7 G
+    G$g_BAKCLR$0_0$0                                            =   0000F3EA G
+    G$g_BASROM$0_0$0                                            =   0000FBB1 G
+    G$g_BDRCLR$0_0$0                                            =   0000F3EB G
+    G$g_BOTTOM$0_0$0                                            =   0000FC48 G
+    G$g_BRDATR$0_0$0                                            =   0000FCB2 G
+    G$g_CAPST$0_0$0                                             =   0000FCAB G
+    G$g_CASPRV$0_0$0                                            =   0000FCB1 G
+    G$g_CHRCNT$0_0$0                                            =   0000FAF9 G
+    G$g_CLIKFL$0_0$0                                            =   0000FBD9 G
+    G$g_CLIKSW$0_0$0                                            =   0000F3DB G
+    G$g_CLMLST$0_0$0                                            =   0000F3B2 G
+    G$g_CLOC$0_0$0                                              =   0000F92A G
+    G$g_CLPRIM$0_0$0                                            =   0000F38C G
+    G$g_CMASK$0_0$0                                             =   0000F92C G
+    G$g_CNSDFG$0_0$0                                            =   0000F3DE G
+    G$g_CODSAV$0_0$0                                            =   0000FBCC G
+    G$g_COMMSK$0_0$0                                            =   0000FB1D G
+    G$g_CRTCNT$0_0$0                                            =   0000F3B1 G
+    G$g_CS120$0_0$0                                             =   0000F3FC G
+    G$g_CS240$0_0$0                                             =   0000F401 G
+    G$g_CSRSW$0_0$0                                             =   0000FCA9 G
+    G$g_CSRX$0_0$0                                              =   0000F3DD G
+    G$g_CSRY$0_0$0                                              =   0000F3DC G
+    G$g_CSTYLE$0_0$0                                            =   0000FCAA G
+    G$g_DATCNT$0_0$0                                            =   0000FB17 G
+    G$g_DEVNUM$0_0$0                                            =   0000FB16 G
+    G$g_DPPAGE$0_0$0                                            =   0000FAF5 G
+    G$g_DRWANG$0_0$0                                            =   0000FCBD G
+    G$g_DRWFLG$0_0$0                                            =   0000FCBB G
+    G$g_DRWSCL$0_0$0                                            =   0000FCBC G
+    G$g_ENSTOP$0_0$0                                            =   0000FBB0 G
+    G$g_ERRORS$0_0$0                                            =   0000FB1A G
+    G$g_ESCCNT$0_0$0                                            =   0000FCA7 G
+    G$g_ESTBLS$0_0$0                                            =   0000FB1C G
+    G$g_EXBRSA$0_0$0                                            =   0000FAF8 G
+    G$g_EXPTBL$0_0$0                                            =   0000FCC1 G
+    G$g_FLAGS$0_0$0                                             =   0000FB1B G
+    G$g_FLBMEM$0_0$0                                            =   0000FCAE G
+    G$g_FNKFLG$0_0$0                                            =   0000FBCE G
+    G$g_FNKSTR$0_0$0                                            =   0000F87F G
+    G$g_FNKSWI$0_0$0                                            =   0000FBCD G
+    G$g_FORCLR$0_0$0                                            =   0000F3E9 G
+    G$g_FRCNEW$0_0$0                                            =   0000F3F5 G
+    G$g_FSTPOS$0_0$0                                            =   0000FBCA G
+    G$g_GETPNT$0_0$0                                            =   0000F3FA G
+    G$g_GRPACX$0_0$0                                            =   0000FCB7 G
+    G$g_GRPACY$0_0$0                                            =   0000FCB9 G
+    G$g_GRPATR$0_0$0                                            =   0000F3CD G
+    G$g_GRPCGP$0_0$0                                            =   0000F3CB G
+    G$g_GRPCOL$0_0$0                                            =   0000F3C9 G
+    G$g_GRPHED$0_0$0                                            =   0000FCA6 G
+    G$g_GRPNAM$0_0$0                                            =   0000F3C7 G
+    G$g_GRPPAT$0_0$0                                            =   0000F3CF G
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 6
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    G$g_GXPOS$0_0$0                                             =   0000FCB3 G
+    G$g_GYPOS$0_0$0                                             =   0000FCB5 G
+    G$g_HEADER$0_0$0                                            =   0000F40A G
+    G$g_HIGH$0_0$0                                              =   0000F408 G
+    G$g_HIMEM$0_0$0                                             =   0000FC4A G
+    G$g_INSFLG$0_0$0                                            =   0000FCA8 G
+    G$g_INTCNT$0_0$0                                            =   0000FCA2 G
+    G$g_INTFLG$0_0$0                                            =   0000FC9B G
+    G$g_INTVAL$0_0$0                                            =   0000FCA0 G
+    G$g_JIFFY$0_0$0                                             =   0000FC9E G
+    G$g_KANAMD$0_0$0                                            =   0000FCAD G
+    G$g_KANAST$0_0$0                                            =   0000FCAC G
+    G$g_KEYBUF$0_0$0                                            =   0000FBF0 G
+    G$g_LINL32$0_0$0                                            =   0000F3AF G
+    G$g_LINL40$0_0$0                                            =   0000F3AE G
+    G$g_LINLEN$0_0$0                                            =   0000F3B0 G
+    G$g_LINTTB$0_0$0                                            =   0000FBB2 G
+    G$g_LINWRK$0_0$0                                            =   0000FC18 G
+    G$g_LOGOPR$0_0$0                                            =   0000FB02 G
+    G$g_LOW$0_0$0                                               =   0000F406 G
+    G$g_LOWLIM$0_0$0                                            =   0000FCA4 G
+    G$g_LSTCOM$0_0$0                                            =   0000FB1E G
+    G$g_LSTMOD$0_0$0                                            =   0000FB1F G
+    G$g_MAXUPD$0_0$0                                            =   0000F3EC G
+    G$g_MCLLEN$0_0$0                                            =   0000FB3B G
+    G$g_MCLPTR$0_0$0                                            =   0000FB3C G
+    G$g_MEXBIh$0_0$0                                            =   0000FB07 G
+    G$g_MINROM$0_0$0                                            =   0000FFF7 G
+    G$g_MINUPD$0_0$0                                            =   0000F3EF G
+    G$g_MLTATR$0_0$0                                            =   0000F3D7 G
+    G$g_MLTCGP$0_0$0                                            =   0000F3D5 G
+    G$g_MLTCOL$0_0$0                                            =   0000F3D3 G
+    G$g_MLTNAM$0_0$0                                            =   0000F3D1 G
+    G$g_MLTPAT$0_0$0                                            =   0000F3D9 G
+    G$g_MNROM$0_0$0                                             =   0000FCC1 G
+    G$g_MODE$0_0$0                                              =   0000FAFC G
+    G$g_MSXAudio_DataPort$0_0$0                                 =   000000C1 G
+    G$g_MSXAudio_DataPort2$0_0$0                                =   000000C3 G
+    G$g_MSXAudio_IndexPort$0_0$0                                =   000000C0 G
+    G$g_MSXAudio_IndexPort2$0_0$0                               =   000000C2 G
+    G$g_MSXMusic_DataPort$0_0$0                                 =   0000007D G
+    G$g_MSXMusic_IndexPort$0_0$0                                =   0000007C G
+    G$g_MUSICF$0_0$0                                            =   0000FB3F G
+    G$g_NEWKEY$0_0$0                                            =   0000FBE5 G
+    G$g_NORUSE$0_0$0                                            =   0000FAFD G
+    G$g_OLDINT$0_0$0                                            =   0000FB0C G
+    G$g_OLDKEY$0_0$0                                            =   0000FBDA G
+    G$g_OLDSCR$0_0$0                                            =   0000FCB0 G
+    G$g_OLDSTT$0_0$0                                            =   0000FB0C G
+    G$g_ONGSBF$0_0$0                                            =   0000FBD8 G
+    G$g_PADX$0_0$0                                              =   0000FC9D G
+    G$g_PADY$0_0$0                                              =   0000FC9C G
+    G$g_PATWRK$0_0$0                                            =   0000FC40 G
+    G$g_PLYCNT$0_0$0                                            =   0000FB40 G
+    G$g_PROCNM$0_0$0                                            =   0000FD89 G
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 7
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    G$g_PRSCNT$0_0$0                                            =   0000FB35 G
+    G$g_PSG_DataPort$0_0$0                                      =   000000A1 G
+    G$g_PSG_Ext_DataPort$0_0$0                                  =   00000011 G
+    G$g_PSG_Ext_RegPort$0_0$0                                   =   00000010 G
+    G$g_PSG_Ext_StatPort$0_0$0                                  =   00000012 G
+    G$g_PSG_RegPort$0_0$0                                       =   000000A0 G
+    G$g_PSG_StatPort$0_0$0                                      =   000000A2 G
+    G$g_PUTPNT$0_0$0                                            =   0000F3F8 G
+    G$g_PortAccessKeyboard$0_0$0                                =   000000AA G
+    G$g_PortControl$0_0$0                                       =   000000AB G
+    G$g_PortPrimarySlot$0_0$0                                   =   000000A8 G
+    G$g_PortReadKeyboard$0_0$0                                  =   000000A9 G
+    G$g_QUEBAK$0_0$0                                            =   0000F971 G
+    G$g_QUETAB$0_0$0                                            =   0000F959 G
+    G$g_QUEUEN$0_0$0                                            =   0000FB3E G
+    G$g_QUEUES$0_0$0                                            =   0000F3F3 G
+    G$g_RDPRIM$0_0$0                                            =   0000F380 G
+    G$g_REPCNT$0_0$0                                            =   0000F3F7 G
+    G$g_RG08SAV$0_0$0                                           =   0000FFE7 G
+    G$g_RG09SAV$0_0$0                                           =   0000FFE8 G
+    G$g_RG0SAV$0_0$0                                            =   0000F3DF G
+    G$g_RG10SAV$0_0$0                                           =   0000FFE9 G
+    G$g_RG11SAV$0_0$0                                           =   0000FFEA G
+    G$g_RG12SAV$0_0$0                                           =   0000FFEB G
+    G$g_RG13SAV$0_0$0                                           =   0000FFEC G
+    G$g_RG14SAV$0_0$0                                           =   0000FFED G
+    G$g_RG15SAV$0_0$0                                           =   0000FFEE G
+    G$g_RG16SAV$0_0$0                                           =   0000FFEF G
+    G$g_RG17SAV$0_0$0                                           =   0000FFF0 G
+    G$g_RG18SAV$0_0$0                                           =   0000FFF1 G
+    G$g_RG19SAV$0_0$0                                           =   0000FFF2 G
+    G$g_RG1SAV$0_0$0                                            =   0000F3E0 G
+    G$g_RG20SAV$0_0$0                                           =   0000FFF3 G
+    G$g_RG21SAV$0_0$0                                           =   0000FFF4 G
+    G$g_RG22SAV$0_0$0                                           =   0000FFF5 G
+    G$g_RG23SAV$0_0$0                                           =   0000FFF6 G
+    G$g_RG25SAV$0_0$0                                           =   0000FFFA G
+    G$g_RG26SAV$0_0$0                                           =   0000FFFB G
+    G$g_RG27SAV$0_0$0                                           =   0000FFFC G
+    G$g_RG2SAV$0_0$0                                            =   0000F3E1 G
+    G$g_RG3SAV$0_0$0                                            =   0000F3E2 G
+    G$g_RG4SAV$0_0$0                                            =   0000F3E3 G
+    G$g_RG5SAV$0_0$0                                            =   0000F3E4 G
+    G$g_RG6SAV$0_0$0                                            =   0000F3E5 G
+    G$g_RG7SAV$0_0$0                                            =   0000F3E6 G
+    G$g_ROMA$0_0$0                                              =   0000FAFA G
+    G$g_RS2IQ$0_0$0                                             =   0000FAF5 G
+    G$g_RSFCB$0_0$0                                             =   0000FB04 G
+    G$g_RSIQLN$0_0$0                                            =   0000FB06 G
+    G$g_RSTMP$0_0$0                                             =   0000FB03 G
+    G$g_RTC_AddrPort$0_0$0                                      =   000000B4 G
+    G$g_RTC_DataPort$0_0$0                                      =   000000B5 G
+    G$g_RTYCNT$0_0$0                                            =   0000FC9A G
+    G$g_SAVSP$0_0$0                                             =   0000FB36 G
+    G$g_SAVVOL$0_0$0                                            =   0000FB39 G
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 8
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    G$g_SCNCNT$0_0$0                                            =   0000F3F6 G
+    G$g_SCRMOD$0_0$0                                            =   0000FCAF G
+    G$g_SLTATR$0_0$0                                            =   0000FCC9 G
+    G$g_SLTSL$0_0$0                                             =   0000FFFF G
+    G$g_SLTTBL$0_0$0                                            =   0000FCC5 G
+    G$g_SLTWRK$0_0$0                                            =   0000FD09 G
+    G$g_STATFL$0_0$0                                            =   0000F3E7 G
+    G$g_SVFFF8$0_0$0                                            =   0000FFF8 G
+    G$g_SVFFFD$0_0$0                                            =   0000FFFD G
+    G$g_T32ATR$0_0$0                                            =   0000F3C3 G
+    G$g_T32CGP$0_0$0                                            =   0000F3C1 G
+    G$g_T32COL$0_0$0                                            =   0000F3BF G
+    G$g_T32NAM$0_0$0                                            =   0000F3BD G
+    G$g_T32PAT$0_0$0                                            =   0000F3C5 G
+    G$g_TOCNT$0_0$0                                             =   0000FB03 G
+    G$g_TRGFLG$0_0$0                                            =   0000F3E8 G
+    G$g_TRPTBL$0_0$0                                            =   0000FC4C G
+    G$g_TXTATR$0_0$0                                            =   0000F3B9 G
+    G$g_TXTCGP$0_0$0                                            =   0000F3B7 G
+    G$g_TXTCOL$0_0$0                                            =   0000F3B5 G
+    G$g_TXTNAM$0_0$0                                            =   0000F3B3 G
+    G$g_TXTPAT$0_0$0                                            =   0000F3BB G
+    G$g_USRTAB$0_0$0                                            =   0000F39A G
+    G$g_VCBA$0_0$0                                              =   0000FB41 G
+    G$g_VCBB$0_0$0                                              =   0000FB66 G
+    G$g_VCBC$0_0$0                                              =   0000FB8B G
+    G$g_VDP_AddrPort$0_0$0                                      =   00000099 G
+    G$g_VDP_DataPort$0_0$0                                      =   00000098 G
+    G$g_VDP_RegPort$0_0$0                                       =   00000099 G
+    G$g_VDP_StatPort$0_0$0                                      =   00000099 G
+    G$g_VOICAQ$0_0$0                                            =   0000F975 G
+    G$g_VOICBQ$0_0$0                                            =   0000F9F5 G
+    G$g_VOICCQ$0_0$0                                            =   0000FA75 G
+    G$g_VOICEN$0_0$0                                            =   0000FB38 G
+    G$g_WINWID$0_0$0                                            =   0000FCA5 G
+    G$g_WRPRIM$0_0$0                                            =   0000F385 G
+    G$g_XSAVE$0_0$0                                             =   0000FAFE G
+    G$g_YSAVE$0_0$0                                             =   0000FB00 G
+  0 XG$Pletter_UnpackToVRAM$0$0                                 =   00000196 GR
+  0 _Pletter_UnpackToRAM                                            00000000 GR
+  0 _Pletter_UnpackToVRAM                                           000000B2 GR
+    _g_ACPAGE                                                   =   0000FAF6 G
+    _g_ASPCT1                                                   =   0000F40B G
+    _g_ASPCT2                                                   =   0000F40D G
+    _g_ATRBYT                                                   =   0000F3F2 G
+    _g_AVCSAV                                                   =   0000FAF7 G
+    _g_BAKCLR                                                   =   0000F3EA G
+    _g_BASROM                                                   =   0000FBB1 G
+    _g_BDRCLR                                                   =   0000F3EB G
+    _g_BOTTOM                                                   =   0000FC48 G
+    _g_BRDATR                                                   =   0000FCB2 G
+    _g_CAPST                                                    =   0000FCAB G
+    _g_CASPRV                                                   =   0000FCB1 G
+    _g_CHRCNT                                                   =   0000FAF9 G
+    _g_CLIKFL                                                   =   0000FBD9 G
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 9
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    _g_CLIKSW                                                   =   0000F3DB G
+    _g_CLMLST                                                   =   0000F3B2 G
+    _g_CLOC                                                     =   0000F92A G
+    _g_CLPRIM                                                   =   0000F38C G
+    _g_CMASK                                                    =   0000F92C G
+    _g_CNSDFG                                                   =   0000F3DE G
+    _g_CODSAV                                                   =   0000FBCC G
+    _g_COMMSK                                                   =   0000FB1D G
+    _g_CRTCNT                                                   =   0000F3B1 G
+    _g_CS120                                                    =   0000F3FC G
+    _g_CS240                                                    =   0000F401 G
+    _g_CSRSW                                                    =   0000FCA9 G
+    _g_CSRX                                                     =   0000F3DD G
+    _g_CSRY                                                     =   0000F3DC G
+    _g_CSTYLE                                                   =   0000FCAA G
+    _g_DATCNT                                                   =   0000FB17 G
+    _g_DEVNUM                                                   =   0000FB16 G
+    _g_DPPAGE                                                   =   0000FAF5 G
+    _g_DRWANG                                                   =   0000FCBD G
+    _g_DRWFLG                                                   =   0000FCBB G
+    _g_DRWSCL                                                   =   0000FCBC G
+    _g_ENSTOP                                                   =   0000FBB0 G
+    _g_ERRORS                                                   =   0000FB1A G
+    _g_ESCCNT                                                   =   0000FCA7 G
+    _g_ESTBLS                                                   =   0000FB1C G
+    _g_EXBRSA                                                   =   0000FAF8 G
+    _g_EXPTBL                                                   =   0000FCC1 G
+    _g_FLAGS                                                    =   0000FB1B G
+    _g_FLBMEM                                                   =   0000FCAE G
+    _g_FNKFLG                                                   =   0000FBCE G
+    _g_FNKSTR                                                   =   0000F87F G
+    _g_FNKSWI                                                   =   0000FBCD G
+    _g_FORCLR                                                   =   0000F3E9 G
+    _g_FRCNEW                                                   =   0000F3F5 G
+    _g_FSTPOS                                                   =   0000FBCA G
+    _g_GETPNT                                                   =   0000F3FA G
+    _g_GRPACX                                                   =   0000FCB7 G
+    _g_GRPACY                                                   =   0000FCB9 G
+    _g_GRPATR                                                   =   0000F3CD G
+    _g_GRPCGP                                                   =   0000F3CB G
+    _g_GRPCOL                                                   =   0000F3C9 G
+    _g_GRPHED                                                   =   0000FCA6 G
+    _g_GRPNAM                                                   =   0000F3C7 G
+    _g_GRPPAT                                                   =   0000F3CF G
+    _g_GXPOS                                                    =   0000FCB3 G
+    _g_GYPOS                                                    =   0000FCB5 G
+    _g_HEADER                                                   =   0000F40A G
+    _g_HIGH                                                     =   0000F408 G
+    _g_HIMEM                                                    =   0000FC4A G
+    _g_INSFLG                                                   =   0000FCA8 G
+    _g_INTCNT                                                   =   0000FCA2 G
+    _g_INTFLG                                                   =   0000FC9B G
+    _g_INTVAL                                                   =   0000FCA0 G
+    _g_JIFFY                                                    =   0000FC9E G
+    _g_KANAMD                                                   =   0000FCAD G
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 10
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    _g_KANAST                                                   =   0000FCAC G
+    _g_KEYBUF                                                   =   0000FBF0 G
+    _g_LINL32                                                   =   0000F3AF G
+    _g_LINL40                                                   =   0000F3AE G
+    _g_LINLEN                                                   =   0000F3B0 G
+    _g_LINTTB                                                   =   0000FBB2 G
+    _g_LINWRK                                                   =   0000FC18 G
+    _g_LOGOPR                                                   =   0000FB02 G
+    _g_LOW                                                      =   0000F406 G
+    _g_LOWLIM                                                   =   0000FCA4 G
+    _g_LSTCOM                                                   =   0000FB1E G
+    _g_LSTMOD                                                   =   0000FB1F G
+    _g_MAXUPD                                                   =   0000F3EC G
+    _g_MCLLEN                                                   =   0000FB3B G
+    _g_MCLPTR                                                   =   0000FB3C G
+    _g_MEXBIh                                                   =   0000FB07 G
+    _g_MINROM                                                   =   0000FFF7 G
+    _g_MINUPD                                                   =   0000F3EF G
+    _g_MLTATR                                                   =   0000F3D7 G
+    _g_MLTCGP                                                   =   0000F3D5 G
+    _g_MLTCOL                                                   =   0000F3D3 G
+    _g_MLTNAM                                                   =   0000F3D1 G
+    _g_MLTPAT                                                   =   0000F3D9 G
+    _g_MNROM                                                    =   0000FCC1 G
+    _g_MODE                                                     =   0000FAFC G
+    _g_MSXAudio_DataPort                                        =   000000C1 
+    _g_MSXAudio_DataPort2                                       =   000000C3 
+    _g_MSXAudio_IndexPort                                       =   000000C0 
+    _g_MSXAudio_IndexPort2                                      =   000000C2 
+    _g_MSXMusic_DataPort                                        =   0000007D 
+    _g_MSXMusic_IndexPort                                       =   0000007C 
+    _g_MUSICF                                                   =   0000FB3F G
+    _g_NEWKEY                                                   =   0000FBE5 G
+    _g_NORUSE                                                   =   0000FAFD G
+    _g_OLDINT                                                   =   0000FB0C G
+    _g_OLDKEY                                                   =   0000FBDA G
+    _g_OLDSCR                                                   =   0000FCB0 G
+    _g_OLDSTT                                                   =   0000FB0C G
+    _g_ONGSBF                                                   =   0000FBD8 G
+    _g_PADX                                                     =   0000FC9D G
+    _g_PADY                                                     =   0000FC9C G
+    _g_PATWRK                                                   =   0000FC40 G
+    _g_PLYCNT                                                   =   0000FB40 G
+    _g_PROCNM                                                   =   0000FD89 G
+    _g_PRSCNT                                                   =   0000FB35 G
+    _g_PSG_DataPort                                             =   000000A1 
+    _g_PSG_Ext_DataPort                                         =   00000011 
+    _g_PSG_Ext_RegPort                                          =   00000010 
+    _g_PSG_Ext_StatPort                                         =   00000012 
+    _g_PSG_RegPort                                              =   000000A0 
+    _g_PSG_StatPort                                             =   000000A2 
+    _g_PUTPNT                                                   =   0000F3F8 G
+    _g_PortAccessKeyboard                                       =   000000AA 
+    _g_PortControl                                              =   000000AB 
+    _g_PortPrimarySlot                                          =   000000A8 
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 11
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    _g_PortReadKeyboard                                         =   000000A9 
+    _g_QUEBAK                                                   =   0000F971 G
+    _g_QUETAB                                                   =   0000F959 G
+    _g_QUEUEN                                                   =   0000FB3E G
+    _g_QUEUES                                                   =   0000F3F3 G
+    _g_RDPRIM                                                   =   0000F380 G
+    _g_REPCNT                                                   =   0000F3F7 G
+    _g_RG08SAV                                                  =   0000FFE7 G
+    _g_RG09SAV                                                  =   0000FFE8 G
+    _g_RG0SAV                                                   =   0000F3DF G
+    _g_RG10SAV                                                  =   0000FFE9 G
+    _g_RG11SAV                                                  =   0000FFEA G
+    _g_RG12SAV                                                  =   0000FFEB G
+    _g_RG13SAV                                                  =   0000FFEC G
+    _g_RG14SAV                                                  =   0000FFED G
+    _g_RG15SAV                                                  =   0000FFEE G
+    _g_RG16SAV                                                  =   0000FFEF G
+    _g_RG17SAV                                                  =   0000FFF0 G
+    _g_RG18SAV                                                  =   0000FFF1 G
+    _g_RG19SAV                                                  =   0000FFF2 G
+    _g_RG1SAV                                                   =   0000F3E0 G
+    _g_RG20SAV                                                  =   0000FFF3 G
+    _g_RG21SAV                                                  =   0000FFF4 G
+    _g_RG22SAV                                                  =   0000FFF5 G
+    _g_RG23SAV                                                  =   0000FFF6 G
+    _g_RG25SAV                                                  =   0000FFFA G
+    _g_RG26SAV                                                  =   0000FFFB G
+    _g_RG27SAV                                                  =   0000FFFC G
+    _g_RG2SAV                                                   =   0000F3E1 G
+    _g_RG3SAV                                                   =   0000F3E2 G
+    _g_RG4SAV                                                   =   0000F3E3 G
+    _g_RG5SAV                                                   =   0000F3E4 G
+    _g_RG6SAV                                                   =   0000F3E5 G
+    _g_RG7SAV                                                   =   0000F3E6 G
+    _g_ROMA                                                     =   0000FAFA G
+    _g_RS2IQ                                                    =   0000FAF5 G
+    _g_RSFCB                                                    =   0000FB04 G
+    _g_RSIQLN                                                   =   0000FB06 G
+    _g_RSTMP                                                    =   0000FB03 G
+    _g_RTC_AddrPort                                             =   000000B4 
+    _g_RTC_DataPort                                             =   000000B5 
+    _g_RTYCNT                                                   =   0000FC9A G
+    _g_SAVSP                                                    =   0000FB36 G
+    _g_SAVVOL                                                   =   0000FB39 G
+    _g_SCNCNT                                                   =   0000F3F6 G
+    _g_SCRMOD                                                   =   0000FCAF G
+    _g_SLTATR                                                   =   0000FCC9 G
+    _g_SLTSL                                                    =   0000FFFF G
+    _g_SLTTBL                                                   =   0000FCC5 G
+    _g_SLTWRK                                                   =   0000FD09 G
+    _g_STATFL                                                   =   0000F3E7 G
+    _g_SVFFF8                                                   =   0000FFF8 G
+    _g_SVFFFD                                                   =   0000FFFD G
+    _g_T32ATR                                                   =   0000F3C3 G
+    _g_T32CGP                                                   =   0000F3C1 G
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 12
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    _g_T32COL                                                   =   0000F3BF G
+    _g_T32NAM                                                   =   0000F3BD G
+    _g_T32PAT                                                   =   0000F3C5 G
+    _g_TOCNT                                                    =   0000FB03 G
+    _g_TRGFLG                                                   =   0000F3E8 G
+    _g_TRPTBL                                                   =   0000FC4C G
+    _g_TXTATR                                                   =   0000F3B9 G
+    _g_TXTCGP                                                   =   0000F3B7 G
+    _g_TXTCOL                                                   =   0000F3B5 G
+    _g_TXTNAM                                                   =   0000F3B3 G
+    _g_TXTPAT                                                   =   0000F3BB G
+    _g_USRTAB                                                   =   0000F39A G
+    _g_VCBA                                                     =   0000FB41 G
+    _g_VCBB                                                     =   0000FB66 G
+    _g_VCBC                                                     =   0000FB8B G
+    _g_VDP_AddrPort                                             =   00000099 
+    _g_VDP_DataPort                                             =   00000098 
+    _g_VDP_RegPort                                              =   00000099 
+    _g_VDP_StatPort                                             =   00000099 
+    _g_VOICAQ                                                   =   0000F975 G
+    _g_VOICBQ                                                   =   0000F9F5 G
+    _g_VOICCQ                                                   =   0000FA75 G
+    _g_VOICEN                                                   =   0000FB38 G
+    _g_WINWID                                                   =   0000FCA5 G
+    _g_WRPRIM                                                   =   0000F385 G
+    _g_XSAVE                                                    =   0000FAFE G
+    _g_YSAVE                                                    =   0000FB00 G
+  0 getbit                                                          0000009C R
+  0 getbitexx                                                       000000A0 R
+  0 getlen                                                          00000037 R
+  0 getlen_lenok                                                    00000058 R
+  0 getlen_lus                                                      0000003D R
+  0 literal                                                         0000002C R
+  0 loop                                                            0000002E R
+  0 mode2                                                           0000007D R
+  0 mode3                                                           00000077 R
+  0 mode4                                                           00000071 R
+  0 mode5                                                           0000006B R
+  0 mode6                                                           00000065 R
+  0 modes                                                           000000A6 R
+  0 offsok                                                          0000008D R
+  0 unpack                                                          00000008 R
+  0 v_Depack_out                                                    00000184 R
+  0 v_getlen                                                        000000EE R
+  0 v_lenok                                                         00000111 R
+  0 v_literal                                                       000000E0 R
+  0 v_loop                                                          000000E5 R
+  0 v_lus                                                           000000F4 R
+  0 v_mode2                                                         0000013C R
+  0 v_mode3                                                         00000136 R
+  0 v_mode4                                                         00000130 R
+  0 v_mode5                                                         0000012A R
+  0 v_mode6                                                         00000124 R
+  0 v_mode7                                                         0000011E R
+  0 v_modes                                                         00000188 R
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 13
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 v_offsok                                                        0000014C R
+  0 v_offsok_loop                                                   00000157 R
+
+
+ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                           Page 14
+Hexadecimal [32-Bits]
+
+Area Table
+
+   0 _CODE                                      size      197   flags    0
+   1 _DATA                                      size        0   flags    0
+   2 _INITIALIZED                               size        0   flags    0
+   3 _DABS                                      size        0   flags    8
+   4 _HOME                                      size        0   flags    0
+   5 _GSINIT                                    size        0   flags    0
+   6 _GSFINAL                                   size        0   flags    0
+   7 _INITIALIZER                               size        0   flags    0
+   8 _CABS                                      size        0   flags    8
+

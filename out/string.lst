@@ -1,0 +1,1505 @@
+                                      1 ;--------------------------------------------------------
+                                      2 ; File Created by SDCC : free open source ANSI-C Compiler
+                                      3 ; Version 4.2.0 #13081 (MINGW64)
+                                      4 ;--------------------------------------------------------
+                                      5 	.module string
+                                      6 	.optsdcc -mz80
+                                      7 	
+                                      8 ;--------------------------------------------------------
+                                      9 ; Public variables in this module
+                                     10 ;--------------------------------------------------------
+                                     11 	.globl _String_FromUInt8ZT
+                                     12 	.globl _String_FromUInt8
+                                     13 	.globl _String_FromUInt16ZT
+                                     14 	.globl _String_FromUInt16
+                                     15 	.globl _String_Format
+                                     16 ;--------------------------------------------------------
+                                     17 ; special function registers
+                                     18 ;--------------------------------------------------------
+                                     19 ;--------------------------------------------------------
+                                     20 ; ram data
+                                     21 ;--------------------------------------------------------
+                                     22 	.area _DATA
+                                     23 ;--------------------------------------------------------
+                                     24 ; ram data
+                                     25 ;--------------------------------------------------------
+                                     26 	.area _INITIALIZED
+                                     27 ;--------------------------------------------------------
+                                     28 ; absolute external ram data
+                                     29 ;--------------------------------------------------------
+                                     30 	.area _DABS (ABS)
+                                     31 ;--------------------------------------------------------
+                                     32 ; global & static initialisations
+                                     33 ;--------------------------------------------------------
+                                     34 	.area _HOME
+                                     35 	.area _GSINIT
+                                     36 	.area _GSFINAL
+                                     37 	.area _GSINIT
+                                     38 ;--------------------------------------------------------
+                                     39 ; Home
+                                     40 ;--------------------------------------------------------
+                                     41 	.area _HOME
+                                     42 	.area _HOME
+                                     43 ;--------------------------------------------------------
+                                     44 ; code
+                                     45 ;--------------------------------------------------------
+                                     46 	.area _CODE
+                         00000000    47 	G$String_FromUInt8ZT$0$0	= .
+                                     48 	.globl	G$String_FromUInt8ZT$0$0
+                         00000000    49 	C$string.c$29$0_0$24	= .
+                                     50 	.globl	C$string.c$29$0_0$24
+                                     51 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:29: void String_FromUInt8ZT(u8 value, c8* string)
+                                     52 ;	---------------------------------
+                                     53 ; Function String_FromUInt8ZT
+                                     54 ; ---------------------------------
+    00000000                         55 _String_FromUInt8ZT::
+                         00000000    56 	C$string.c$37$1_0$24	= .
+                                     57 	.globl	C$string.c$37$1_0$24
+                                     58 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:37: __endasm;
+    00000000 CDr16r00         [17]   59 	call	_String_FromUInt8
+    00000003 AF               [ 4]   60 	xor	a
+    00000004 12               [ 7]   61 	ld	(de), a
+                         00000005    62 	C$string.c$38$1_0$24	= .
+                                     63 	.globl	C$string.c$38$1_0$24
+                                     64 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:38: }
+                         00000005    65 	C$string.c$38$1_0$24	= .
+                                     66 	.globl	C$string.c$38$1_0$24
+                         00000005    67 	XG$String_FromUInt8ZT$0$0	= .
+                                     68 	.globl	XG$String_FromUInt8ZT$0$0
+    00000005 C9               [10]   69 	ret
+                         00000006    70 Fstring$g_HexChar$0_0$0 == .
+    00000006                         71 _g_HexChar:
+    00000006 30                      72 	.db #0x30	; 48	'0'
+    00000007 31                      73 	.db #0x31	; 49	'1'
+    00000008 32                      74 	.db #0x32	; 50	'2'
+    00000009 33                      75 	.db #0x33	; 51	'3'
+    0000000A 34                      76 	.db #0x34	; 52	'4'
+    0000000B 35                      77 	.db #0x35	; 53	'5'
+    0000000C 36                      78 	.db #0x36	; 54	'6'
+    0000000D 37                      79 	.db #0x37	; 55	'7'
+    0000000E 38                      80 	.db #0x38	; 56	'8'
+    0000000F 39                      81 	.db #0x39	; 57	'9'
+    00000010 41                      82 	.db #0x41	; 65	'A'
+    00000011 42                      83 	.db #0x42	; 66	'B'
+    00000012 43                      84 	.db #0x43	; 67	'C'
+    00000013 44                      85 	.db #0x44	; 68	'D'
+    00000014 45                      86 	.db #0x45	; 69	'E'
+    00000015 46                      87 	.db #0x46	; 70	'F'
+                         00000016    88 	G$String_FromUInt8$0$0	= .
+                                     89 	.globl	G$String_FromUInt8$0$0
+                         00000016    90 	C$string.c$42$1_0$26	= .
+                                     91 	.globl	C$string.c$42$1_0$26
+                                     92 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:42: void String_FromUInt8(u8 value, c8* string)
+                                     93 ;	---------------------------------
+                                     94 ; Function String_FromUInt8
+                                     95 ; ---------------------------------
+    00000016                         96 _String_FromUInt8::
+                         00000016    97 	C$string.c$67$1_0$26	= .
+                                     98 	.globl	C$string.c$67$1_0$26
+                                     99 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:67: __endasm;
+    00000016                        100 	DispA:
+    00000016 0E 9C            [ 7]  101 	ld	c, #-100
+    00000018 CDr22r00         [17]  102 	call	Na1
+    0000001B 0E F6            [ 7]  103 	ld	c, #-10
+    0000001D CDr22r00         [17]  104 	call	Na1
+    00000020 0E FF            [ 7]  105 	ld	c, #-1
+    00000022                        106 	Na1:
+    00000022 06 2F            [ 7]  107 	ld	b, #'0'-1
+    00000024                        108 	Na2:
+    00000024 04               [ 4]  109 	inc	b
+    00000025 81               [ 4]  110 	add	a, c
+    00000026 38 FC            [12]  111 	jr	c, Na2
+    00000028 91               [ 4]  112 	sub	c
+    00000029 08               [ 4]  113 	ex	af, af'		; '
+    0000002A 78               [ 4]  114 	ld	a, b
+    0000002B 12               [ 7]  115 	ld	(de), a
+    0000002C 13               [ 6]  116 	inc	de
+    0000002D 08               [ 4]  117 	ex	af, af'		; '
+    0000002E C9               [10]  118 	ret
+                         0000002F   119 	C$string.c$69$1_0$26	= .
+                                    120 	.globl	C$string.c$69$1_0$26
+                                    121 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:69: }
+                         0000002F   122 	C$string.c$69$1_0$26	= .
+                                    123 	.globl	C$string.c$69$1_0$26
+                         0000002F   124 	XG$String_FromUInt8$0$0	= .
+                                    125 	.globl	XG$String_FromUInt8$0$0
+    0000002F C9               [10]  126 	ret
+                         00000030   127 	G$String_FromUInt16ZT$0$0	= .
+                                    128 	.globl	G$String_FromUInt16ZT$0$0
+                         00000030   129 	C$string.c$76$1_0$28	= .
+                                    130 	.globl	C$string.c$76$1_0$28
+                                    131 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:76: void String_FromUInt16ZT(u16 value, c8* string)
+                                    132 ;	---------------------------------
+                                    133 ; Function String_FromUInt16ZT
+                                    134 ; ---------------------------------
+    00000030                        135 _String_FromUInt16ZT::
+                         00000030   136 	C$string.c$84$1_0$28	= .
+                                    137 	.globl	C$string.c$84$1_0$28
+                                    138 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:84: __endasm;
+    00000030 CDr36r00         [17]  139 	call	_String_FromUInt16
+    00000033 AF               [ 4]  140 	xor	a
+    00000034 12               [ 7]  141 	ld	(de), a
+                         00000035   142 	C$string.c$85$1_0$28	= .
+                                    143 	.globl	C$string.c$85$1_0$28
+                                    144 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:85: }
+                         00000035   145 	C$string.c$85$1_0$28	= .
+                                    146 	.globl	C$string.c$85$1_0$28
+                         00000035   147 	XG$String_FromUInt16ZT$0$0	= .
+                                    148 	.globl	XG$String_FromUInt16ZT$0$0
+    00000035 C9               [10]  149 	ret
+                         00000036   150 	G$String_FromUInt16$0$0	= .
+                                    151 	.globl	G$String_FromUInt16$0$0
+                         00000036   152 	C$string.c$89$1_0$30	= .
+                                    153 	.globl	C$string.c$89$1_0$30
+                                    154 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:89: void String_FromUInt16(u16 value, c8* string)
+                                    155 ;	---------------------------------
+                                    156 ; Function String_FromUInt16
+                                    157 ; ---------------------------------
+    00000036                        158 _String_FromUInt16::
+                         00000036   159 	C$string.c$116$1_0$30	= .
+                                    160 	.globl	C$string.c$116$1_0$30
+                                    161 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:116: __endasm;
+    00000036                        162 	Num2Dec:
+    00000036 01 F0 D8         [10]  163 	ld	bc, #-10000
+    00000039 CDr4Er00         [17]  164 	call	Num1
+    0000003C 01 18 FC         [10]  165 	ld	bc, #-1000
+    0000003F CDr4Er00         [17]  166 	call	Num1
+    00000042 01 9C FF         [10]  167 	ld	bc, #-100
+    00000045 CDr4Er00         [17]  168 	call	Num1
+    00000048 0E F6            [ 7]  169 	ld	c, #-10
+    0000004A CDr4Er00         [17]  170 	call	Num1
+    0000004D 48               [ 4]  171 	ld	c, b
+    0000004E                        172 	Num1:
+    0000004E 3E 2F            [ 7]  173 	ld	a, #'0'-1
+    00000050                        174 	Num2:
+    00000050 3C               [ 4]  175 	inc	a
+    00000051 09               [11]  176 	add	hl, bc
+    00000052 38 FC            [12]  177 	jr	c, Num2
+    00000054 ED 42            [15]  178 	sbc	hl, bc
+    00000056 12               [ 7]  179 	ld	(de), a
+    00000057 13               [ 6]  180 	inc	de
+    00000058 C9               [10]  181 	ret
+                         00000059   182 	C$string.c$117$1_0$30	= .
+                                    183 	.globl	C$string.c$117$1_0$30
+                                    184 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:117: }
+                         00000059   185 	C$string.c$117$1_0$30	= .
+                                    186 	.globl	C$string.c$117$1_0$30
+                         00000059   187 	XG$String_FromUInt16$0$0	= .
+                                    188 	.globl	XG$String_FromUInt16$0$0
+    00000059 C9               [10]  189 	ret
+                         0000005A   190 	G$String_Format$0$0	= .
+                                    191 	.globl	G$String_Format$0$0
+                         0000005A   192 	C$string.c$129$1_0$32	= .
+                                    193 	.globl	C$string.c$129$1_0$32
+                                    194 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:129: void String_Format(c8* dest, const c8* format, ...)
+                                    195 ;	---------------------------------
+                                    196 ; Function String_Format
+                                    197 ; ---------------------------------
+    0000005A                        198 _String_Format::
+    0000005A DD E5            [15]  199 	push	ix
+    0000005C DD 21 00 00      [14]  200 	ld	ix,#0
+    00000060 DD 39            [15]  201 	add	ix,sp
+    00000062 21 DB FF         [10]  202 	ld	hl, #-37
+    00000065 39               [11]  203 	add	hl, sp
+    00000066 F9               [ 6]  204 	ld	sp, hl
+                         00000067   205 	C$string.c$132$2_0$33	= .
+                                    206 	.globl	C$string.c$132$2_0$33
+                                    207 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:132: va_start(args, format);
+    00000067 21 2D 00         [10]  208 	ld	hl, #45
+    0000006A 39               [11]  209 	add	hl, sp
+    0000006B DD 75 EB         [19]  210 	ld	-21 (ix), l
+    0000006E DD 74 EC         [19]  211 	ld	-20 (ix), h
+                         00000071   212 	C$string.c$135$2_0$34	= .
+                                    213 	.globl	C$string.c$135$2_0$34
+                                    214 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:135: const c8* ptr = format;
+    00000071 DD 7E 06         [19]  215 	ld	a, 6 (ix)
+    00000074 DD 77 FE         [19]  216 	ld	-2 (ix), a
+    00000077 DD 7E 07         [19]  217 	ld	a, 7 (ix)
+    0000007A DD 77 FF         [19]  218 	ld	-1 (ix), a
+                         0000007D   219 	C$string.c$136$6_2$44	= .
+                                    220 	.globl	C$string.c$136$6_2$44
+                                    221 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:136: while(*ptr != 0)
+    0000007D                        222 00166$:
+    0000007D DD 6E FE         [19]  223 	ld	l, -2 (ix)
+    00000080 DD 66 FF         [19]  224 	ld	h, -1 (ix)
+    00000083 7E               [ 7]  225 	ld	a, (hl)
+    00000084 DD 77 FD         [19]  226 	ld	-3 (ix), a
+                         00000087   227 	C$string.c$167$2_1$32	= .
+                                    228 	.globl	C$string.c$167$2_1$32
+                                    229 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:167: *dest++ = '%';
+    00000087 DD 7E 04         [19]  230 	ld	a, 4 (ix)
+    0000008A DD 77 ED         [19]  231 	ld	-19 (ix), a
+    0000008D DD 7E 05         [19]  232 	ld	a, 5 (ix)
+    00000090 DD 77 EE         [19]  233 	ld	-18 (ix), a
+                         00000093   234 	C$string.c$136$1_1$34	= .
+                                    235 	.globl	C$string.c$136$1_1$34
+                                    236 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:136: while(*ptr != 0)
+    00000093 DD 7E FD         [19]  237 	ld	a, -3 (ix)
+    00000096 B7               [ 4]  238 	or	a, a
+    00000097 CAr67r09         [10]  239 	jp	Z, 00168$
+                         0000009A   240 	C$string.c$167$2_1$32	= .
+                                    241 	.globl	C$string.c$167$2_1$32
+                                    242 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:167: *dest++ = '%';
+    0000009A DD 7E ED         [19]  243 	ld	a, -19 (ix)
+    0000009D C6 01            [ 7]  244 	add	a, #0x01
+    0000009F DD 77 EF         [19]  245 	ld	-17 (ix), a
+    000000A2 DD 7E EE         [19]  246 	ld	a, -18 (ix)
+    000000A5 CE 00            [ 7]  247 	adc	a, #0x00
+    000000A7 DD 77 F0         [19]  248 	ld	-16 (ix), a
+                         000000AA   249 	C$string.c$138$2_1$35	= .
+                                    250 	.globl	C$string.c$138$2_1$35
+                                    251 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:138: if(*ptr == '%')
+    000000AA DD 7E FD         [19]  252 	ld	a, -3 (ix)
+    000000AD D6 25            [ 7]  253 	sub	a, #0x25
+    000000AF C2r2Fr09         [10]  254 	jp	NZ,00164$
+                         000000B2   255 	C$string.c$140$3_1$36	= .
+                                    256 	.globl	C$string.c$140$3_1$36
+                                    257 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:140: ptr++;
+    000000B2 DD 7E FE         [19]  258 	ld	a, -2 (ix)
+    000000B5 C6 01            [ 7]  259 	add	a, #0x01
+    000000B7 DD 77 FB         [19]  260 	ld	-5 (ix), a
+    000000BA DD 7E FF         [19]  261 	ld	a, -1 (ix)
+    000000BD CE 00            [ 7]  262 	adc	a, #0x00
+    000000BF DD 77 FC         [19]  263 	ld	-4 (ix), a
+                         000000C2   264 	C$string.c$143$4_1$37	= .
+                                    265 	.globl	C$string.c$143$4_1$37
+                                    266 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:143: u8 pad = STRINT_PAD_NONE;
+    000000C2 DD 36 F1 00      [19]  267 	ld	-15 (ix), #0x00
+                         000000C6   268 	C$string.c$144$4_1$37	= .
+                                    269 	.globl	C$string.c$144$4_1$37
+                                    270 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:144: u8 len = 0;
+    000000C6 DD 36 F2 00      [19]  271 	ld	-14 (ix), #0x00
+                         000000CA   272 	C$string.c$145$3_2$37	= .
+                                    273 	.globl	C$string.c$145$3_2$37
+                                    274 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:145: if(*ptr == '0')
+    000000CA DD 6E FB         [19]  275 	ld	l, -5 (ix)
+    000000CD DD 66 FC         [19]  276 	ld	h, -4 (ix)
+    000000D0 7E               [ 7]  277 	ld	a, (hl)
+    000000D1 DD 77 FD         [19]  278 	ld	-3 (ix), a
+                         000000D4   279 	C$string.c$140$2_1$32	= .
+                                    280 	.globl	C$string.c$140$2_1$32
+                                    281 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:140: ptr++;
+    000000D4 DD 7E FB         [19]  282 	ld	a, -5 (ix)
+    000000D7 C6 01            [ 7]  283 	add	a, #0x01
+    000000D9 DD 77 FE         [19]  284 	ld	-2 (ix), a
+    000000DC DD 7E FC         [19]  285 	ld	a, -4 (ix)
+    000000DF CE 00            [ 7]  286 	adc	a, #0x00
+    000000E1 DD 77 FF         [19]  287 	ld	-1 (ix), a
+                         000000E4   288 	C$string.c$145$3_2$37	= .
+                                    289 	.globl	C$string.c$145$3_2$37
+                                    290 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:145: if(*ptr == '0')
+    000000E4 DD 7E FD         [19]  291 	ld	a, -3 (ix)
+    000000E7 D6 30            [ 7]  292 	sub	a, #0x30
+    000000E9 20 12            [12]  293 	jr	NZ, 00105$
+                         000000EB   294 	C$string.c$147$4_2$38	= .
+                                    295 	.globl	C$string.c$147$4_2$38
+                                    296 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:147: pad = STRINT_PAD_ZERO;
+    000000EB DD 36 F1 01      [19]  297 	ld	-15 (ix), #0x01
+                         000000EF   298 	C$string.c$148$4_2$38	= .
+                                    299 	.globl	C$string.c$148$4_2$38
+                                    300 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:148: ptr++;
+    000000EF DD 7E FE         [19]  301 	ld	a, -2 (ix)
+    000000F2 DD 77 FB         [19]  302 	ld	-5 (ix), a
+    000000F5 DD 7E FF         [19]  303 	ld	a, -1 (ix)
+    000000F8 DD 77 FC         [19]  304 	ld	-4 (ix), a
+    000000FB 18 26            [12]  305 	jr	00190$
+    000000FD                        306 00105$:
+                         000000FD   307 	C$string.c$150$3_2$37	= .
+                                    308 	.globl	C$string.c$150$3_2$37
+                                    309 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:150: else if((*ptr >= '1') && (*ptr <= '9'))
+    000000FD DD 7E FD         [19]  310 	ld	a, -3 (ix)
+    00000100 D6 31            [ 7]  311 	sub	a, #0x31
+    00000102 38 1F            [12]  312 	jr	C, 00190$
+    00000104 3E 39            [ 7]  313 	ld	a, #0x39
+    00000106 DD 96 FD         [19]  314 	sub	a, -3 (ix)
+    00000109 38 18            [12]  315 	jr	C, 00190$
+                         0000010B   316 	C$string.c$152$4_2$39	= .
+                                    317 	.globl	C$string.c$152$4_2$39
+                                    318 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:152: pad = STRINT_PAD_SPACE;
+    0000010B DD 36 F1 02      [19]  319 	ld	-15 (ix), #0x02
+                         0000010F   320 	C$string.c$153$4_2$39	= .
+                                    321 	.globl	C$string.c$153$4_2$39
+                                    322 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:153: len = *ptr - '0';
+    0000010F DD 7E FD         [19]  323 	ld	a, -3 (ix)
+    00000112 C6 D0            [ 7]  324 	add	a, #0xd0
+    00000114 DD 77 F2         [19]  325 	ld	-14 (ix), a
+                         00000117   326 	C$string.c$154$4_2$39	= .
+                                    327 	.globl	C$string.c$154$4_2$39
+                                    328 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:154: ptr++;
+    00000117 DD 7E FE         [19]  329 	ld	a, -2 (ix)
+    0000011A DD 77 FB         [19]  330 	ld	-5 (ix), a
+    0000011D DD 7E FF         [19]  331 	ld	a, -1 (ix)
+    00000120 DD 77 FC         [19]  332 	ld	-4 (ix), a
+                         00000123   333 	C$string.c$156$2_1$32	= .
+                                    334 	.globl	C$string.c$156$2_1$32
+                                    335 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:156: while((*ptr >= '0') && (*ptr <= '9'))
+    00000123                        336 00190$:
+    00000123 DD 7E FB         [19]  337 	ld	a, -5 (ix)
+    00000126 DD 77 FE         [19]  338 	ld	-2 (ix), a
+    00000129 DD 7E FC         [19]  339 	ld	a, -4 (ix)
+    0000012C DD 77 FF         [19]  340 	ld	-1 (ix), a
+    0000012F                        341 00108$:
+    0000012F DD 6E FE         [19]  342 	ld	l, -2 (ix)
+    00000132 DD 66 FF         [19]  343 	ld	h, -1 (ix)
+    00000135 7E               [ 7]  344 	ld	a, (hl)
+    00000136 DD 77 F3         [19]  345 	ld	-13 (ix), a
+    00000139 D6 30            [ 7]  346 	sub	a, #0x30
+    0000013B 38 30            [12]  347 	jr	C, 00229$
+    0000013D 3E 39            [ 7]  348 	ld	a, #0x39
+    0000013F DD 96 F3         [19]  349 	sub	a, -13 (ix)
+    00000142 38 29            [12]  350 	jr	C, 00229$
+                         00000144   351 	C$string.c$158$4_2$40	= .
+                                    352 	.globl	C$string.c$158$4_2$40
+                                    353 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:158: len *= 10;
+    00000144 DD 7E F2         [19]  354 	ld	a, -14 (ix)
+    00000147 4F               [ 4]  355 	ld	c, a
+    00000148 87               [ 4]  356 	add	a, a
+    00000149 87               [ 4]  357 	add	a, a
+    0000014A 81               [ 4]  358 	add	a, c
+    0000014B 87               [ 4]  359 	add	a, a
+    0000014C DD 77 FD         [19]  360 	ld	-3 (ix), a
+                         0000014F   361 	C$string.c$159$4_2$40	= .
+                                    362 	.globl	C$string.c$159$4_2$40
+                                    363 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:159: len += *ptr - '0';
+    0000014F DD 7E F3         [19]  364 	ld	a, -13 (ix)
+    00000152 DD 77 FC         [19]  365 	ld	-4 (ix), a
+    00000155 C6 D0            [ 7]  366 	add	a, #0xd0
+    00000157 DD 77 FC         [19]  367 	ld	-4 (ix), a
+    0000015A DD 7E FD         [19]  368 	ld	a, -3 (ix)
+    0000015D DD 86 FC         [19]  369 	add	a, -4 (ix)
+    00000160 DD 77 F2         [19]  370 	ld	-14 (ix), a
+                         00000163   371 	C$string.c$160$4_2$40	= .
+                                    372 	.globl	C$string.c$160$4_2$40
+                                    373 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:160: ptr++;
+    00000163 DD 34 FE         [23]  374 	inc	-2 (ix)
+    00000166 20 C7            [12]  375 	jr	NZ, 00108$
+    00000168 DD 34 FF         [23]  376 	inc	-1 (ix)
+    0000016B 18 C2            [12]  377 	jr	00108$
+    0000016D                        378 00229$:
+                         0000016D   379 	C$string.c$164$3_2$37	= .
+                                    380 	.globl	C$string.c$164$3_2$37
+                                    381 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:164: switch(*ptr)
+    0000016D DD 7E F3         [19]  382 	ld	a, -13 (ix)
+    00000170 D6 25            [ 7]  383 	sub	a, #0x25
+    00000172 CAr10r02         [10]  384 	jp	Z,00111$
+                         00000175   385 	C$string.c$181$2_1$32	= .
+                                    386 	.globl	C$string.c$181$2_1$32
+                                    387 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:181: val = (i32)va_arg(args, i32);
+    00000175 DD 7E EB         [19]  388 	ld	a, -21 (ix)
+    00000178 C6 04            [ 7]  389 	add	a, #0x04
+    0000017A DD 77 F4         [19]  390 	ld	-12 (ix), a
+    0000017D DD 7E EC         [19]  391 	ld	a, -20 (ix)
+    00000180 CE 00            [ 7]  392 	adc	a, #0x00
+    00000182 DD 77 F5         [19]  393 	ld	-11 (ix), a
+                         00000185   394 	C$string.c$183$2_1$32	= .
+                                    395 	.globl	C$string.c$183$2_1$32
+                                    396 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:183: val = (i32)va_arg(args, i16);
+    00000185 DD 7E EB         [19]  397 	ld	a, -21 (ix)
+    00000188 C6 02            [ 7]  398 	add	a, #0x02
+    0000018A DD 77 F6         [19]  399 	ld	-10 (ix), a
+    0000018D DD 7E EC         [19]  400 	ld	a, -20 (ix)
+    00000190 CE 00            [ 7]  401 	adc	a, #0x00
+    00000192 DD 77 F7         [19]  402 	ld	-9 (ix), a
+                         00000195   403 	C$string.c$181$2_1$32	= .
+                                    404 	.globl	C$string.c$181$2_1$32
+                                    405 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:181: val = (i32)va_arg(args, i32);
+    00000195 DD 7E F4         [19]  406 	ld	a, -12 (ix)
+    00000198 C6 FC            [ 7]  407 	add	a, #0xfc
+    0000019A DD 77 F8         [19]  408 	ld	-8 (ix), a
+    0000019D DD 7E F5         [19]  409 	ld	a, -11 (ix)
+    000001A0 CE FF            [ 7]  410 	adc	a, #0xff
+    000001A2 DD 77 F9         [19]  411 	ld	-7 (ix), a
+                         000001A5   412 	C$string.c$183$2_1$32	= .
+                                    413 	.globl	C$string.c$183$2_1$32
+                                    414 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:183: val = (i32)va_arg(args, i16);
+    000001A5 DD 7E F6         [19]  415 	ld	a, -10 (ix)
+    000001A8 C6 FE            [ 7]  416 	add	a, #0xfe
+    000001AA DD 77 FA         [19]  417 	ld	-6 (ix), a
+    000001AD DD 7E F7         [19]  418 	ld	a, -9 (ix)
+    000001B0 CE FF            [ 7]  419 	adc	a, #0xff
+    000001B2 DD 77 FB         [19]  420 	ld	-5 (ix), a
+                         000001B5   421 	C$string.c$164$3_2$37	= .
+                                    422 	.globl	C$string.c$164$3_2$37
+                                    423 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:164: switch(*ptr)
+    000001B5 DD 7E F3         [19]  424 	ld	a, -13 (ix)
+    000001B8 D6 44            [ 7]  425 	sub	a, #0x44
+    000001BA 28 6B            [12]  426 	jr	Z, 00115$
+    000001BC DD 7E F3         [19]  427 	ld	a, -13 (ix)
+    000001BF D6 49            [ 7]  428 	sub	a, #0x49
+    000001C1 28 64            [12]  429 	jr	Z, 00115$
+    000001C3 DD 7E F3         [19]  430 	ld	a, -13 (ix)
+    000001C6 D6 55            [ 7]  431 	sub	a, #0x55
+    000001C8 CAr5Br09         [10]  432 	jp	Z,00165$
+    000001CB DD 7E F3         [19]  433 	ld	a, -13 (ix)
+    000001CE D6 58            [ 7]  434 	sub	a, #0x58
+    000001D0 CAr32r04         [10]  435 	jp	Z,00133$
+                         000001D3   436 	C$string.c$256$2_1$32	= .
+                                    437 	.globl	C$string.c$256$2_1$32
+                                    438 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:256: u16 val = (u16)va_arg(args, u16);
+    000001D3 DD 7E FA         [19]  439 	ld	a, -6 (ix)
+    000001D6 DD 77 FC         [19]  440 	ld	-4 (ix), a
+    000001D9 DD 7E FB         [19]  441 	ld	a, -5 (ix)
+    000001DC DD 77 FD         [19]  442 	ld	-3 (ix), a
+                         000001DF   443 	C$string.c$164$3_2$37	= .
+                                    444 	.globl	C$string.c$164$3_2$37
+                                    445 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:164: switch(*ptr)
+    000001DF DD 7E F3         [19]  446 	ld	a, -13 (ix)
+    000001E2 D6 63            [ 7]  447 	sub	a, #0x63
+    000001E4 CArCDr08         [10]  448 	jp	Z,00159$
+    000001E7 DD 7E F3         [19]  449 	ld	a, -13 (ix)
+    000001EA D6 64            [ 7]  450 	sub	a, #0x64
+    000001EC 28 39            [12]  451 	jr	Z, 00115$
+    000001EE DD 7E F3         [19]  452 	ld	a, -13 (ix)
+    000001F1 D6 69            [ 7]  453 	sub	a, #0x69
+    000001F3 28 32            [12]  454 	jr	Z, 00115$
+    000001F5 DD 7E F3         [19]  455 	ld	a, -13 (ix)
+    000001F8 D6 73            [ 7]  456 	sub	a, #0x73
+    000001FA CArF5r08         [10]  457 	jp	Z,00160$
+    000001FD DD 7E F3         [19]  458 	ld	a, -13 (ix)
+    00000200 D6 75            [ 7]  459 	sub	a, #0x75
+    00000202 CAr5Br09         [10]  460 	jp	Z,00165$
+    00000205 DD 7E F3         [19]  461 	ld	a, -13 (ix)
+    00000208 D6 78            [ 7]  462 	sub	a, #0x78
+    0000020A CAr6Ar07         [10]  463 	jp	Z,00150$
+    0000020D C3r5Br09         [10]  464 	jp	00165$
+                         00000210   465 	C$string.c$166$4_2$41	= .
+                                    466 	.globl	C$string.c$166$4_2$41
+                                    467 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:166: case '%':
+    00000210                        468 00111$:
+                         00000210   469 	C$string.c$167$4_2$41	= .
+                                    470 	.globl	C$string.c$167$4_2$41
+                                    471 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:167: *dest++ = '%';
+    00000210 DD 6E ED         [19]  472 	ld	l, -19 (ix)
+    00000213 DD 66 EE         [19]  473 	ld	h, -18 (ix)
+    00000216 36 25            [10]  474 	ld	(hl), #0x25
+    00000218 DD 7E EF         [19]  475 	ld	a, -17 (ix)
+    0000021B DD 77 04         [19]  476 	ld	4 (ix), a
+    0000021E DD 7E F0         [19]  477 	ld	a, -16 (ix)
+    00000221 DD 77 05         [19]  478 	ld	5 (ix), a
+                         00000224   479 	C$string.c$168$4_2$41	= .
+                                    480 	.globl	C$string.c$168$4_2$41
+                                    481 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:168: break;
+    00000224 C3r5Br09         [10]  482 	jp	00165$
+                         00000227   483 	C$string.c$176$4_2$41	= .
+                                    484 	.globl	C$string.c$176$4_2$41
+                                    485 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:176: case 'd':
+    00000227                        486 00115$:
+                         00000227   487 	C$string.c$180$5_2$42	= .
+                                    488 	.globl	C$string.c$180$5_2$42
+                                    489 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:180: if((*ptr == 'I') || (*ptr == 'D'))
+    00000227 DD 6E FE         [19]  490 	ld	l, -2 (ix)
+    0000022A DD 66 FF         [19]  491 	ld	h, -1 (ix)
+    0000022D 7E               [ 7]  492 	ld	a, (hl)
+    0000022E DD 77 FD         [19]  493 	ld	-3 (ix), a
+    00000231 D6 49            [ 7]  494 	sub	a, #0x49
+    00000233 28 07            [12]  495 	jr	Z, 00116$
+    00000235 DD 7E FD         [19]  496 	ld	a, -3 (ix)
+    00000238 D6 44            [ 7]  497 	sub	a, #0x44
+    0000023A 20 2A            [12]  498 	jr	NZ, 00117$
+    0000023C                        499 00116$:
+                         0000023C   500 	C$string.c$181$5_2$42	= .
+                                    501 	.globl	C$string.c$181$5_2$42
+                                    502 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:181: val = (i32)va_arg(args, i32);
+    0000023C DD 7E F4         [19]  503 	ld	a, -12 (ix)
+    0000023F DD 77 EB         [19]  504 	ld	-21 (ix), a
+    00000242 DD 7E F5         [19]  505 	ld	a, -11 (ix)
+    00000245 DD 77 EC         [19]  506 	ld	-20 (ix), a
+    00000248 DD 7E F8         [19]  507 	ld	a, -8 (ix)
+    0000024B DD 77 FC         [19]  508 	ld	-4 (ix), a
+    0000024E DD 7E F9         [19]  509 	ld	a, -7 (ix)
+    00000251 DD 77 FD         [19]  510 	ld	-3 (ix), a
+    00000254 DD 5E FC         [19]  511 	ld	e, -4 (ix)
+    00000257 DD 56 FD         [19]  512 	ld	d, -3 (ix)
+    0000025A 21 1F 00         [10]  513 	ld	hl, #31
+    0000025D 39               [11]  514 	add	hl, sp
+    0000025E EB               [ 4]  515 	ex	de, hl
+    0000025F 01 04 00         [10]  516 	ld	bc, #0x0004
+    00000262 ED B0            [21]  517 	ldir
+    00000264 18 3B            [12]  518 	jr	00118$
+    00000266                        519 00117$:
+                         00000266   520 	C$string.c$183$5_2$42	= .
+                                    521 	.globl	C$string.c$183$5_2$42
+                                    522 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:183: val = (i32)va_arg(args, i16);
+    00000266 DD 7E F6         [19]  523 	ld	a, -10 (ix)
+    00000269 DD 77 EB         [19]  524 	ld	-21 (ix), a
+    0000026C DD 7E F7         [19]  525 	ld	a, -9 (ix)
+    0000026F DD 77 EC         [19]  526 	ld	-20 (ix), a
+    00000272 DD 7E FA         [19]  527 	ld	a, -6 (ix)
+    00000275 DD 77 FC         [19]  528 	ld	-4 (ix), a
+    00000278 DD 7E FB         [19]  529 	ld	a, -5 (ix)
+    0000027B DD 77 FD         [19]  530 	ld	-3 (ix), a
+    0000027E DD 6E FC         [19]  531 	ld	l, -4 (ix)
+    00000281 DD 66 FD         [19]  532 	ld	h, -3 (ix)
+    00000284 7E               [ 7]  533 	ld	a, (hl)
+    00000285 DD 77 FC         [19]  534 	ld	-4 (ix), a
+    00000288 23               [ 6]  535 	inc	hl
+    00000289 7E               [ 7]  536 	ld	a, (hl)
+    0000028A DD 77 FD         [19]  537 	ld	-3 (ix), a
+    0000028D DD 7E FC         [19]  538 	ld	a, -4 (ix)
+    00000290 DD 77 FA         [19]  539 	ld	-6 (ix), a
+    00000293 DD 7E FD         [19]  540 	ld	a, -3 (ix)
+    00000296 DD 77 FB         [19]  541 	ld	-5 (ix), a
+    00000299 07               [ 4]  542 	rlca
+    0000029A 9F               [ 4]  543 	sbc	a, a
+    0000029B DD 77 FC         [19]  544 	ld	-4 (ix), a
+    0000029E DD 77 FD         [19]  545 	ld	-3 (ix), a
+    000002A1                        546 00118$:
+                         000002A1   547 	C$string.c$188$5_2$42	= .
+                                    548 	.globl	C$string.c$188$5_2$42
+                                    549 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:188: if(val < 0)
+    000002A1 DD CB FD 7E      [20]  550 	bit	7, -3 (ix)
+    000002A5 28 32            [12]  551 	jr	Z, 00121$
+                         000002A7   552 	C$string.c$190$6_2$43	= .
+                                    553 	.globl	C$string.c$190$6_2$43
+                                    554 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:190: *dest++ = '-';
+    000002A7 DD 6E ED         [19]  555 	ld	l, -19 (ix)
+    000002AA DD 66 EE         [19]  556 	ld	h, -18 (ix)
+    000002AD 36 2D            [10]  557 	ld	(hl), #0x2d
+    000002AF DD 7E EF         [19]  558 	ld	a, -17 (ix)
+    000002B2 DD 77 04         [19]  559 	ld	4 (ix), a
+    000002B5 DD 7E F0         [19]  560 	ld	a, -16 (ix)
+    000002B8 DD 77 05         [19]  561 	ld	5 (ix), a
+                         000002BB   562 	C$string.c$191$6_2$43	= .
+                                    563 	.globl	C$string.c$191$6_2$43
+                                    564 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:191: val = -val;
+    000002BB AF               [ 4]  565 	xor	a, a
+    000002BC DD 96 FA         [19]  566 	sub	a, -6 (ix)
+    000002BF DD 77 FA         [19]  567 	ld	-6 (ix), a
+    000002C2 3E 00            [ 7]  568 	ld	a, #0x00
+    000002C4 DD 9E FB         [19]  569 	sbc	a, -5 (ix)
+    000002C7 DD 77 FB         [19]  570 	ld	-5 (ix), a
+    000002CA 3E 00            [ 7]  571 	ld	a, #0x00
+    000002CC DD 9E FC         [19]  572 	sbc	a, -4 (ix)
+    000002CF DD 77 FC         [19]  573 	ld	-4 (ix), a
+    000002D2 9F               [ 4]  574 	sbc	a, a
+    000002D3 DD 96 FD         [19]  575 	sub	a, -3 (ix)
+    000002D6 DD 77 FD         [19]  576 	ld	-3 (ix), a
+    000002D9                        577 00121$:
+                         000002D9   578 	C$string.c$194$6_2$44	= .
+                                    579 	.globl	C$string.c$194$6_2$44
+                                    580 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:194: c8* ptr = str;
+                         000002D9   581 	C$string.c$195$5_3$44	= .
+                                    582 	.globl	C$string.c$195$5_3$44
+                                    583 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:195: *ptr = 0;
+    000002D9 DD 36 DB 00      [19]  584 	ld	-37 (ix), #0x00
+                         000002DD   585 	C$string.c$197$2_1$32	= .
+                                    586 	.globl	C$string.c$197$2_1$32
+                                    587 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:197: while(val >= 10)
+    000002DD E5               [11]  588 	push	hl
+    000002DE F5               [11]  589 	push	af
+    000002DF 21 04 00         [10]  590 	ld	hl, #4
+    000002E2 39               [11]  591 	add	hl, sp
+    000002E3 DD 75 EF         [19]  592 	ld	-17 (ix), l
+    000002E6 21 04 00         [10]  593 	ld	hl, #4
+    000002E9 39               [11]  594 	add	hl, sp
+    000002EA F1               [10]  595 	pop	af
+    000002EB DD 74 F0         [19]  596 	ld	-16 (ix), h
+    000002EE E1               [10]  597 	pop	hl
+    000002EF DD 36 F9 01      [19]  598 	ld	-7 (ix), #0x01
+    000002F3                        599 00122$:
+                         000002F3   600 	C$string.c$199$2_1$32	= .
+                                    601 	.globl	C$string.c$199$2_1$32
+                                    602 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:199: *++ptr = '0' + (val % 10);
+    000002F3 DD 7E EF         [19]  603 	ld	a, -17 (ix)
+    000002F6 C6 01            [ 7]  604 	add	a, #0x01
+    000002F8 DD 77 F3         [19]  605 	ld	-13 (ix), a
+    000002FB DD 7E F0         [19]  606 	ld	a, -16 (ix)
+    000002FE CE 00            [ 7]  607 	adc	a, #0x00
+    00000300 DD 77 F4         [19]  608 	ld	-12 (ix), a
+                         00000303   609 	C$string.c$197$5_4$45	= .
+                                    610 	.globl	C$string.c$197$5_4$45
+                                    611 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:197: while(val >= 10)
+    00000303 DD 7E FA         [19]  612 	ld	a, -6 (ix)
+    00000306 D6 0A            [ 7]  613 	sub	a, #0x0a
+    00000308 DD 7E FB         [19]  614 	ld	a, -5 (ix)
+    0000030B DE 00            [ 7]  615 	sbc	a, #0x00
+    0000030D DD 7E FC         [19]  616 	ld	a, -4 (ix)
+    00000310 DE 00            [ 7]  617 	sbc	a, #0x00
+    00000312 DD 7E FD         [19]  618 	ld	a, -3 (ix)
+    00000315 17               [ 4]  619 	rla
+    00000316 3F               [ 4]  620 	ccf
+    00000317 1F               [ 4]  621 	rra
+    00000318 DE 80            [ 7]  622 	sbc	a, #0x80
+    0000031A 38 69            [12]  623 	jr	C, 00230$
+                         0000031C   624 	C$string.c$199$6_4$46	= .
+                                    625 	.globl	C$string.c$199$6_4$46
+                                    626 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:199: *++ptr = '0' + (val % 10);
+    0000031C DD 7E F3         [19]  627 	ld	a, -13 (ix)
+    0000031F DD 77 EF         [19]  628 	ld	-17 (ix), a
+    00000322 DD 7E F4         [19]  629 	ld	a, -12 (ix)
+    00000325 DD 77 F0         [19]  630 	ld	-16 (ix), a
+    00000328 21 00 00         [10]  631 	ld	hl, #0x0000
+    0000032B E5               [11]  632 	push	hl
+    0000032C 2E 0A            [ 7]  633 	ld	l, #0x0a
+    0000032E E5               [11]  634 	push	hl
+    0000032F DD 5E FA         [19]  635 	ld	e, -6 (ix)
+    00000332 DD 56 FB         [19]  636 	ld	d, -5 (ix)
+    00000335 DD 6E FC         [19]  637 	ld	l, -4 (ix)
+                                    638 ;	spillPairReg hl
+                                    639 ;	spillPairReg hl
+    00000338 DD 66 FD         [19]  640 	ld	h, -3 (ix)
+                                    641 ;	spillPairReg hl
+                                    642 ;	spillPairReg hl
+    0000033B CDr00r00         [17]  643 	call	__modslong
+    0000033E F1               [10]  644 	pop	af
+    0000033F F1               [10]  645 	pop	af
+    00000340 DD 73 F5         [19]  646 	ld	-11 (ix), e
+    00000343 DD 72 F6         [19]  647 	ld	-10 (ix), d
+    00000346 DD 75 F7         [19]  648 	ld	-9 (ix), l
+    00000349 DD 74 F8         [19]  649 	ld	-8 (ix), h
+    0000034C DD 7E F5         [19]  650 	ld	a, -11 (ix)
+    0000034F DD 77 F8         [19]  651 	ld	-8 (ix), a
+    00000352 C6 30            [ 7]  652 	add	a, #0x30
+    00000354 DD 6E F3         [19]  653 	ld	l, -13 (ix)
+    00000357 DD 66 F4         [19]  654 	ld	h, -12 (ix)
+    0000035A 77               [ 7]  655 	ld	(hl), a
+                         0000035B   656 	C$string.c$200$2_1$32	= .
+                                    657 	.globl	C$string.c$200$2_1$32
+                                    658 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:200: val /= 10;
+    0000035B 21 00 00         [10]  659 	ld	hl, #0x0000
+    0000035E E5               [11]  660 	push	hl
+    0000035F 2E 0A            [ 7]  661 	ld	l, #0x0a
+    00000361 E5               [11]  662 	push	hl
+    00000362 DD 5E FA         [19]  663 	ld	e, -6 (ix)
+    00000365 DD 56 FB         [19]  664 	ld	d, -5 (ix)
+    00000368 DD 6E FC         [19]  665 	ld	l, -4 (ix)
+                                    666 ;	spillPairReg hl
+                                    667 ;	spillPairReg hl
+    0000036B DD 66 FD         [19]  668 	ld	h, -3 (ix)
+                                    669 ;	spillPairReg hl
+                                    670 ;	spillPairReg hl
+    0000036E CDr00r00         [17]  671 	call	__divslong
+    00000371 F1               [10]  672 	pop	af
+    00000372 F1               [10]  673 	pop	af
+    00000373 DD 73 FA         [19]  674 	ld	-6 (ix), e
+    00000376 DD 72 FB         [19]  675 	ld	-5 (ix), d
+    00000379 DD 75 FC         [19]  676 	ld	-4 (ix), l
+    0000037C DD 74 FD         [19]  677 	ld	-3 (ix), h
+                         0000037F   678 	C$string.c$201$6_4$46	= .
+                                    679 	.globl	C$string.c$201$6_4$46
+                                    680 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:201: digit++;
+    0000037F DD 34 F9         [23]  681 	inc	-7 (ix)
+    00000382 C3rF3r02         [10]  682 	jp	00122$
+    00000385                        683 00230$:
+    00000385 DD 7E F9         [19]  684 	ld	a, -7 (ix)
+    00000388 DD 77 F6         [19]  685 	ld	-10 (ix), a
+                         0000038B   686 	C$string.c$203$5_4$45	= .
+                                    687 	.globl	C$string.c$203$5_4$45
+                                    688 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:203: *++ptr = '0' + val;
+    0000038B DD 7E F3         [19]  689 	ld	a, -13 (ix)
+    0000038E DD 77 F7         [19]  690 	ld	-9 (ix), a
+    00000391 DD 7E F4         [19]  691 	ld	a, -12 (ix)
+    00000394 DD 77 F8         [19]  692 	ld	-8 (ix), a
+    00000397 DD 7E FA         [19]  693 	ld	a, -6 (ix)
+    0000039A DD 77 FD         [19]  694 	ld	-3 (ix), a
+    0000039D C6 30            [ 7]  695 	add	a, #0x30
+    0000039F DD 6E F7         [19]  696 	ld	l, -9 (ix)
+    000003A2 DD 66 F8         [19]  697 	ld	h, -8 (ix)
+    000003A5 77               [ 7]  698 	ld	(hl), a
+                         000003A6   699 	C$string.c$205$5_4$45	= .
+                                    700 	.globl	C$string.c$205$5_4$45
+                                    701 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:205: if(len > digit)
+    000003A6 DD 7E F9         [19]  702 	ld	a, -7 (ix)
+    000003A9 DD 96 F2         [19]  703 	sub	a, -14 (ix)
+    000003AC 30 5B            [12]  704 	jr	NC, 00211$
+                         000003AE   705 	C$string.c$207$6_4$47	= .
+                                    706 	.globl	C$string.c$207$6_4$47
+                                    707 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:207: c8 padChr = (pad == STRINT_PAD_ZERO) ? '0' : ' ';
+    000003AE DD 7E F1         [19]  708 	ld	a, -15 (ix)
+    000003B1 3D               [ 4]  709 	dec	a
+    000003B2 20 05            [12]  710 	jr	NZ, 00181$
+    000003B4 01 30 00         [10]  711 	ld	bc, #0x0030
+    000003B7 18 03            [12]  712 	jr	00182$
+    000003B9                        713 00181$:
+    000003B9 01 20 00         [10]  714 	ld	bc, #0x0020
+    000003BC                        715 00182$:
+    000003BC DD 71 FB         [19]  716 	ld	-5 (ix), c
+                         000003BF   717 	C$string.c$208$2_1$32	= .
+                                    718 	.globl	C$string.c$208$2_1$32
+                                    719 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:208: for(u8 i = 0; i < len - digit; ++i)
+    000003BF DD 7E 04         [19]  720 	ld	a, 4 (ix)
+    000003C2 DD 77 FC         [19]  721 	ld	-4 (ix), a
+    000003C5 DD 7E 05         [19]  722 	ld	a, 5 (ix)
+    000003C8 DD 77 FD         [19]  723 	ld	-3 (ix), a
+    000003CB 0E 00            [ 7]  724 	ld	c, #0x00
+    000003CD                        725 00174$:
+    000003CD DD 6E F2         [19]  726 	ld	l, -14 (ix)
+                                    727 ;	spillPairReg hl
+                                    728 ;	spillPairReg hl
+    000003D0 26 00            [ 7]  729 	ld	h, #0x00
+                                    730 ;	spillPairReg hl
+                                    731 ;	spillPairReg hl
+    000003D2 DD 5E F6         [19]  732 	ld	e, -10 (ix)
+    000003D5 16 00            [ 7]  733 	ld	d, #0x00
+    000003D7 BF               [ 4]  734 	cp	a, a
+    000003D8 ED 52            [15]  735 	sbc	hl, de
+    000003DA 79               [ 4]  736 	ld	a, c
+    000003DB 1E 00            [ 7]  737 	ld	e, #0x00
+    000003DD 95               [ 4]  738 	sub	a, l
+    000003DE 7B               [ 4]  739 	ld	a, e
+    000003DF 9C               [ 4]  740 	sbc	a, h
+    000003E0 E2rE5r03         [10]  741 	jp	PO, 00440$
+    000003E3 EE 80            [ 7]  742 	xor	a, #0x80
+    000003E5                        743 00440$:
+    000003E5 F2rFDr03         [10]  744 	jp	P, 00231$
+                         000003E8   745 	C$string.c$209$7_4$48	= .
+                                    746 	.globl	C$string.c$209$7_4$48
+                                    747 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:209: *dest++ = padChr;
+    000003E8 DD 6E FC         [19]  748 	ld	l, -4 (ix)
+    000003EB DD 66 FD         [19]  749 	ld	h, -3 (ix)
+    000003EE DD 7E FB         [19]  750 	ld	a, -5 (ix)
+    000003F1 77               [ 7]  751 	ld	(hl), a
+    000003F2 DD 34 FC         [23]  752 	inc	-4 (ix)
+    000003F5 20 03            [12]  753 	jr	NZ, 00441$
+    000003F7 DD 34 FD         [23]  754 	inc	-3 (ix)
+    000003FA                        755 00441$:
+                         000003FA   756 	C$string.c$208$7_4$48	= .
+                                    757 	.globl	C$string.c$208$7_4$48
+                                    758 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:208: for(u8 i = 0; i < len - digit; ++i)
+    000003FA 0C               [ 4]  759 	inc	c
+    000003FB 18 D0            [12]  760 	jr	00174$
+                         000003FD   761 	C$string.c$212$2_1$32	= .
+                                    762 	.globl	C$string.c$212$2_1$32
+                                    763 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:212: while(*ptr != 0)
+    000003FD                        764 00231$:
+    000003FD DD 7E FC         [19]  765 	ld	a, -4 (ix)
+    00000400 DD 77 04         [19]  766 	ld	4 (ix), a
+    00000403 DD 7E FD         [19]  767 	ld	a, -3 (ix)
+    00000406 DD 77 05         [19]  768 	ld	5 (ix), a
+    00000409                        769 00211$:
+    00000409 DD 4E F7         [19]  770 	ld	c, -9 (ix)
+    0000040C DD 46 F8         [19]  771 	ld	b, -8 (ix)
+    0000040F DD 7E 04         [19]  772 	ld	a, 4 (ix)
+    00000412 DD 77 FC         [19]  773 	ld	-4 (ix), a
+    00000415 DD 7E 05         [19]  774 	ld	a, 5 (ix)
+    00000418 DD 77 FD         [19]  775 	ld	-3 (ix), a
+    0000041B                        776 00128$:
+    0000041B 0A               [ 7]  777 	ld	a, (bc)
+    0000041C B7               [ 4]  778 	or	a, a
+    0000041D CAr47r09         [10]  779 	jp	Z, 00232$
+                         00000420   780 	C$string.c$213$5_4$45	= .
+                                    781 	.globl	C$string.c$213$5_4$45
+                                    782 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:213: *dest++ = *ptr--;
+    00000420 0B               [ 6]  783 	dec	bc
+    00000421 DD 6E FC         [19]  784 	ld	l, -4 (ix)
+    00000424 DD 66 FD         [19]  785 	ld	h, -3 (ix)
+    00000427 77               [ 7]  786 	ld	(hl), a
+    00000428 DD 34 FC         [23]  787 	inc	-4 (ix)
+    0000042B 20 EE            [12]  788 	jr	NZ, 00128$
+    0000042D DD 34 FD         [23]  789 	inc	-3 (ix)
+    00000430 18 E9            [12]  790 	jr	00128$
+                         00000432   791 	C$string.c$226$4_2$41	= .
+                                    792 	.globl	C$string.c$226$4_2$41
+                                    793 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:226: case 'X':
+    00000432                        794 00133$:
+                         00000432   795 	C$string.c$228$5_2$49	= .
+                                    796 	.globl	C$string.c$228$5_2$49
+                                    797 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:228: if(len == 0)
+    00000432 DD 7E F2         [19]  798 	ld	a, -14 (ix)
+    00000435 B7               [ 4]  799 	or	a, a
+    00000436 20 04            [12]  800 	jr	NZ, 00135$
+                         00000438   801 	C$string.c$229$5_2$49	= .
+                                    802 	.globl	C$string.c$229$5_2$49
+                                    803 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:229: len = 8;
+    00000438 DD 36 F2 08      [19]  804 	ld	-14 (ix), #0x08
+    0000043C                        805 00135$:
+                         0000043C   806 	C$string.c$230$5_3$50	= .
+                                    807 	.globl	C$string.c$230$5_3$50
+                                    808 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:230: u32 val = (u32)va_arg(args, u32);
+    0000043C DD 7E F4         [19]  809 	ld	a, -12 (ix)
+    0000043F DD 77 EB         [19]  810 	ld	-21 (ix), a
+    00000442 DD 7E F5         [19]  811 	ld	a, -11 (ix)
+    00000445 DD 77 EC         [19]  812 	ld	-20 (ix), a
+    00000448 DD 7E F8         [19]  813 	ld	a, -8 (ix)
+    0000044B DD 77 FC         [19]  814 	ld	-4 (ix), a
+    0000044E DD 7E F9         [19]  815 	ld	a, -7 (ix)
+    00000451 DD 77 FD         [19]  816 	ld	-3 (ix), a
+    00000454 DD 5E FC         [19]  817 	ld	e, -4 (ix)
+    00000457 DD 56 FD         [19]  818 	ld	d, -3 (ix)
+    0000045A 21 1F 00         [10]  819 	ld	hl, #31
+    0000045D 39               [11]  820 	add	hl, sp
+    0000045E EB               [ 4]  821 	ex	de, hl
+    0000045F 01 04 00         [10]  822 	ld	bc, #0x0004
+    00000462 ED B0            [21]  823 	ldir
+                         00000464   824 	C$string.c$232$5_3$50	= .
+                                    825 	.globl	C$string.c$232$5_3$50
+                                    826 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:232: if(len > 7)
+    00000464 3E 07            [ 7]  827 	ld	a, #0x07
+    00000466 DD 96 F2         [19]  828 	sub	a, -14 (ix)
+    00000469 30 29            [12]  829 	jr	NC, 00137$
+                         0000046B   830 	C$string.c$233$5_3$50	= .
+                                    831 	.globl	C$string.c$233$5_3$50
+                                    832 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:233: *dest++ = g_HexChar[(val >> 28) & 0xF];
+    0000046B DD 5E FD         [19]  833 	ld	e, -3 (ix)
+    0000046E 16 00            [ 7]  834 	ld	d, #0x00
+    00000470 06 04            [ 7]  835 	ld	b, #0x04
+    00000472                        836 00443$:
+    00000472 CB 3B            [ 8]  837 	srl	e
+    00000474 10 FC            [13]  838 	djnz	00443$
+    00000476 7B               [ 4]  839 	ld	a, e
+    00000477 E6 0F            [ 7]  840 	and	a, #0x0f
+    00000479 4F               [ 4]  841 	ld	c, a
+    0000047A 06 00            [ 7]  842 	ld	b, #0x00
+    0000047C 21r06r00         [10]  843 	ld	hl, #_g_HexChar
+    0000047F 09               [11]  844 	add	hl, bc
+    00000480 7E               [ 7]  845 	ld	a, (hl)
+    00000481 DD 6E ED         [19]  846 	ld	l, -19 (ix)
+    00000484 DD 66 EE         [19]  847 	ld	h, -18 (ix)
+    00000487 77               [ 7]  848 	ld	(hl), a
+    00000488 DD 7E EF         [19]  849 	ld	a, -17 (ix)
+    0000048B DD 77 04         [19]  850 	ld	4 (ix), a
+    0000048E DD 7E F0         [19]  851 	ld	a, -16 (ix)
+    00000491 DD 77 05         [19]  852 	ld	5 (ix), a
+    00000494                        853 00137$:
+                         00000494   854 	C$string.c$234$5_3$50	= .
+                                    855 	.globl	C$string.c$234$5_3$50
+                                    856 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:234: if(len > 6)
+    00000494 3E 06            [ 7]  857 	ld	a, #0x06
+    00000496 DD 96 F2         [19]  858 	sub	a, -14 (ix)
+    00000499 30 53            [12]  859 	jr	NC, 00139$
+                         0000049B   860 	C$string.c$235$5_3$50	= .
+                                    861 	.globl	C$string.c$235$5_3$50
+                                    862 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:235: *dest++ = g_HexChar[(val >> 24) & 0xF];
+    0000049B DD 7E 04         [19]  863 	ld	a, 4 (ix)
+    0000049E DD 77 F4         [19]  864 	ld	-12 (ix), a
+    000004A1 DD 7E 05         [19]  865 	ld	a, 5 (ix)
+    000004A4 DD 77 F5         [19]  866 	ld	-11 (ix), a
+    000004A7 DD 7E FD         [19]  867 	ld	a, -3 (ix)
+    000004AA DD 77 F9         [19]  868 	ld	-7 (ix), a
+    000004AD DD 77 F8         [19]  869 	ld	-8 (ix), a
+    000004B0 DD 36 F9 00      [19]  870 	ld	-7 (ix), #0x00
+    000004B4 DD 7E F8         [19]  871 	ld	a, -8 (ix)
+    000004B7 E6 0F            [ 7]  872 	and	a, #0x0f
+    000004B9 DD 77 F6         [19]  873 	ld	-10 (ix), a
+    000004BC DD 36 F7 00      [19]  874 	ld	-9 (ix), #0x00
+    000004C0 3Er06            [ 7]  875 	ld	a, #<(_g_HexChar)
+    000004C2 DD 86 F6         [19]  876 	add	a, -10 (ix)
+    000004C5 DD 77 F8         [19]  877 	ld	-8 (ix), a
+    000004C8 3Es00            [ 7]  878 	ld	a, #>(_g_HexChar)
+    000004CA DD 8E F7         [19]  879 	adc	a, -9 (ix)
+    000004CD DD 77 F9         [19]  880 	ld	-7 (ix), a
+    000004D0 DD 6E F8         [19]  881 	ld	l, -8 (ix)
+    000004D3 DD 66 F9         [19]  882 	ld	h, -7 (ix)
+    000004D6 7E               [ 7]  883 	ld	a, (hl)
+    000004D7 DD 6E F4         [19]  884 	ld	l, -12 (ix)
+    000004DA DD 66 F5         [19]  885 	ld	h, -11 (ix)
+    000004DD 77               [ 7]  886 	ld	(hl), a
+    000004DE DD 7E F4         [19]  887 	ld	a, -12 (ix)
+    000004E1 C6 01            [ 7]  888 	add	a, #0x01
+    000004E3 DD 77 04         [19]  889 	ld	4 (ix), a
+    000004E6 DD 7E F5         [19]  890 	ld	a, -11 (ix)
+    000004E9 CE 00            [ 7]  891 	adc	a, #0x00
+    000004EB DD 77 05         [19]  892 	ld	5 (ix), a
+    000004EE                        893 00139$:
+                         000004EE   894 	C$string.c$236$5_3$50	= .
+                                    895 	.globl	C$string.c$236$5_3$50
+                                    896 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:236: if(len > 5)
+    000004EE 3E 05            [ 7]  897 	ld	a, #0x05
+    000004F0 DD 96 F2         [19]  898 	sub	a, -14 (ix)
+    000004F3 30 71            [12]  899 	jr	NC, 00141$
+                         000004F5   900 	C$string.c$237$5_3$50	= .
+                                    901 	.globl	C$string.c$237$5_3$50
+                                    902 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:237: *dest++ = g_HexChar[(val >> 20) & 0xF];
+    000004F5 DD 7E 04         [19]  903 	ld	a, 4 (ix)
+    000004F8 DD 77 F4         [19]  904 	ld	-12 (ix), a
+    000004FB DD 7E 05         [19]  905 	ld	a, 5 (ix)
+    000004FE DD 77 F5         [19]  906 	ld	-11 (ix), a
+    00000501 DD 7E FC         [19]  907 	ld	a, -4 (ix)
+    00000504 DD 77 F6         [19]  908 	ld	-10 (ix), a
+    00000507 DD 7E FD         [19]  909 	ld	a, -3 (ix)
+    0000050A DD 77 F7         [19]  910 	ld	-9 (ix), a
+    0000050D AF               [ 4]  911 	xor	a, a
+    0000050E DD 77 F8         [19]  912 	ld	-8 (ix), a
+    00000511 DD 77 F9         [19]  913 	ld	-7 (ix), a
+    00000514 06 04            [ 7]  914 	ld	b, #0x04
+    00000516                        915 00445$:
+    00000516 DD CB F7 3E      [23]  916 	srl	-9 (ix)
+    0000051A DD CB F6 1E      [23]  917 	rr	-10 (ix)
+    0000051E 10 F6            [13]  918 	djnz	00445$
+    00000520 DD 7E F6         [19]  919 	ld	a, -10 (ix)
+    00000523 DD 77 F8         [19]  920 	ld	-8 (ix), a
+    00000526 DD 7E F7         [19]  921 	ld	a, -9 (ix)
+    00000529 DD 77 F9         [19]  922 	ld	-7 (ix), a
+    0000052C DD 7E F8         [19]  923 	ld	a, -8 (ix)
+    0000052F E6 0F            [ 7]  924 	and	a, #0x0f
+    00000531 DD 77 F6         [19]  925 	ld	-10 (ix), a
+    00000534 DD 36 F7 00      [19]  926 	ld	-9 (ix), #0x00
+    00000538 3Er06            [ 7]  927 	ld	a, #<(_g_HexChar)
+    0000053A DD 86 F6         [19]  928 	add	a, -10 (ix)
+    0000053D DD 77 F8         [19]  929 	ld	-8 (ix), a
+    00000540 3Es00            [ 7]  930 	ld	a, #>(_g_HexChar)
+    00000542 DD 8E F7         [19]  931 	adc	a, -9 (ix)
+    00000545 DD 77 F9         [19]  932 	ld	-7 (ix), a
+    00000548 DD 6E F8         [19]  933 	ld	l, -8 (ix)
+    0000054B DD 66 F9         [19]  934 	ld	h, -7 (ix)
+    0000054E 7E               [ 7]  935 	ld	a, (hl)
+    0000054F DD 6E F4         [19]  936 	ld	l, -12 (ix)
+    00000552 DD 66 F5         [19]  937 	ld	h, -11 (ix)
+    00000555 77               [ 7]  938 	ld	(hl), a
+    00000556 DD 7E F4         [19]  939 	ld	a, -12 (ix)
+    00000559 C6 01            [ 7]  940 	add	a, #0x01
+    0000055B DD 77 04         [19]  941 	ld	4 (ix), a
+    0000055E DD 7E F5         [19]  942 	ld	a, -11 (ix)
+    00000561 CE 00            [ 7]  943 	adc	a, #0x00
+    00000563 DD 77 05         [19]  944 	ld	5 (ix), a
+    00000566                        945 00141$:
+                         00000566   946 	C$string.c$238$5_3$50	= .
+                                    947 	.globl	C$string.c$238$5_3$50
+                                    948 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:238: if(len > 4)
+    00000566 3E 04            [ 7]  949 	ld	a, #0x04
+    00000568 DD 96 F2         [19]  950 	sub	a, -14 (ix)
+    0000056B 30 53            [12]  951 	jr	NC, 00143$
+                         0000056D   952 	C$string.c$239$5_3$50	= .
+                                    953 	.globl	C$string.c$239$5_3$50
+                                    954 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:239: *dest++ = g_HexChar[(val >> 16) & 0xF];
+    0000056D DD 7E 04         [19]  955 	ld	a, 4 (ix)
+    00000570 DD 77 F4         [19]  956 	ld	-12 (ix), a
+    00000573 DD 7E 05         [19]  957 	ld	a, 5 (ix)
+    00000576 DD 77 F5         [19]  958 	ld	-11 (ix), a
+    00000579 DD 7E FC         [19]  959 	ld	a, -4 (ix)
+    0000057C DD 77 F9         [19]  960 	ld	-7 (ix), a
+    0000057F DD 77 F8         [19]  961 	ld	-8 (ix), a
+    00000582 DD 36 F9 00      [19]  962 	ld	-7 (ix), #0x00
+    00000586 DD 7E F8         [19]  963 	ld	a, -8 (ix)
+    00000589 E6 0F            [ 7]  964 	and	a, #0x0f
+    0000058B DD 77 F6         [19]  965 	ld	-10 (ix), a
+    0000058E DD 36 F7 00      [19]  966 	ld	-9 (ix), #0x00
+    00000592 3Er06            [ 7]  967 	ld	a, #<(_g_HexChar)
+    00000594 DD 86 F6         [19]  968 	add	a, -10 (ix)
+    00000597 DD 77 F8         [19]  969 	ld	-8 (ix), a
+    0000059A 3Es00            [ 7]  970 	ld	a, #>(_g_HexChar)
+    0000059C DD 8E F7         [19]  971 	adc	a, -9 (ix)
+    0000059F DD 77 F9         [19]  972 	ld	-7 (ix), a
+    000005A2 DD 6E F8         [19]  973 	ld	l, -8 (ix)
+    000005A5 DD 66 F9         [19]  974 	ld	h, -7 (ix)
+    000005A8 7E               [ 7]  975 	ld	a, (hl)
+    000005A9 DD 6E F4         [19]  976 	ld	l, -12 (ix)
+    000005AC DD 66 F5         [19]  977 	ld	h, -11 (ix)
+    000005AF 77               [ 7]  978 	ld	(hl), a
+    000005B0 DD 7E F4         [19]  979 	ld	a, -12 (ix)
+    000005B3 C6 01            [ 7]  980 	add	a, #0x01
+    000005B5 DD 77 04         [19]  981 	ld	4 (ix), a
+    000005B8 DD 7E F5         [19]  982 	ld	a, -11 (ix)
+    000005BB CE 00            [ 7]  983 	adc	a, #0x00
+    000005BD DD 77 05         [19]  984 	ld	5 (ix), a
+    000005C0                        985 00143$:
+                         000005C0   986 	C$string.c$240$5_3$50	= .
+                                    987 	.globl	C$string.c$240$5_3$50
+                                    988 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:240: if(len > 3)
+    000005C0 3E 03            [ 7]  989 	ld	a, #0x03
+    000005C2 DD 96 F2         [19]  990 	sub	a, -14 (ix)
+    000005C5 30 78            [12]  991 	jr	NC, 00145$
+                         000005C7   992 	C$string.c$241$5_3$50	= .
+                                    993 	.globl	C$string.c$241$5_3$50
+                                    994 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:241: *dest++ = g_HexChar[(val >> 12) & 0xF];
+    000005C7 DD 7E 04         [19]  995 	ld	a, 4 (ix)
+    000005CA DD 77 F4         [19]  996 	ld	-12 (ix), a
+    000005CD DD 7E 05         [19]  997 	ld	a, 5 (ix)
+    000005D0 DD 77 F5         [19]  998 	ld	-11 (ix), a
+    000005D3 DD 7E FB         [19]  999 	ld	a, -5 (ix)
+    000005D6 DD 77 F6         [19] 1000 	ld	-10 (ix), a
+    000005D9 DD 7E FC         [19] 1001 	ld	a, -4 (ix)
+    000005DC DD 77 F7         [19] 1002 	ld	-9 (ix), a
+    000005DF DD 7E FD         [19] 1003 	ld	a, -3 (ix)
+    000005E2 DD 77 F8         [19] 1004 	ld	-8 (ix), a
+    000005E5 DD 36 F9 00      [19] 1005 	ld	-7 (ix), #0x00
+    000005E9 06 04            [ 7] 1006 	ld	b, #0x04
+    000005EB                       1007 00447$:
+    000005EB DD CB F8 3E      [23] 1008 	srl	-8 (ix)
+    000005EF DD CB F7 1E      [23] 1009 	rr	-9 (ix)
+    000005F3 DD CB F6 1E      [23] 1010 	rr	-10 (ix)
+    000005F7 10 F2            [13] 1011 	djnz	00447$
+    000005F9 DD 7E F6         [19] 1012 	ld	a, -10 (ix)
+    000005FC DD 77 F8         [19] 1013 	ld	-8 (ix), a
+    000005FF DD 7E F7         [19] 1014 	ld	a, -9 (ix)
+    00000602 DD 77 F9         [19] 1015 	ld	-7 (ix), a
+    00000605 DD 7E F8         [19] 1016 	ld	a, -8 (ix)
+    00000608 E6 0F            [ 7] 1017 	and	a, #0x0f
+    0000060A DD 77 F6         [19] 1018 	ld	-10 (ix), a
+    0000060D DD 36 F7 00      [19] 1019 	ld	-9 (ix), #0x00
+    00000611 3Er06            [ 7] 1020 	ld	a, #<(_g_HexChar)
+    00000613 DD 86 F6         [19] 1021 	add	a, -10 (ix)
+    00000616 DD 77 F8         [19] 1022 	ld	-8 (ix), a
+    00000619 3Es00            [ 7] 1023 	ld	a, #>(_g_HexChar)
+    0000061B DD 8E F7         [19] 1024 	adc	a, -9 (ix)
+    0000061E DD 77 F9         [19] 1025 	ld	-7 (ix), a
+    00000621 DD 6E F8         [19] 1026 	ld	l, -8 (ix)
+    00000624 DD 66 F9         [19] 1027 	ld	h, -7 (ix)
+    00000627 7E               [ 7] 1028 	ld	a, (hl)
+    00000628 DD 6E F4         [19] 1029 	ld	l, -12 (ix)
+    0000062B DD 66 F5         [19] 1030 	ld	h, -11 (ix)
+    0000062E 77               [ 7] 1031 	ld	(hl), a
+    0000062F DD 7E F4         [19] 1032 	ld	a, -12 (ix)
+    00000632 C6 01            [ 7] 1033 	add	a, #0x01
+    00000634 DD 77 04         [19] 1034 	ld	4 (ix), a
+    00000637 DD 7E F5         [19] 1035 	ld	a, -11 (ix)
+    0000063A CE 00            [ 7] 1036 	adc	a, #0x00
+    0000063C DD 77 05         [19] 1037 	ld	5 (ix), a
+    0000063F                       1038 00145$:
+                         0000063F  1039 	C$string.c$242$5_3$50	= .
+                                   1040 	.globl	C$string.c$242$5_3$50
+                                   1041 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:242: if(len > 2)
+    0000063F 3E 02            [ 7] 1042 	ld	a, #0x02
+    00000641 DD 96 F2         [19] 1043 	sub	a, -14 (ix)
+    00000644 30 53            [12] 1044 	jr	NC, 00147$
+                         00000646  1045 	C$string.c$243$5_3$50	= .
+                                   1046 	.globl	C$string.c$243$5_3$50
+                                   1047 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:243: *dest++ = g_HexChar[(val >> 8) & 0xF];
+    00000646 DD 7E 04         [19] 1048 	ld	a, 4 (ix)
+    00000649 DD 77 F4         [19] 1049 	ld	-12 (ix), a
+    0000064C DD 7E 05         [19] 1050 	ld	a, 5 (ix)
+    0000064F DD 77 F5         [19] 1051 	ld	-11 (ix), a
+    00000652 DD 7E FB         [19] 1052 	ld	a, -5 (ix)
+    00000655 DD 77 F9         [19] 1053 	ld	-7 (ix), a
+    00000658 DD 77 F8         [19] 1054 	ld	-8 (ix), a
+    0000065B DD 36 F9 00      [19] 1055 	ld	-7 (ix), #0x00
+    0000065F DD 7E F8         [19] 1056 	ld	a, -8 (ix)
+    00000662 E6 0F            [ 7] 1057 	and	a, #0x0f
+    00000664 DD 77 F6         [19] 1058 	ld	-10 (ix), a
+    00000667 DD 36 F7 00      [19] 1059 	ld	-9 (ix), #0x00
+    0000066B 3Er06            [ 7] 1060 	ld	a, #<(_g_HexChar)
+    0000066D DD 86 F6         [19] 1061 	add	a, -10 (ix)
+    00000670 DD 77 F8         [19] 1062 	ld	-8 (ix), a
+    00000673 3Es00            [ 7] 1063 	ld	a, #>(_g_HexChar)
+    00000675 DD 8E F7         [19] 1064 	adc	a, -9 (ix)
+    00000678 DD 77 F9         [19] 1065 	ld	-7 (ix), a
+    0000067B DD 6E F8         [19] 1066 	ld	l, -8 (ix)
+    0000067E DD 66 F9         [19] 1067 	ld	h, -7 (ix)
+    00000681 7E               [ 7] 1068 	ld	a, (hl)
+    00000682 DD 6E F4         [19] 1069 	ld	l, -12 (ix)
+    00000685 DD 66 F5         [19] 1070 	ld	h, -11 (ix)
+    00000688 77               [ 7] 1071 	ld	(hl), a
+    00000689 DD 7E F4         [19] 1072 	ld	a, -12 (ix)
+    0000068C C6 01            [ 7] 1073 	add	a, #0x01
+    0000068E DD 77 04         [19] 1074 	ld	4 (ix), a
+    00000691 DD 7E F5         [19] 1075 	ld	a, -11 (ix)
+    00000694 CE 00            [ 7] 1076 	adc	a, #0x00
+    00000696 DD 77 05         [19] 1077 	ld	5 (ix), a
+    00000699                       1078 00147$:
+                         00000699  1079 	C$string.c$244$5_3$50	= .
+                                   1080 	.globl	C$string.c$244$5_3$50
+                                   1081 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:244: if(len > 1)
+    00000699 3E 01            [ 7] 1082 	ld	a, #0x01
+    0000069B DD 96 F2         [19] 1083 	sub	a, -14 (ix)
+    0000069E D2r1Fr07         [10] 1084 	jp	NC, 00149$
+                         000006A1  1085 	C$string.c$245$5_3$50	= .
+                                   1086 	.globl	C$string.c$245$5_3$50
+                                   1087 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:245: *dest++ = g_HexChar[(val >> 4) & 0xF];
+    000006A1 DD 7E 04         [19] 1088 	ld	a, 4 (ix)
+    000006A4 DD 77 F4         [19] 1089 	ld	-12 (ix), a
+    000006A7 DD 7E 05         [19] 1090 	ld	a, 5 (ix)
+    000006AA DD 77 F5         [19] 1091 	ld	-11 (ix), a
+    000006AD DD 7E FA         [19] 1092 	ld	a, -6 (ix)
+    000006B0 DD 77 F6         [19] 1093 	ld	-10 (ix), a
+    000006B3 DD 7E FB         [19] 1094 	ld	a, -5 (ix)
+    000006B6 DD 77 F7         [19] 1095 	ld	-9 (ix), a
+    000006B9 DD 7E FC         [19] 1096 	ld	a, -4 (ix)
+    000006BC DD 77 F8         [19] 1097 	ld	-8 (ix), a
+    000006BF DD 7E FD         [19] 1098 	ld	a, -3 (ix)
+    000006C2 DD 77 F9         [19] 1099 	ld	-7 (ix), a
+    000006C5 06 04            [ 7] 1100 	ld	b, #0x04
+    000006C7                       1101 00449$:
+    000006C7 DD CB F9 3E      [23] 1102 	srl	-7 (ix)
+    000006CB DD CB F8 1E      [23] 1103 	rr	-8 (ix)
+    000006CF DD CB F7 1E      [23] 1104 	rr	-9 (ix)
+    000006D3 DD CB F6 1E      [23] 1105 	rr	-10 (ix)
+    000006D7 10 EE            [13] 1106 	djnz	00449$
+    000006D9 DD 7E F6         [19] 1107 	ld	a, -10 (ix)
+    000006DC DD 77 F8         [19] 1108 	ld	-8 (ix), a
+    000006DF DD 7E F7         [19] 1109 	ld	a, -9 (ix)
+    000006E2 DD 77 F9         [19] 1110 	ld	-7 (ix), a
+    000006E5 DD 7E F8         [19] 1111 	ld	a, -8 (ix)
+    000006E8 E6 0F            [ 7] 1112 	and	a, #0x0f
+    000006EA DD 77 F6         [19] 1113 	ld	-10 (ix), a
+    000006ED DD 36 F7 00      [19] 1114 	ld	-9 (ix), #0x00
+    000006F1 3Er06            [ 7] 1115 	ld	a, #<(_g_HexChar)
+    000006F3 DD 86 F6         [19] 1116 	add	a, -10 (ix)
+    000006F6 DD 77 F8         [19] 1117 	ld	-8 (ix), a
+    000006F9 3Es00            [ 7] 1118 	ld	a, #>(_g_HexChar)
+    000006FB DD 8E F7         [19] 1119 	adc	a, -9 (ix)
+    000006FE DD 77 F9         [19] 1120 	ld	-7 (ix), a
+    00000701 DD 6E F8         [19] 1121 	ld	l, -8 (ix)
+    00000704 DD 66 F9         [19] 1122 	ld	h, -7 (ix)
+    00000707 7E               [ 7] 1123 	ld	a, (hl)
+    00000708 DD 6E F4         [19] 1124 	ld	l, -12 (ix)
+    0000070B DD 66 F5         [19] 1125 	ld	h, -11 (ix)
+    0000070E 77               [ 7] 1126 	ld	(hl), a
+    0000070F DD 7E F4         [19] 1127 	ld	a, -12 (ix)
+    00000712 C6 01            [ 7] 1128 	add	a, #0x01
+    00000714 DD 77 04         [19] 1129 	ld	4 (ix), a
+    00000717 DD 7E F5         [19] 1130 	ld	a, -11 (ix)
+    0000071A CE 00            [ 7] 1131 	adc	a, #0x00
+    0000071C DD 77 05         [19] 1132 	ld	5 (ix), a
+    0000071F                       1133 00149$:
+                         0000071F  1134 	C$string.c$246$5_3$50	= .
+                                   1135 	.globl	C$string.c$246$5_3$50
+                                   1136 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:246: *dest++ = g_HexChar[val & 0xF];
+    0000071F DD 7E 04         [19] 1137 	ld	a, 4 (ix)
+    00000722 DD 77 F8         [19] 1138 	ld	-8 (ix), a
+    00000725 DD 7E 05         [19] 1139 	ld	a, 5 (ix)
+    00000728 DD 77 F9         [19] 1140 	ld	-7 (ix), a
+    0000072B DD 7E FA         [19] 1141 	ld	a, -6 (ix)
+    0000072E DD 77 FC         [19] 1142 	ld	-4 (ix), a
+    00000731 DD 7E FB         [19] 1143 	ld	a, -5 (ix)
+    00000734 DD 77 FD         [19] 1144 	ld	-3 (ix), a
+    00000737 DD 7E FC         [19] 1145 	ld	a, -4 (ix)
+    0000073A E6 0F            [ 7] 1146 	and	a, #0x0f
+    0000073C DD 77 FA         [19] 1147 	ld	-6 (ix), a
+    0000073F DD 36 FB 00      [19] 1148 	ld	-5 (ix), #0x00
+    00000743 DD 7E FA         [19] 1149 	ld	a, -6 (ix)
+    00000746 C6r06            [ 7] 1150 	add	a, #<(_g_HexChar)
+    00000748 4F               [ 4] 1151 	ld	c, a
+    00000749 DD 7E FB         [19] 1152 	ld	a, -5 (ix)
+    0000074C CEs00            [ 7] 1153 	adc	a, #>(_g_HexChar)
+    0000074E 47               [ 4] 1154 	ld	b, a
+    0000074F 0A               [ 7] 1155 	ld	a, (bc)
+    00000750 DD 6E F8         [19] 1156 	ld	l, -8 (ix)
+    00000753 DD 66 F9         [19] 1157 	ld	h, -7 (ix)
+    00000756 77               [ 7] 1158 	ld	(hl), a
+    00000757 DD 7E F8         [19] 1159 	ld	a, -8 (ix)
+    0000075A C6 01            [ 7] 1160 	add	a, #0x01
+    0000075C DD 77 04         [19] 1161 	ld	4 (ix), a
+    0000075F DD 7E F9         [19] 1162 	ld	a, -7 (ix)
+    00000762 CE 00            [ 7] 1163 	adc	a, #0x00
+    00000764 DD 77 05         [19] 1164 	ld	5 (ix), a
+                         00000767  1165 	C$string.c$247$5_3$50	= .
+                                   1166 	.globl	C$string.c$247$5_3$50
+                                   1167 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:247: break;
+    00000767 C3r5Br09         [10] 1168 	jp	00165$
+                         0000076A  1169 	C$string.c$252$4_2$41	= .
+                                   1170 	.globl	C$string.c$252$4_2$41
+                                   1171 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:252: case 'x':
+    0000076A                       1172 00150$:
+                         0000076A  1173 	C$string.c$254$5_2$51	= .
+                                   1174 	.globl	C$string.c$254$5_2$51
+                                   1175 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:254: if(len == 0)
+    0000076A DD 7E F2         [19] 1176 	ld	a, -14 (ix)
+    0000076D B7               [ 4] 1177 	or	a, a
+    0000076E 20 04            [12] 1178 	jr	NZ, 00152$
+                         00000770  1179 	C$string.c$255$5_2$51	= .
+                                   1180 	.globl	C$string.c$255$5_2$51
+                                   1181 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:255: len = 4;
+    00000770 DD 36 F2 04      [19] 1182 	ld	-14 (ix), #0x04
+    00000774                       1183 00152$:
+                         00000774  1184 	C$string.c$256$5_3$52	= .
+                                   1185 	.globl	C$string.c$256$5_3$52
+                                   1186 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:256: u16 val = (u16)va_arg(args, u16);
+    00000774 DD 7E F6         [19] 1187 	ld	a, -10 (ix)
+    00000777 DD 77 EB         [19] 1188 	ld	-21 (ix), a
+    0000077A DD 7E F7         [19] 1189 	ld	a, -9 (ix)
+    0000077D DD 77 EC         [19] 1190 	ld	-20 (ix), a
+    00000780 DD 6E FC         [19] 1191 	ld	l, -4 (ix)
+    00000783 DD 66 FD         [19] 1192 	ld	h, -3 (ix)
+    00000786 7E               [ 7] 1193 	ld	a, (hl)
+    00000787 DD 77 FC         [19] 1194 	ld	-4 (ix), a
+    0000078A 23               [ 6] 1195 	inc	hl
+    0000078B 7E               [ 7] 1196 	ld	a, (hl)
+    0000078C DD 77 FD         [19] 1197 	ld	-3 (ix), a
+                         0000078F  1198 	C$string.c$257$5_3$52	= .
+                                   1199 	.globl	C$string.c$257$5_3$52
+                                   1200 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:257: if(len > 3)
+    0000078F 3E 03            [ 7] 1201 	ld	a, #0x03
+    00000791 DD 96 F2         [19] 1202 	sub	a, -14 (ix)
+    00000794 30 46            [12] 1203 	jr	NC, 00154$
+                         00000796  1204 	C$string.c$258$5_3$52	= .
+                                   1205 	.globl	C$string.c$258$5_3$52
+                                   1206 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:258: *dest++ = g_HexChar[(val >> 12) & 0xF];
+    00000796 DD 7E FD         [19] 1207 	ld	a, -3 (ix)
+    00000799 07               [ 4] 1208 	rlca
+    0000079A 07               [ 4] 1209 	rlca
+    0000079B 07               [ 4] 1210 	rlca
+    0000079C 07               [ 4] 1211 	rlca
+    0000079D E6 0F            [ 7] 1212 	and	a, #0x0f
+    0000079F DD 77 FA         [19] 1213 	ld	-6 (ix), a
+    000007A2 DD 36 FB 00      [19] 1214 	ld	-5 (ix), #0x00
+    000007A6 DD 7E FA         [19] 1215 	ld	a, -6 (ix)
+    000007A9 E6 0F            [ 7] 1216 	and	a, #0x0f
+    000007AB DD 77 F8         [19] 1217 	ld	-8 (ix), a
+    000007AE DD 36 F9 00      [19] 1218 	ld	-7 (ix), #0x00
+    000007B2 3Er06            [ 7] 1219 	ld	a, #<(_g_HexChar)
+    000007B4 DD 86 F8         [19] 1220 	add	a, -8 (ix)
+    000007B7 DD 77 FA         [19] 1221 	ld	-6 (ix), a
+    000007BA 3Es00            [ 7] 1222 	ld	a, #>(_g_HexChar)
+    000007BC DD 8E F9         [19] 1223 	adc	a, -7 (ix)
+    000007BF DD 77 FB         [19] 1224 	ld	-5 (ix), a
+    000007C2 DD 6E FA         [19] 1225 	ld	l, -6 (ix)
+    000007C5 DD 66 FB         [19] 1226 	ld	h, -5 (ix)
+    000007C8 7E               [ 7] 1227 	ld	a, (hl)
+    000007C9 DD 6E ED         [19] 1228 	ld	l, -19 (ix)
+    000007CC DD 66 EE         [19] 1229 	ld	h, -18 (ix)
+    000007CF 77               [ 7] 1230 	ld	(hl), a
+    000007D0 DD 7E EF         [19] 1231 	ld	a, -17 (ix)
+    000007D3 DD 77 04         [19] 1232 	ld	4 (ix), a
+    000007D6 DD 7E F0         [19] 1233 	ld	a, -16 (ix)
+    000007D9 DD 77 05         [19] 1234 	ld	5 (ix), a
+    000007DC                       1235 00154$:
+                         000007DC  1236 	C$string.c$259$5_3$52	= .
+                                   1237 	.globl	C$string.c$259$5_3$52
+                                   1238 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:259: if(len > 2)
+    000007DC 3E 02            [ 7] 1239 	ld	a, #0x02
+    000007DE DD 96 F2         [19] 1240 	sub	a, -14 (ix)
+    000007E1 30 53            [12] 1241 	jr	NC, 00156$
+                         000007E3  1242 	C$string.c$260$5_3$52	= .
+                                   1243 	.globl	C$string.c$260$5_3$52
+                                   1244 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:260: *dest++ = g_HexChar[(val >> 8) & 0xF];
+    000007E3 DD 7E 04         [19] 1245 	ld	a, 4 (ix)
+    000007E6 DD 77 F6         [19] 1246 	ld	-10 (ix), a
+    000007E9 DD 7E 05         [19] 1247 	ld	a, 5 (ix)
+    000007EC DD 77 F7         [19] 1248 	ld	-9 (ix), a
+    000007EF DD 7E FD         [19] 1249 	ld	a, -3 (ix)
+    000007F2 DD 77 FB         [19] 1250 	ld	-5 (ix), a
+    000007F5 DD 77 FA         [19] 1251 	ld	-6 (ix), a
+    000007F8 DD 36 FB 00      [19] 1252 	ld	-5 (ix), #0x00
+    000007FC DD 7E FA         [19] 1253 	ld	a, -6 (ix)
+    000007FF E6 0F            [ 7] 1254 	and	a, #0x0f
+    00000801 DD 77 F8         [19] 1255 	ld	-8 (ix), a
+    00000804 DD 36 F9 00      [19] 1256 	ld	-7 (ix), #0x00
+    00000808 3Er06            [ 7] 1257 	ld	a, #<(_g_HexChar)
+    0000080A DD 86 F8         [19] 1258 	add	a, -8 (ix)
+    0000080D DD 77 FA         [19] 1259 	ld	-6 (ix), a
+    00000810 3Es00            [ 7] 1260 	ld	a, #>(_g_HexChar)
+    00000812 DD 8E F9         [19] 1261 	adc	a, -7 (ix)
+    00000815 DD 77 FB         [19] 1262 	ld	-5 (ix), a
+    00000818 DD 6E FA         [19] 1263 	ld	l, -6 (ix)
+    0000081B DD 66 FB         [19] 1264 	ld	h, -5 (ix)
+    0000081E 7E               [ 7] 1265 	ld	a, (hl)
+    0000081F DD 6E F6         [19] 1266 	ld	l, -10 (ix)
+    00000822 DD 66 F7         [19] 1267 	ld	h, -9 (ix)
+    00000825 77               [ 7] 1268 	ld	(hl), a
+    00000826 DD 7E F6         [19] 1269 	ld	a, -10 (ix)
+    00000829 C6 01            [ 7] 1270 	add	a, #0x01
+    0000082B DD 77 04         [19] 1271 	ld	4 (ix), a
+    0000082E DD 7E F7         [19] 1272 	ld	a, -9 (ix)
+    00000831 CE 00            [ 7] 1273 	adc	a, #0x00
+    00000833 DD 77 05         [19] 1274 	ld	5 (ix), a
+    00000836                       1275 00156$:
+                         00000836  1276 	C$string.c$261$5_3$52	= .
+                                   1277 	.globl	C$string.c$261$5_3$52
+                                   1278 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:261: if(len > 1)
+    00000836 3E 01            [ 7] 1279 	ld	a, #0x01
+    00000838 DD 96 F2         [19] 1280 	sub	a, -14 (ix)
+    0000083B 30 72            [12] 1281 	jr	NC, 00158$
+                         0000083D  1282 	C$string.c$262$5_3$52	= .
+                                   1283 	.globl	C$string.c$262$5_3$52
+                                   1284 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:262: *dest++ = g_HexChar[(val >> 4) & 0xF];
+    0000083D DD 7E 04         [19] 1285 	ld	a, 4 (ix)
+    00000840 DD 77 F6         [19] 1286 	ld	-10 (ix), a
+    00000843 DD 7E 05         [19] 1287 	ld	a, 5 (ix)
+    00000846 DD 77 F7         [19] 1288 	ld	-9 (ix), a
+    00000849 DD 7E FC         [19] 1289 	ld	a, -4 (ix)
+    0000084C DD 77 FA         [19] 1290 	ld	-6 (ix), a
+    0000084F DD 7E FD         [19] 1291 	ld	a, -3 (ix)
+    00000852 DD 77 FB         [19] 1292 	ld	-5 (ix), a
+    00000855 DD CB FB 3E      [23] 1293 	srl	-5 (ix)
+    00000859 DD CB FA 1E      [23] 1294 	rr	-6 (ix)
+    0000085D DD CB FB 3E      [23] 1295 	srl	-5 (ix)
+    00000861 DD CB FA 1E      [23] 1296 	rr	-6 (ix)
+    00000865 DD CB FB 3E      [23] 1297 	srl	-5 (ix)
+    00000869 DD CB FA 1E      [23] 1298 	rr	-6 (ix)
+    0000086D DD CB FB 3E      [23] 1299 	srl	-5 (ix)
+    00000871 DD CB FA 1E      [23] 1300 	rr	-6 (ix)
+    00000875 DD 7E FA         [19] 1301 	ld	a, -6 (ix)
+    00000878 E6 0F            [ 7] 1302 	and	a, #0x0f
+    0000087A DD 77 F8         [19] 1303 	ld	-8 (ix), a
+    0000087D DD 36 F9 00      [19] 1304 	ld	-7 (ix), #0x00
+    00000881 3Er06            [ 7] 1305 	ld	a, #<(_g_HexChar)
+    00000883 DD 86 F8         [19] 1306 	add	a, -8 (ix)
+    00000886 DD 77 FA         [19] 1307 	ld	-6 (ix), a
+    00000889 3Es00            [ 7] 1308 	ld	a, #>(_g_HexChar)
+    0000088B DD 8E F9         [19] 1309 	adc	a, -7 (ix)
+    0000088E DD 77 FB         [19] 1310 	ld	-5 (ix), a
+    00000891 DD 6E FA         [19] 1311 	ld	l, -6 (ix)
+    00000894 DD 66 FB         [19] 1312 	ld	h, -5 (ix)
+    00000897 7E               [ 7] 1313 	ld	a, (hl)
+    00000898 DD 6E F6         [19] 1314 	ld	l, -10 (ix)
+    0000089B DD 66 F7         [19] 1315 	ld	h, -9 (ix)
+    0000089E 77               [ 7] 1316 	ld	(hl), a
+    0000089F DD 7E F6         [19] 1317 	ld	a, -10 (ix)
+    000008A2 C6 01            [ 7] 1318 	add	a, #0x01
+    000008A4 DD 77 04         [19] 1319 	ld	4 (ix), a
+    000008A7 DD 7E F7         [19] 1320 	ld	a, -9 (ix)
+    000008AA CE 00            [ 7] 1321 	adc	a, #0x00
+    000008AC DD 77 05         [19] 1322 	ld	5 (ix), a
+    000008AF                       1323 00158$:
+                         000008AF  1324 	C$string.c$263$5_3$52	= .
+                                   1325 	.globl	C$string.c$263$5_3$52
+                                   1326 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:263: *dest++ = g_HexChar[val & 0xF];
+    000008AF DD 4E 04         [19] 1327 	ld	c, 4 (ix)
+    000008B2 DD 46 05         [19] 1328 	ld	b, 5 (ix)
+    000008B5 DD 7E FC         [19] 1329 	ld	a, -4 (ix)
+    000008B8 E6 0F            [ 7] 1330 	and	a, #0x0f
+    000008BA 6F               [ 4] 1331 	ld	l, a
+                                   1332 ;	spillPairReg hl
+                                   1333 ;	spillPairReg hl
+    000008BB 26 00            [ 7] 1334 	ld	h, #0x00
+                                   1335 ;	spillPairReg hl
+                                   1336 ;	spillPairReg hl
+    000008BD 11r06r00         [10] 1337 	ld	de, #_g_HexChar
+    000008C0 19               [11] 1338 	add	hl, de
+    000008C1 7E               [ 7] 1339 	ld	a, (hl)
+    000008C2 02               [ 7] 1340 	ld	(bc), a
+    000008C3 03               [ 6] 1341 	inc	bc
+    000008C4 DD 71 04         [19] 1342 	ld	4 (ix), c
+    000008C7 DD 70 05         [19] 1343 	ld	5 (ix), b
+                         000008CA  1344 	C$string.c$264$5_3$52	= .
+                                   1345 	.globl	C$string.c$264$5_3$52
+                                   1346 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:264: break;
+    000008CA C3r5Br09         [10] 1347 	jp	00165$
+                         000008CD  1348 	C$string.c$268$4_2$41	= .
+                                   1349 	.globl	C$string.c$268$4_2$41
+                                   1350 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:268: case 'c':
+    000008CD                       1351 00159$:
+                         000008CD  1352 	C$string.c$270$5_2$53	= .
+                                   1353 	.globl	C$string.c$270$5_2$53
+                                   1354 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:270: c8 val = (c8)va_arg(args, u16);
+    000008CD DD 7E F6         [19] 1355 	ld	a, -10 (ix)
+    000008D0 DD 77 EB         [19] 1356 	ld	-21 (ix), a
+    000008D3 DD 7E F7         [19] 1357 	ld	a, -9 (ix)
+    000008D6 DD 77 EC         [19] 1358 	ld	-20 (ix), a
+    000008D9 DD 6E FC         [19] 1359 	ld	l, -4 (ix)
+    000008DC DD 66 FD         [19] 1360 	ld	h, -3 (ix)
+    000008DF 7E               [ 7] 1361 	ld	a, (hl)
+                         000008E0  1362 	C$string.c$271$5_2$53	= .
+                                   1363 	.globl	C$string.c$271$5_2$53
+                                   1364 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:271: *dest++ = val;
+    000008E0 DD 6E ED         [19] 1365 	ld	l, -19 (ix)
+    000008E3 DD 66 EE         [19] 1366 	ld	h, -18 (ix)
+    000008E6 77               [ 7] 1367 	ld	(hl), a
+    000008E7 DD 7E EF         [19] 1368 	ld	a, -17 (ix)
+    000008EA DD 77 04         [19] 1369 	ld	4 (ix), a
+    000008ED DD 7E F0         [19] 1370 	ld	a, -16 (ix)
+    000008F0 DD 77 05         [19] 1371 	ld	5 (ix), a
+                         000008F3  1372 	C$string.c$272$5_2$53	= .
+                                   1373 	.globl	C$string.c$272$5_2$53
+                                   1374 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:272: break;
+    000008F3 18 66            [12] 1375 	jr	00165$
+                         000008F5  1376 	C$string.c$276$4_2$41	= .
+                                   1377 	.globl	C$string.c$276$4_2$41
+                                   1378 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:276: case 's':
+    000008F5                       1379 00160$:
+                         000008F5  1380 	C$string.c$278$5_2$54	= .
+                                   1381 	.globl	C$string.c$278$5_2$54
+                                   1382 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:278: const c8* val = (const c8*)va_arg(args, const c8*);
+    000008F5 DD 7E F6         [19] 1383 	ld	a, -10 (ix)
+    000008F8 DD 77 EB         [19] 1384 	ld	-21 (ix), a
+    000008FB DD 7E F7         [19] 1385 	ld	a, -9 (ix)
+    000008FE DD 77 EC         [19] 1386 	ld	-20 (ix), a
+    00000901 DD 6E FA         [19] 1387 	ld	l, -6 (ix)
+                                   1388 ;	spillPairReg hl
+                                   1389 ;	spillPairReg hl
+    00000904 DD 66 FB         [19] 1390 	ld	h, -5 (ix)
+                                   1391 ;	spillPairReg hl
+                                   1392 ;	spillPairReg hl
+    00000907 4E               [ 7] 1393 	ld	c, (hl)
+    00000908 23               [ 6] 1394 	inc	hl
+    00000909 46               [ 7] 1395 	ld	b, (hl)
+                         0000090A  1396 	C$string.c$279$2_1$32	= .
+                                   1397 	.globl	C$string.c$279$2_1$32
+                                   1398 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:279: u8 len = String_Length(val);
+    0000090A 1E 00            [ 7] 1399 	ld	e, #0x00
+    0000090C 69               [ 4] 1400 	ld	l, c
+                                   1401 ;	spillPairReg hl
+                                   1402 ;	spillPairReg hl
+    0000090D 60               [ 4] 1403 	ld	h, b
+                                   1404 ;	spillPairReg hl
+                                   1405 ;	spillPairReg hl
+    0000090E                       1406 00169$:
+    0000090E 7E               [ 7] 1407 	ld	a, (hl)
+    0000090F 23               [ 6] 1408 	inc	hl
+    00000910 B7               [ 4] 1409 	or	a, a
+    00000911 28 03            [12] 1410 	jr	Z, 00171$
+    00000913 1C               [ 4] 1411 	inc	e
+    00000914 18 F8            [12] 1412 	jr	00169$
+    00000916                       1413 00171$:
+                         00000916  1414 	C$string.c$280$2_1$32	= .
+                                   1415 	.globl	C$string.c$280$2_1$32
+                                   1416 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:280: for(u8 i = 0; i < len; i++)
+    00000916 C5               [11] 1417 	push	bc
+    00000917 FD E1            [14] 1418 	pop	iy
+    00000919 DD 4E ED         [19] 1419 	ld	c, -19 (ix)
+    0000091C DD 46 EE         [19] 1420 	ld	b, -18 (ix)
+    0000091F 16 00            [ 7] 1421 	ld	d, #0x00
+    00000921                       1422 00177$:
+    00000921 7A               [ 4] 1423 	ld	a, d
+    00000922 93               [ 4] 1424 	sub	a, e
+    00000923 30 30            [12] 1425 	jr	NC, 00234$
+                         00000925  1426 	C$string.c$281$6_2$55	= .
+                                   1427 	.globl	C$string.c$281$6_2$55
+                                   1428 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:281: *dest++ = *val++;
+    00000925 FD 7E 00         [19] 1429 	ld	a, 0 (iy)
+    00000928 FD 23            [10] 1430 	inc	iy
+    0000092A 02               [ 7] 1431 	ld	(bc), a
+    0000092B 03               [ 6] 1432 	inc	bc
+                         0000092C  1433 	C$string.c$280$6_2$55	= .
+                                   1434 	.globl	C$string.c$280$6_2$55
+                                   1435 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:280: for(u8 i = 0; i < len; i++)
+    0000092C 14               [ 4] 1436 	inc	d
+    0000092D 18 F2            [12] 1437 	jr	00177$
+                         0000092F  1438 	C$string.c$284$2_1$35	= .
+                                   1439 	.globl	C$string.c$284$2_1$35
+                                   1440 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:284: }
+    0000092F                       1441 00164$:
+                         0000092F  1442 	C$string.c$287$2_1$35	= .
+                                   1443 	.globl	C$string.c$287$2_1$35
+                                   1444 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:287: *dest++ = *ptr;
+    0000092F DD 6E ED         [19] 1445 	ld	l, -19 (ix)
+    00000932 DD 66 EE         [19] 1446 	ld	h, -18 (ix)
+    00000935 DD 7E FD         [19] 1447 	ld	a, -3 (ix)
+    00000938 77               [ 7] 1448 	ld	(hl), a
+    00000939 DD 7E EF         [19] 1449 	ld	a, -17 (ix)
+    0000093C DD 77 04         [19] 1450 	ld	4 (ix), a
+    0000093F DD 7E F0         [19] 1451 	ld	a, -16 (ix)
+    00000942 DD 77 05         [19] 1452 	ld	5 (ix), a
+                         00000945  1453 	C$string.c$293$2_1$32	= .
+                                   1454 	.globl	C$string.c$293$2_1$32
+                                   1455 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:293: va_end(args);
+    00000945 18 14            [12] 1456 	jr	00165$
+                         00000947  1457 	C$string.c$287$2_1$32	= .
+                                   1458 	.globl	C$string.c$287$2_1$32
+                                   1459 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:287: *dest++ = *ptr;
+    00000947                       1460 00232$:
+    00000947 DD 7E FC         [19] 1461 	ld	a, -4 (ix)
+    0000094A DD 77 04         [19] 1462 	ld	4 (ix), a
+    0000094D DD 7E FD         [19] 1463 	ld	a, -3 (ix)
+    00000950 DD 77 05         [19] 1464 	ld	5 (ix), a
+                         00000953  1465 	C$string.c$293$2_1$32	= .
+                                   1466 	.globl	C$string.c$293$2_1$32
+                                   1467 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:293: va_end(args);
+    00000953 18 06            [12] 1468 	jr	00165$
+                         00000955  1469 	C$string.c$287$2_1$32	= .
+                                   1470 	.globl	C$string.c$287$2_1$32
+                                   1471 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:287: *dest++ = *ptr;
+    00000955                       1472 00234$:
+    00000955 DD 71 04         [19] 1473 	ld	4 (ix), c
+    00000958 DD 70 05         [19] 1474 	ld	5 (ix), b
+    0000095B                       1475 00165$:
+                         0000095B  1476 	C$string.c$289$2_1$35	= .
+                                   1477 	.globl	C$string.c$289$2_1$35
+                                   1478 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:289: ptr++;
+    0000095B DD 34 FE         [23] 1479 	inc	-2 (ix)
+    0000095E C2r7Dr00         [10] 1480 	jp	NZ,00166$
+    00000961 DD 34 FF         [23] 1481 	inc	-1 (ix)
+    00000964 C3r7Dr00         [10] 1482 	jp	00166$
+    00000967                       1483 00168$:
+                         00000967  1484 	C$string.c$291$1_1$34	= .
+                                   1485 	.globl	C$string.c$291$1_1$34
+                                   1486 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:291: *dest = 0;
+    00000967 DD 6E ED         [19] 1487 	ld	l, -19 (ix)
+    0000096A DD 66 EE         [19] 1488 	ld	h, -18 (ix)
+    0000096D 36 00            [10] 1489 	ld	(hl), #0x00
+                         0000096F  1490 	C$string.c$293$2_1$32	= .
+                                   1491 	.globl	C$string.c$293$2_1$32
+                                   1492 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:293: va_end(args);
+                         0000096F  1493 	C$string.c$294$2_1$32	= .
+                                   1494 	.globl	C$string.c$294$2_1$32
+                                   1495 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/string.c:294: }
+    0000096F DD F9            [10] 1496 	ld	sp, ix
+    00000971 DD E1            [14] 1497 	pop	ix
+                         00000973  1498 	C$string.c$294$2_1$32	= .
+                                   1499 	.globl	C$string.c$294$2_1$32
+                         00000973  1500 	XG$String_Format$0$0	= .
+                                   1501 	.globl	XG$String_Format$0$0
+    00000973 C9               [10] 1502 	ret
+                                   1503 	.area _CODE
+                                   1504 	.area _INITIALIZER
+                                   1505 	.area _CABS (ABS)
